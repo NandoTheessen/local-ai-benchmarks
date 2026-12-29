@@ -1,0 +1,10 @@
+{"task_id": "HumanEval/0", "status": "passed", "passed": true, "finish": "stop", "err": "", "written_n": 201, "write_tps": 34.4, "accept_rate": null, "wall_s": 7.62}
+{"task_id": "HumanEval/1", "status": "passed", "passed": true, "finish": "stop", "err": "", "written_n": 376, "write_tps": 39.6, "accept_rate": null, "wall_s": 10.741}
+{"task_id": "HumanEval/2", "status": "passed", "passed": true, "finish": "stop", "err": "", "written_n": 126, "write_tps": 34.7, "accept_rate": null, "wall_s": 4.879}
+{"task_id": "HumanEval/3", "status": "passed", "passed": true, "finish": "stop", "err": "", "written_n": 198, "write_tps": 34.0, "accept_rate": null, "wall_s": 7.17}
+{"task_id": "HumanEval/4", "status": "passed", "passed": true, "finish": "stop", "err": "", "written_n": 291, "write_tps": 29.8, "accept_rate": null, "wall_s": 11.106}
+{"task_id": "HumanEval/5", "status": "passed", "passed": true, "finish": "stop", "err": "", "written_n": 263, "write_tps": 36.8, "accept_rate": null, "wall_s": 8.354}
+{"task_id": "HumanEval/6", "status": "passed", "passed": true, "finish": "stop", "err": "", "written_n": 251, "write_tps": 35.7, "accept_rate": null, "wall_s": 8.305}
+{"task_id": "HumanEval/7", "status": "passed", "passed": true, "finish": "stop", "err": "", "written_n": 144, "write_tps": 38.4, "accept_rate": null, "wall_s": 4.916}
+{"task_id": "HumanEval/8", "status": "passed", "passed": true, "finish": "stop", "err": "", "written_n": 237, "write_tps": 36.8, "accept_rate": null, "wall_s": 7.661}
+{"task_id": "HumanEval/9", "status": "passed", "passed": true, "finish": "stop", "err": "", "written_n": 190, "write_tps": 35.8, "accept_rate": null, "wall_s": 6.536}

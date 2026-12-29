@@ -1,0 +1,40 @@
+{
+  "timestamp": "2026-12-29T09:46:57Z",
+  "hostname": "a46be27cb65e",
+  "kernel": "7.0.0-44-generic",
+  "os_cpus": 12,
+  "cgroup_vcpus": 11.52,
+  "cgroup_ram_gib": 29.24,
+  "host_mem": {
+    "rss_gib": null,
+    "ram_total_gib": 30.46,
+    "ram_avail_gib": 27.48,
+    "free_pct": 90.2,
+    "swap_gb": 0.057
+  },
+  "gpus": [
+    {
+      "index": 0,
+      "name": "NVIDIA GeForce RTX 5070",
+      "driver": "615.71.09",
+      "vram_total_mib": 12227.0,
+      "power_limit_w": 250.0,
+      "pcie_gen_cur": "4",
+      "pcie_width_cur": "16",
+      "pcie_gen_max": "4",
+      "pcie_width_max": "16",
+      "compute_cap": "12.0"
+    }
+  ],
+  "cpu_model": "AMD Ryzen 5 9600X 6-Core Processor",
+  "nvcc": "Cuda compilation tools, release 13.0, V13.0.88",
+  "ram_bandwidth": {
+    "method": "omp_stream_copy",
+    "results": {
+      "t1_gbps": 25.07,
+      "t8_gbps": 23.87,
+      "t11_gbps": 23.71
+    }
+  },
+  "disk_seq_read_mbps": 2944.7
+}
