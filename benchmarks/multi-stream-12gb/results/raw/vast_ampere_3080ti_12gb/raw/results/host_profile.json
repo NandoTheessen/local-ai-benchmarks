@@ -1,0 +1,39 @@
+{
+  "timestamp": "2026-12-28T08:28:17Z",
+  "hostname": "eaa60a84fc43",
+  "kernel": "6.8.0-163-generic",
+  "os_cpus": 12,
+  "cgroup_vcpus": 11.52,
+  "cgroup_ram_gib": 60.18,
+  "host_mem": {
+    "rss_gib": null,
+    "ram_total_gib": 62.69,
+    "ram_avail_gib": 60.12,
+    "free_pct": 95.9,
+    "swap_gb": 0.0
+  },
+  "gpus": [
+    {
+      "index": 0,
+      "name": "NVIDIA GeForce RTX 3080 Ti",
+      "driver": "615.71.09",
+      "vram_total_mib": 12288.0,
+      "power_limit_w": 240.0,
+      "pcie_gen_cur": "1",
+      "pcie_width_cur": "16",
+      "pcie_gen_max": "3",
+      "pcie_width_max": "16",
+      "compute_cap": "8.6"
+    }
+  ],
+  "cpu_model": "AMD Ryzen 5 5600G with Radeon Graphics",
+  "ram_bandwidth": {
+    "method": "omp_stream_copy",
+    "results": {
+      "t1_gbps": 20.03,
+      "t8_gbps": 24.74,
+      "t11_gbps": 24.21
+    }
+  },
+  "disk_seq_read_mbps": 1882.9
+}

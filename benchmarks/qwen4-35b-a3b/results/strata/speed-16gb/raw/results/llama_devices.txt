@@ -1,0 +1,2 @@
+Available devices:
+  CUDA0: NVIDIA RTX A4000 (14958 MiB, 14789 MiB free)

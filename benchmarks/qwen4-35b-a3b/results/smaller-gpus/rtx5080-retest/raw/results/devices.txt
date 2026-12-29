@@ -1,0 +1,2 @@
+Available devices:
+  CUDA0: NVIDIA GeForce RTX 5080 (15840 MiB, 15570 MiB free)

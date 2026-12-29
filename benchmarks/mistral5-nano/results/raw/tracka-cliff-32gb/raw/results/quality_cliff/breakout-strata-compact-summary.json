@@ -1,0 +1,13 @@
+{
+  "label": "strata-compact",
+  "finish": "stop",
+  "truncated": false,
+  "written_n": 9590,
+  "write_tps": 231.0,
+  "accept_rate": null,
+  "wall_s": 41.728,
+  "lines": 544,
+  "has_closing_html": true,
+  "node_syntax_ok": true,
+  "js_err": ""
+}

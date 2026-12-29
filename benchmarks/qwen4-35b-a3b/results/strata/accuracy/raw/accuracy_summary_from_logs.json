@@ -1,0 +1,225 @@
+{
+  "meta": {
+    "pod_id": "828t7ygiwt1pwq",
+    "gpu": "NVIDIA RTX 6000 Ada Generation (48 GB, Secure Cloud)",
+    "cpu": "AMD EPYC 9354 32-Core Processor (2 sockets, 128 threads)",
+    "stream_triad_gbps": {
+      "1t": 40.08,
+      "8t": 181.51,
+      "16t": 442.07
+    },
+    "strata_version": "0.2.41 (engine 0.1.93)",
+    "llama_cpp_commit": "dd3417bdc",
+    "note": "Pod terminated on T3 server restart during llama_ud_q4_k_m AIME seed=44 (after 20/30); all preceding runs completed cleanly and are archived verbatim in accuracy-part1.log and accuracy-part2-resume.log."
+  },
+  "humaneval_164_temp0_max4096": {
+    "strata_compact_v2": {
+      "passed": 142,
+      "total": 164,
+      "pct": 86.59,
+      "truncated": 0,
+      "weighted_write_tps": 487.4,
+      "wall_s": 105.9
+    },
+    "strata_compact_v3": {
+      "passed": 153,
+      "total": 164,
+      "pct": 93.29,
+      "truncated": 0,
+      "weighted_write_tps": 483.4,
+      "wall_s": 90.9
+    },
+    "strata_balanced_v3": {
+      "passed": 155,
+      "total": 164,
+      "pct": 94.51,
+      "truncated": 0,
+      "weighted_write_tps": 454.3,
+      "wall_s": 102.5
+    },
+    "llama_ud_q4_k_m": {
+      "passed": 156,
+      "total": 164,
+      "pct": 95.12,
+      "truncated": 0,
+      "weighted_write_tps": 268.7,
+      "wall_s": 151.4
+    }
+  },
+  "aime2024_32k_temp1_high_avg3": {
+    "strata_compact_v2": {
+      "avg_correct": 11.67,
+      "avg_pct": 38.89,
+      "total_runs": 90,
+      "wrong_finished": 55,
+      "truncated": 0,
+      "per_seed": {
+        "42": {
+          "correct": 11,
+          "wrong": 19,
+          "trunc": 0
+        },
+        "43": {
+          "correct": 13,
+          "wrong": 17,
+          "trunc": 0
+        },
+        "44": {
+          "correct": 11,
+          "wrong": 19,
+          "trunc": 0
+        }
+      }
+    },
+    "strata_compact_v3": {
+      "avg_correct": 25.0,
+      "avg_pct": 83.33,
+      "total_runs": 90,
+      "wrong_finished": 15,
+      "truncated": 0,
+      "avg_finished_tokens": 6845.6,
+      "weighted_write_tps": 267.0,
+      "per_seed": {
+        "42": {
+          "correct": 26,
+          "wrong": 4,
+          "trunc": 0
+        },
+        "43": {
+          "correct": 23,
+          "wrong": 7,
+          "trunc": 0
+        },
+        "44": {
+          "correct": 26,
+          "wrong": 4,
+          "trunc": 0
+        }
+      }
+    },
+    "strata_balanced_v3": {
+      "avg_correct": 28.33,
+      "avg_pct": 94.44,
+      "total_runs": 90,
+      "wrong_finished": 5,
+      "truncated": 0,
+      "avg_finished_tokens": 5675.9,
+      "weighted_write_tps": 253.8,
+      "per_seed": {
+        "42": {
+          "correct": 27,
+          "wrong": 3,
+          "trunc": 0
+        },
+        "43": {
+          "correct": 29,
+          "wrong": 1,
+          "trunc": 0
+        },
+        "44": {
+          "correct": 29,
+          "wrong": 1,
+          "trunc": 0
+        }
+      }
+    },
+    "llama_ud_q4_k_m": {
+      "partial_note": "Completed seeds 42 (30/30), 43 (30/30), and 20/30 of seed 44 before server restart (80/90 runs total: 75/80 = 93.75% overall, 1 wrong_finished, 4 truncated at 32K)",
+      "completed_seeds_avg2_correct": 28.0,
+      "completed_seeds_avg2_pct": 93.33,
+      "per_seed": {
+        "42": {
+          "correct": 27,
+          "wrong": 1,
+          "trunc": 2,
+          "total": 30
+        },
+        "43": {
+          "correct": 29,
+          "wrong": 0,
+          "trunc": 1,
+          "total": 30
+        },
+        "44_partial": {
+          "correct": 19,
+          "wrong": 0,
+          "trunc": 1,
+          "total": 20
+        }
+      }
+    }
+  },
+  "multihop_64k_126k_random_int": {
+    "strata_compact_v2": {
+      "passed": 6,
+      "total": 6,
+      "64k": "3/3",
+      "126k": "3/3",
+      "read_tps_range": [
+        8200.9,
+        9097.7
+      ],
+      "write_tps_range": [
+        235.0,
+        252.8
+      ]
+    },
+    "strata_compact_v3": {
+      "passed": 5,
+      "total": 6,
+      "64k": "2/3 (64K #1 found all 6 nums but failed RESULT/hop)",
+      "126k": "3/3",
+      "read_tps_range": [
+        8172.2,
+        8951.6
+      ],
+      "write_tps_range": [
+        211.7,
+        245.1
+      ]
+    },
+    "strata_balanced_v3": {
+      "passed": 6,
+      "total": 6,
+      "64k": "3/3",
+      "126k": "3/3",
+      "read_tps_range": [
+        7301.7,
+        7935.0
+      ],
+      "write_tps_range": [
+        170.5,
+        231.7
+      ]
+    }
+  },
+  "breakout_uncapped_html_js": {
+    "strata_compact_v2": {
+      "finish": "stop",
+      "written": 2367,
+      "write_tps": 337.9,
+      "accept_pct": 92.1,
+      "lines": 279,
+      "has_closing_html": true,
+      "node_syntax_ok": true
+    },
+    "strata_compact_v3": {
+      "finish": "stop",
+      "written": 3972,
+      "write_tps": 339.4,
+      "accept_pct": 92.3,
+      "lines": 400,
+      "has_closing_html": true,
+      "node_syntax_ok": true
+    },
+    "strata_balanced_v3": {
+      "finish": "stop",
+      "written": 5654,
+      "write_tps": 321.2,
+      "accept_pct": 94.1,
+      "lines": 661,
+      "has_closing_html": true,
+      "node_syntax_ok": true
+    }
+  }
+}

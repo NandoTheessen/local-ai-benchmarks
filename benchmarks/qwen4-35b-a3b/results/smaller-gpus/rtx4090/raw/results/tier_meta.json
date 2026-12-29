@@ -1,0 +1,11 @@
+{
+  "tier": "rtx4090",
+  "threads": 10,
+  "q4km_min_ncmoe_32k": 0,
+  "primary_model": "UD-IQ4_XS",
+  "base_extra": [],
+  "win_batch": [
+    "-ub",
+    "1024"
+  ]
+}

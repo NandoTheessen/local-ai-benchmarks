@@ -1,0 +1,2 @@
+Available devices:
+  CUDA0: NVIDIA RTX A4500 (20044 MiB, 19854 MiB free)

@@ -1,0 +1,4 @@
+{"step": "strata-24gb-ultra-dmtp5-256k", "error": "Strata launch failed (6):\nstrata: A model is already running: ultra-1m is serving on port 8080 (context 1M, pictures off, access This computer only). These choices are different. Add --restart to stop it and start these, or run `strata launch --stop` first.\n", "t": 1798128217.2098956}
+{"step": "strata-24gb-ultra-ram16g-nvme", "error": "Strata launch failed (2):\nstrata: '--ram-gib' is not a strata launch option. Did you mean '--ram-budget-gib'? '12' was not expected here. See: strata launch --help\n", "t": 1798128423.5018952}
+{"step": "llama-24gb-ud-q4kxl", "error": "speed_and_ctx_bench exited 1 for 24gb-llama-ud-q4kxl-mtp3-128k", "t": 1798129666.9952266}
+{"step": "llama-24gb-ud-iq2xxs", "error": "speed_and_ctx_bench exited 1 for 24gb-llama-ud-iq2xxs-64k", "t": 1798129731.0459561}

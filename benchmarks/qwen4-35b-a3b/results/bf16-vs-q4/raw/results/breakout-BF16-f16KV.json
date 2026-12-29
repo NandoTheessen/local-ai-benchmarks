@@ -1,0 +1,12 @@
+{
+  "config": "BF16-f16KV",
+  "finish": "stop",
+  "written": 7352,
+  "write_tps": 218.2,
+  "accept": 0.907,
+  "wall_s": 33.861,
+  "lines": 809,
+  "has_closing_html": true,
+  "node_syntax_ok": true,
+  "js_err": ""
+}

@@ -1,0 +1,12 @@
+{
+  "tier": "pro4500",
+  "threads": 16,
+  "primary_model": "UD-Q4_K_M",
+  "base_extra": [],
+  "win_batch": [
+    "-b",
+    "4096",
+    "-ub",
+    "2048"
+  ]
+}

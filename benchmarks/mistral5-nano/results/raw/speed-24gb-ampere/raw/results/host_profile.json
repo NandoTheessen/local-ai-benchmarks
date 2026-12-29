@@ -1,0 +1,40 @@
+{
+  "timestamp": "2026-12-24T15:21:47Z",
+  "hostname": "710a83ea4eb6",
+  "kernel": "6.8.0-149-generic",
+  "os_cpus": 48,
+  "cgroup_vcpus": 48.0,
+  "cgroup_ram_gib": null,
+  "host_mem": {
+    "rss_gib": null,
+    "ram_total_gib": 251.55,
+    "ram_avail_gib": 177.5,
+    "free_pct": 70.6,
+    "swap_gb": 0.0
+  },
+  "gpus": [
+    {
+      "index": 0,
+      "name": "NVIDIA GeForce RTX 4090",
+      "driver": "595.112.13",
+      "vram_total_mib": 24564.0,
+      "power_limit_w": 450.0,
+      "pcie_gen_cur": "1",
+      "pcie_width_cur": "16",
+      "pcie_gen_max": "4",
+      "pcie_width_max": "16",
+      "compute_cap": "8.9"
+    }
+  ],
+  "cpu_model": "AMD EPYC 7352 24-Core Processor",
+  "ram_bandwidth": {
+    "method": "omp_stream_copy",
+    "results": {
+      "t1_gbps": 20.04,
+      "t8_gbps": 25.49,
+      "t16_gbps": 34.31,
+      "t48_gbps": 40.91
+    }
+  },
+  "disk_seq_read_mbps": 1214.3
+}

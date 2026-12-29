@@ -1,0 +1,40 @@
+{
+  "timestamp": "2026-12-25T08:26:55Z",
+  "hostname": "241e853cae66",
+  "kernel": "6.8.0-149-generic",
+  "os_cpus": 256,
+  "cgroup_vcpus": 27.2,
+  "cgroup_ram_gib": 131.32,
+  "host_mem": {
+    "rss_gib": null,
+    "ram_total_gib": 1133.49,
+    "ram_avail_gib": 829.96,
+    "free_pct": 73.2,
+    "swap_gb": 0.0
+  },
+  "gpus": [
+    {
+      "index": 0,
+      "name": "NVIDIA GeForce RTX 5090",
+      "driver": "595.112.13",
+      "vram_total_mib": 32607.0,
+      "power_limit_w": 575.0,
+      "pcie_gen_cur": "1",
+      "pcie_width_cur": "16",
+      "pcie_gen_max": "5",
+      "pcie_width_max": "16",
+      "compute_cap": "12.0"
+    }
+  ],
+  "cpu_model": "AMD EPYC 9554 64-Core Processor",
+  "ram_bandwidth": {
+    "method": "omp_stream_copy",
+    "results": {
+      "t1_gbps": 35.19,
+      "t8_gbps": 51.76,
+      "t16_gbps": 52.28,
+      "t27_gbps": 87.8
+    }
+  },
+  "disk_seq_read_mbps": 2726.6
+}

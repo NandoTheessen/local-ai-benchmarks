@@ -1,0 +1,91 @@
+{
+  "label": "basalt-stq300-int8",
+  "engine": "basalt",
+  "results": {
+    "humaneval": {
+      "label": "basalt-stq300-int8",
+      "total": 164,
+      "effort": "low",
+      "sampling": {
+        "temperature": 1.0,
+        "top_p": 0.95,
+        "top_k": 64
+      },
+      "passed": 163,
+      "wrong_finished": 1,
+      "truncated_max_tokens": 0,
+      "timeout": 0,
+      "error": 0,
+      "pass_at_1_pct": 99.39,
+      "avg_write_tps": 297.8,
+      "wall_s": 226.8
+    },
+    "aime2024": {
+      "label": "basalt-stq300-int8",
+      "problems": 30,
+      "seeds": [
+        42
+      ],
+      "total_trials": 30,
+      "effort": "high",
+      "max_tokens": 32768,
+      "sampling": {
+        "temperature": 1.0,
+        "top_p": 0.95,
+        "top_k": 64
+      },
+      "correct": 28,
+      "wrong_finished": 2,
+      "truncated_max_tokens": 0,
+      "parse_missing": 0,
+      "error": 0,
+      "avg_at_k_pct": 93.33,
+      "per_seed": {
+        "42": {
+          "correct": 28,
+          "wrong_finished": 2,
+          "truncated_max_tokens": 0,
+          "parse_missing": 0,
+          "error": 0,
+          "acc_pct": 93.33
+        }
+      },
+      "avg_tokens": 4991.0,
+      "avg_write_tps": 209.0,
+      "wall_s": 835.4
+    },
+    "multihop": {
+      "label": "basalt-stq300-int8",
+      "passed": 9,
+      "total": 9,
+      "truncated": 0,
+      "by_depth": {
+        "64000": {
+          "passed": 3,
+          "total": 3
+        },
+        "128000": {
+          "passed": 3,
+          "total": 3
+        },
+        "256000": {
+          "passed": 3,
+          "total": 3
+        }
+      }
+    },
+    "breakout": {
+      "label": "basalt-stq300-int8",
+      "finish": "stop",
+      "truncated": false,
+      "written_n": 4924,
+      "write_tps": 340.2,
+      "accept_rate": 0.509,
+      "wall_s": 14.951,
+      "lines": 386,
+      "has_closing_html": true,
+      "node_syntax_ok": true,
+      "js_err": ""
+    }
+  }
+}

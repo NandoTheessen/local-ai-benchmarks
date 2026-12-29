@@ -1,0 +1,11 @@
+Here's a concise summary:
+
+- **What it is:** A lightweight HTTP server built on llama.cpp that exposes LLM capabilities through REST APIs compatible with OpenAI and Anthropic formats, so existing applications can swap in a local model with minimal changes.
+
+- **What it can do:** It handles chat completions, embeddings, reranking, function/tool calling, multimodal inputs (images/video), and speculative decoding — covering most common LLM use cases out of the box.
+
+- **Multi-user ready:** It supports parallel decoding, continuous batching, and configurable server slots, meaning multiple users or requests can be served concurrently rather than one at a time.
+
+- **Highly configurable:** You control everything from model selection (local files, Hugging Face repos, Docker Hub) to GPU offloading, context size, sampling parameters (temperature, top-k, top-p, etc.), KV cache types, and multi-GPU splitting — all via command-line flags or environment variables.
+
+- **Built-in chat UI:** It ships with "Llama Chat," a ready-to-use web interface, so you can start interacting with a model immediately without writing any client code.

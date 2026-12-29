@@ -1,0 +1,108 @@
+{
+  "label": "strata-compact",
+  "engine": "strata",
+  "results": {
+    "humaneval": {
+      "label": "strata-compact",
+      "total": 164,
+      "effort": "low",
+      "temperature": 1.0,
+      "max_tokens": 8192,
+      "seed": 42,
+      "passed": 159,
+      "wrong_finished": 5,
+      "truncated_max_tokens": 0,
+      "timeout": 0,
+      "error": 0,
+      "pass_at_1_pct": 96.95,
+      "avg_write_tps": 212.4,
+      "wall_s": 357.5
+    },
+    "aime2024": {
+      "label": "strata-compact",
+      "problems": 30,
+      "seeds": [
+        42,
+        43,
+        44
+      ],
+      "total_trials": 90,
+      "effort": "high",
+      "max_tokens": 32768,
+      "sampling": {
+        "temperature": 1.0,
+        "top_p": 1.0,
+        "min_p": 0.005
+      },
+      "correct": 88,
+      "wrong_finished": 2,
+      "truncated_max_tokens": 0,
+      "parse_missing": 0,
+      "error": 0,
+      "avg_at_k_pct": 97.78,
+      "per_seed": {
+        "42": {
+          "correct": 30,
+          "wrong_finished": 0,
+          "truncated_max_tokens": 0,
+          "parse_missing": 0,
+          "error": 0,
+          "acc_pct": 100.0
+        },
+        "43": {
+          "correct": 30,
+          "wrong_finished": 0,
+          "truncated_max_tokens": 0,
+          "parse_missing": 0,
+          "error": 0,
+          "acc_pct": 100.0
+        },
+        "44": {
+          "correct": 28,
+          "wrong_finished": 2,
+          "truncated_max_tokens": 0,
+          "parse_missing": 0,
+          "error": 0,
+          "acc_pct": 93.33
+        }
+      },
+      "avg_tokens": 6671.4,
+      "max_tokens_seen": 25126,
+      "avg_write_tps": 222.7,
+      "wall_s": 2622.1
+    },
+    "multihop": {
+      "label": "strata-compact",
+      "passed": 9,
+      "total": 9,
+      "truncated": 0,
+      "by_depth": {
+        "64000": {
+          "passed": 3,
+          "total": 3
+        },
+        "128000": {
+          "passed": 3,
+          "total": 3
+        },
+        "256000": {
+          "passed": 3,
+          "total": 3
+        }
+      }
+    },
+    "breakout": {
+      "label": "strata-compact",
+      "finish": "stop",
+      "truncated": false,
+      "written_n": 9590,
+      "write_tps": 231.0,
+      "accept_rate": null,
+      "wall_s": 41.728,
+      "lines": 544,
+      "has_closing_html": true,
+      "node_syntax_ok": true,
+      "js_err": ""
+    }
+  }
+}

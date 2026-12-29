@@ -1,0 +1,40 @@
+{
+  "timestamp": "2026-12-28T10:59:37Z",
+  "hostname": "06fb3dbacadd",
+  "kernel": "6.8.0-151-generic",
+  "os_cpus": 32,
+  "cgroup_vcpus": 30.72,
+  "cgroup_ram_gib": 27.91,
+  "host_mem": {
+    "rss_gib": null,
+    "ram_total_gib": 29.08,
+    "ram_avail_gib": 27.14,
+    "free_pct": 93.3,
+    "swap_gb": 0.138
+  },
+  "gpus": [
+    {
+      "index": 0,
+      "name": "NVIDIA GeForce RTX 5070 Ti",
+      "driver": "620.73.04",
+      "vram_total_mib": 16303.0,
+      "power_limit_w": 300.0,
+      "pcie_gen_cur": "1",
+      "pcie_width_cur": "16",
+      "pcie_gen_max": "5",
+      "pcie_width_max": "16",
+      "compute_cap": "12.0"
+    }
+  ],
+  "cpu_model": "AMD Ryzen 9 7945HX with Radeon Graphics",
+  "ram_bandwidth": {
+    "method": "omp_stream_copy",
+    "results": {
+      "t1_gbps": 30.76,
+      "t8_gbps": 29.39,
+      "t16_gbps": 29.03,
+      "t30_gbps": 28.58
+    }
+  },
+  "disk_seq_read_mbps": 4540.2
+}

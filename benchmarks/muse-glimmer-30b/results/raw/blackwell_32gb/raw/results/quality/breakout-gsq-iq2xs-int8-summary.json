@@ -1,0 +1,13 @@
+{
+  "label": "gsq-iq2xs-int8",
+  "finish": "stop",
+  "truncated": false,
+  "written_n": 3057,
+  "write_tps": 216.0,
+  "accept_rate": 0.416,
+  "wall_s": 14.31,
+  "lines": 282,
+  "has_closing_html": true,
+  "node_syntax_ok": true,
+  "js_err": ""
+}

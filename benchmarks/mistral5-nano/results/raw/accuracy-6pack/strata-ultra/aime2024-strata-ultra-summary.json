@@ -1,0 +1,53 @@
+{
+  "label": "strata-ultra",
+  "problems": 30,
+  "seeds": [
+    42,
+    43,
+    44
+  ],
+  "total_trials": 90,
+  "effort": "high",
+  "max_tokens": 32768,
+  "sampling": {
+    "temperature": 1.0,
+    "top_p": 1.0,
+    "min_p": 0.005
+  },
+  "correct": 89,
+  "wrong_finished": 1,
+  "truncated_max_tokens": 0,
+  "parse_missing": 0,
+  "error": 0,
+  "avg_at_k_pct": 98.89,
+  "per_seed": {
+    "42": {
+      "correct": 30,
+      "wrong_finished": 0,
+      "truncated_max_tokens": 0,
+      "parse_missing": 0,
+      "error": 0,
+      "acc_pct": 100.0
+    },
+    "43": {
+      "correct": 29,
+      "wrong_finished": 1,
+      "truncated_max_tokens": 0,
+      "parse_missing": 0,
+      "error": 0,
+      "acc_pct": 96.67
+    },
+    "44": {
+      "correct": 30,
+      "wrong_finished": 0,
+      "truncated_max_tokens": 0,
+      "parse_missing": 0,
+      "error": 0,
+      "acc_pct": 100.0
+    }
+  },
+  "avg_tokens": 5633.9,
+  "max_tokens_seen": 25122,
+  "avg_write_tps": 97.4,
+  "wall_s": 5282.1
+}

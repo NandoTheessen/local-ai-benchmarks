@@ -1,0 +1,680 @@
+[strata-qwen4-accuracy] Attempt 1: NVIDIA RTX 5000 Ada Generation on COMMUNITY failed (400): {"detail":"There are no longer any instances available with the requested specifications. Please refresh and try again.","status":400,"title":"Bad Request"} 
+[strata-qwen4-accuracy] Attempt 1: NVIDIA RTX 5000 Ada Generation on SECURE failed (400): {"detail":"There are no longer any instances available with the requested specifications. Please refresh and try again.","status":400,"title":"Bad Request"} 
+[strata-qwen4-accuracy] Attempt 1: NVIDIA L40S on COMMUNITY failed (400): {"detail":"There are no longer any instances available with the requested specifications. Please refresh and try again.","status":400,"title":"Bad Request"} 
+[strata-qwen4-accuracy] Attempt 1: NVIDIA L40S on SECURE failed (400): {"detail":"There are no longer any instances available with the requested specifications. Please refresh and try again.","status":400,"title":"Bad Request"} 
+[strata-qwen4-accuracy] Attempt 1: NVIDIA A40 on COMMUNITY failed (400): {"detail":"There are no longer any instances available with the requested specifications. Please refresh and try again.","status":400,"title":"Bad Request"} 
+[strata-qwen4-accuracy] Attempt 1: NVIDIA A40 on SECURE failed (400): {"detail":"This machine does not have the resources to deploy your pod. Please try a different machine","status":400,"title":"Bad Request"} 
+[strata-qwen4-accuracy] Attempt 1: NVIDIA RTX 6000 Ada Generation on COMMUNITY failed (400): {"detail":"There are no longer any instances available with the requested specifications. Please refresh and try again.","status":400,"title":"Bad Request"} 
+[strata-qwen4-accuracy] Created pod 828t7ygiwt1pwq on SECURE (NVIDIA RTX 6000 Ada Generation, disk=180GB, attempt=1)
+[strata-qwen4-accuracy] Direct SSH ready in 10.2s -> root@<pod-ip>
+/etc/ssh/ssh_config line 53: Unsupported option "gssapiauthentication"
+
+Warning: Permanently added '[<pod-ip>]:37453' (ED25519) to the list of known hosts.
+
+/etc/ssh/ssh_config line 53: Unsupported option "gssapiauthentication"
+
+Warning: Permanently added '[<pod-ip>]:37453' (ED25519) to the list of known hosts.
+
+
+telemetry.py                                    0%    0     0.0KB/s   --:-- ETA
+telemetry.py                                  100% 5784    33.3KB/s   00:00    
+
+strata_harness.py                               0%    0     0.0KB/s   --:-- ETA
+strata_harness.py                             100%   21KB  60.9KB/s   00:00    
+
+setup_strata_pod.sh                             0%    0     0.0KB/s   --:-- ETA
+setup_strata_pod.sh                           100% 7024    40.5KB/s   00:00    
+
+bench_strata_accuracy.py                        0%    0     0.0KB/s   --:-- ETA
+bench_strata_accuracy.py                      100%   20KB 117.3KB/s   00:00    
+
+run_accuracy.sh                                 0%    0     0.0KB/s   --:-- ETA
+run_accuracy.sh                               100%  576     3.3KB/s   00:00    
+/etc/ssh/ssh_config line 53: Unsupported option "gssapiauthentication"
+
+Warning: Permanently added '[<pod-ip>]:37453' (ED25519) to the list of known hosts.
+
+[strata-qwen4-accuracy] Running remote command via SSH...
+/etc/ssh/ssh_config line 53: Unsupported option "gssapiauthentication"
+
+Warning: Permanently added '[<pod-ip>]:37453' (ED25519) to the list of known hosts.
+
+=== [1/6] Hardware & Host Fingerprint (mode=accuracy tier=accuracy-pod) ===
+Thu Dec 24 11:00:43 UTC 2026
+name, driver_version, memory.total [MiB], power.limit [W], power.default_limit [W], power.max_limit [W], compute_cap, pcie.link.gen.max, pcie.link.gen.current, pcie.link.width.max, pcie.link.width.current
+NVIDIA RTX 6000 Ada Generation, 595.112.13, 49140 MiB, 300.00 W, 300.00 W, 300.00 W, 8.9, 4, 1, 16, 16
+CPU(s):                                  128
+Model name:                              AMD EPYC 9354 32-Core Processor
+Thread(s) per core:                      2
+Core(s) per socket:                      32
+Socket(s):                               2
+CPU(s) scaling MHz:                      46%
+CPU max MHz:                             3800.2410
+CPU min MHz:                             1500.0000
+NUMA node(s):                            2
+NUMA node0 CPU(s):                       0-31,64-95
+NUMA node1 CPU(s):                       32-63,96-127
+cgroup cpu.max: none
+cgroup cpuset:  none
+               total        used        free      shared  buff/cache   available
+Mem:           1.5Ti       117Gi       857Gi       147Mi       544Gi       1.4Ti
+Swap:             0B          0B          0B
+Filesystem      Size  Used Avail Use% Mounted on
+overlay         180G   16M  180G   1% /
+overlay         180G   16M  180G   1% /
+=== [2/6] Dependencies ===
+W: https://developer.download.nvidia.com/compute/cuda/repos/ubuntu2404/x86_64/InRelease: Key is stored in legacy trusted.gpg keyring (/etc/apt/trusted.gpg), see the DEPRECATION section in apt-key(8) for details.
+debconf: delaying package configuration, since apt-utils is not installed
+WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager, possibly rendering your system unusable. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv. Use the --root-user-action option if you know what you are doing and want to suppress this warning.
+=== [3/6] Measure Host RAM Bandwidth (STREAM Triad, 768 MB) ===
+threads=1 triad_gbps=40.08 best_s=0.0201
+threads=2 triad_gbps=77.94 best_s=0.0103
+threads=4 triad_gbps=149.01 best_s=0.0054
+threads=6 triad_gbps=207.87 best_s=0.0039
+threads=8 triad_gbps=181.51 best_s=0.0044
+threads=12 triad_gbps=403.46 best_s=0.0020
+threads=16 triad_gbps=442.07 best_s=0.0018
+=== [4/6] Install Strata Terminal (official latest release) ===
+Strata Terminal installer
+  This computer: Linux x86_64 (linux-x86_64), graphics: NVIDIA RTX 6000 Ada Generation
+  Release folder: https://github.com/Niko1221/Strata/releases/latest/download
+  Terminal 0.1.93 (92 MB)
+Downloading…
+  Checksum ok.
+Checking the release's signature…
+  Signature ok.
+Installed. Run: strata launch
+/root/.local/bin/strata
+strata 0.2.41 (build 0.1.93; python 3.12.15 at /root/.local/share/strata/terminal/0.1.93/python/bin/python3.12)
+=== [5/6] Build llama.cpp @ dd3417bdc (single target SM arch) ===
+Cloning into '/root/strata_bench/llama.cpp'...
+Updating files:   0% (2/5331)
+Updating files:   1% (54/5331)
+Updating files:   2% (107/5331)
+Updating files:   3% (160/5331)
+Updating files:   4% (214/5331)
+Updating files:   5% (267/5331)
+Updating files:   6% (320/5331)
+Updating files:   7% (374/5331)
+Updating files:   8% (427/5331)
+Updating files:   9% (480/5331)
+Updating files:  10% (534/5331)
+Updating files:  11% (587/5331)
+Updating files:  12% (640/5331)
+Updating files:  13% (694/5331)
+Updating files:  14% (747/5331)
+Updating files:  15% (800/5331)
+Updating files:  16% (853/5331)
+Updating files:  17% (907/5331)
+Updating files:  18% (960/5331)
+Updating files:  19% (1013/5331)
+Updating files:  20% (1067/5331)
+Updating files:  21% (1120/5331)
+Updating files:  22% (1173/5331)
+Updating files:  23% (1227/5331)
+Updating files:  24% (1280/5331)
+Updating files:  25% (1333/5331)
+Updating files:  26% (1387/5331)
+Updating files:  27% (1440/5331)
+Updating files:  28% (1493/5331)
+Updating files:  29% (1546/5331)
+Updating files:  30% (1600/5331)
+Updating files:  31% (1653/5331)
+Updating files:  32% (1706/5331)
+Updating files:  33% (1760/5331)
+Updating files:  34% (1813/5331)
+Updating files:  35% (1866/5331)
+Updating files:  36% (1920/5331)
+Updating files:  37% (1973/5331)
+Updating files:  38% (2026/5331)
+Updating files:  39% (2080/5331)
+Updating files:  40% (2133/5331)
+Updating files:  41% (2186/5331)
+Updating files:  42% (2240/5331)
+Updating files:  43% (2293/5331)
+Updating files:  44% (2346/5331)
+Updating files:  45% (2399/5331)
+Updating files:  46% (2453/5331)
+Updating files:  47% (2506/5331)
+Updating files:  48% (2559/5331)
+Updating files:  49% (2613/5331)
+Updating files:  50% (2666/5331)
+Updating files:  50% (2681/5331)
+Updating files:  51% (2719/5331)
+Updating files:  52% (2773/5331)
+Updating files:  53% (2826/5331)
+Updating files:  54% (2879/5331)
+Updating files:  55% (2933/5331)
+Updating files:  56% (2986/5331)
+Updating files:  57% (3039/5331)
+Updating files:  58% (3092/5331)
+Updating files:  59% (3146/5331)
+Updating files:  60% (3199/5331)
+Updating files:  61% (3252/5331)
+Updating files:  62% (3306/5331)
+Updating files:  63% (3359/5331)
+Updating files:  64% (3412/5331)
+Updating files:  65% (3466/5331)
+Updating files:  66% (3519/5331)
+Updating files:  67% (3572/5331)
+Updating files:  68% (3626/5331)
+Updating files:  69% (3679/5331)
+Updating files:  70% (3732/5331)
+Updating files:  71% (3786/5331)
+Updating files:  72% (3839/5331)
+Updating files:  73% (3892/5331)
+Updating files:  74% (3945/5331)
+Updating files:  75% (3999/5331)
+Updating files:  76% (4052/5331)
+Updating files:  77% (4105/5331)
+Updating files:  78% (4159/5331)
+Updating files:  79% (4212/5331)
+Updating files:  80% (4265/5331)
+Updating files:  81% (4319/5331)
+Updating files:  82% (4372/5331)
+Updating files:  83% (4425/5331)
+Updating files:  84% (4479/5331)
+Updating files:  85% (4532/5331)
+Updating files:  86% (4585/5331)
+Updating files:  87% (4638/5331)
+Updating files:  88% (4692/5331)
+Updating files:  89% (4745/5331)
+Updating files:  90% (4798/5331)
+Updating files:  91% (4852/5331)
+Updating files:  92% (4905/5331)
+Updating files:  93% (4958/5331)
+Updating files:  94% (5012/5331)
+Updating files:  95% (5065/5331)
+Updating files:  96% (5118/5331)
+Updating files:  97% (5172/5331)
+Updating files:  98% (5225/5331)
+Updating files:  99% (5278/5331)
+Updating files: 100% (5331/5331)
+Updating files: 100% (5331/5331), done.
+Note: switching to 'dd3417bdc'.
+
+You are in 'detached HEAD' state. You can look around, make experimental
+changes and commit them, and you can discard any commits you make in this
+state without impacting any branches by switching back to a branch.
+
+If you want to create a new branch to retain commits you create, you may
+do so (now or later) by using -c with the switch command. Example:
+
+  git switch -c <new-branch-name>
+
+Or undo this operation with:
+
+  git switch -
+
+Turn off this advice by setting config variable advice.detachedHead to false
+
+HEAD is now at dd3417bdc vocab: fix the int32 overflow of the detokenized length (#33802)
+Building llama.cpp for sm_89 with -j 24
+CMAKE_BUILD_TYPE=Release
+[1/352] Building CXX object ggml/src/CMakeFiles/ggml-cpu.dir/ggml-cpu/hbm.cpp.o
+[2/352] Building CXX object ggml/src/CMakeFiles/ggml-base.dir/ggml-threading.cpp.o
+[3/352] Building CXX object ggml/src/CMakeFiles/ggml-base.dir/ggml.cpp.o
+[4/352] Building CXX object ggml/src/CMakeFiles/ggml.dir/ggml-backend-dl.cpp.o
+[5/352] Building C object ggml/src/CMakeFiles/ggml-base.dir/ggml-alloc.c.o
+[6/352] Building CXX object ggml/src/CMakeFiles/ggml-cpu.dir/ggml-cpu/traits.cpp.o
+[7/352] Building CXX object ggml/src/CMakeFiles/ggml-cpu.dir/ggml-cpu/amx/mmq.cpp.o
+[8/352] Building CXX object ggml/src/CMakeFiles/ggml-cpu.dir/ggml-cpu/vec.cpp.o
+[9/352] Building CXX object ggml/src/CMakeFiles/ggml-cpu.dir/ggml-cpu/amx/amx.cpp.o
+[10/352] Building CXX object ggml/src/CMakeFiles/ggml-cpu.dir/ggml-cpu/ggml-cpu.cpp.o
+[11/352] Building CXX object ggml/src/CMakeFiles/ggml-base.dir/ggml-opt.cpp.o
+[12/352] Building C object ggml/src/CMakeFiles/ggml-cpu.dir/ggml-cpu/ggml-cpu.c.o
+[13/352] Building CXX object ggml/src/CMakeFiles/ggml-cpu.dir/ggml-cpu/tiled/tiled-kernel.cpp.o
+[14/352] Building CXX object ggml/src/CMakeFiles/ggml.dir/ggml-backend-reg.cpp.o
+[15/352] Building C object ggml/src/CMakeFiles/ggml-cpu.dir/ggml-cpu/quants.c.o
+[16/352] Building CXX object ggml/src/CMakeFiles/ggml-cpu.dir/ggml-cpu/binary-ops.cpp.o
+[17/352] Building C object ggml/src/CMakeFiles/ggml-cpu.dir/ggml-cpu/arch/x86/quants.c.o
+[18/352] Building C object ggml/src/CMakeFiles/ggml-base.dir/ggml.c.o
+[19/352] Building CXX object ggml/src/CMakeFiles/ggml-cpu.dir/ggml-cpu/unary-ops.cpp.o
+[20/352] Building CXX object ggml/src/CMakeFiles/ggml-base.dir/ggml-backend.cpp.o
+[21/352] Building CXX object ggml/src/CMakeFiles/ggml-base.dir/gguf.cpp.o
+[22/352] Building CXX object ggml/src/CMakeFiles/ggml-cpu.dir/ggml-cpu/tiled/tiled.cpp.o
+[23/352] Building CUDA object ggml/src/ggml-cuda/CMakeFiles/ggml-cuda.dir/acc.cu.o
+[24/352] Building CUDA object ggml/src/ggml-cuda/CMakeFiles/ggml-cuda.dir/add-id.cu.o
+[25/352] Building CUDA object ggml/src/ggml-cuda/CMakeFiles/ggml-cuda.dir/arange.cu.o
+[26/352] Building CUDA object ggml/src/ggml-cuda/CMakeFiles/ggml-cuda.dir/col2im-1d.cu.o
+[27/352] Building CUDA object ggml/src/ggml-cuda/CMakeFiles/ggml-cuda.dir/argmax.cu.o
+[28/352] Building CUDA object ggml/src/ggml-cuda/CMakeFiles/ggml-cuda.dir/clamp.cu.o
+[29/352] Building CUDA object ggml/src/ggml-cuda/CMakeFiles/ggml-cuda.dir/conv-transpose-1d.cu.o
+[30/352] Building CUDA object ggml/src/ggml-cuda/CMakeFiles/ggml-cuda.dir/batch-copy.cu.o
+[31/352] Building CUDA object ggml/src/ggml-cuda/CMakeFiles/ggml-cuda.dir/allreduce.cu.o
+[32/352] Building CUDA object ggml/src/ggml-cuda/CMakeFiles/ggml-cuda.dir/conv2d-dw.cu.o
+[33/352] Building CUDA object ggml/src/ggml-cuda/CMakeFiles/ggml-cuda.dir/conv2d-transpose.cu.o
+[34/352] Building CXX object ggml/src/CMakeFiles/ggml-base.dir/ggml-backend-meta.cpp.o
+[35/352] Building CXX object ggml/src/CMakeFiles/ggml-cpu.dir/ggml-cpu/repack.cpp.o
+[36/352] Building CXX object ggml/src/CMakeFiles/ggml-cpu.dir/ggml-cpu/arch/x86/repack.cpp.o
+[37/352] Building CXX object ggml/src/CMakeFiles/ggml-cpu.dir/ggml-cpu/llamafile/sgemm.cpp.o
+[38/352] Building CUDA object ggml/src/ggml-cuda/CMakeFiles/ggml-cuda.dir/count-equal.cu.o
+[39/352] Building CUDA object ggml/src/ggml-cuda/CMakeFiles/ggml-cuda.dir/cross-entropy-loss.cu.o
+[40/352] Building CUDA object ggml/src/ggml-cuda/CMakeFiles/ggml-cuda.dir/concat.cu.o
+[41/352] Building CUDA object ggml/src/ggml-cuda/CMakeFiles/ggml-cuda.dir/conv2d.cu.o
+[42/352] Building CUDA object ggml/src/ggml-cuda/CMakeFiles/ggml-cuda.dir/fill.cu.o
+[43/352] Building CUDA object ggml/src/ggml-cuda/CMakeFiles/ggml-cuda.dir/diag.cu.o
+[44/352] Building CUDA object ggml/src/ggml-cuda/CMakeFiles/ggml-cuda.dir/dsv4-hc.cu.o
+[45/352] Building CUDA object ggml/src/ggml-cuda/CMakeFiles/ggml-cuda.dir/fattn-tile.cu.o
+[46/352] Building C object ggml/src/CMakeFiles/ggml-base.dir/ggml-quants.c.o
+[47/352] Linking CXX shared library bin/libggml-base.so.1.2.0
+[48/352] Creating library symlink bin/libggml-base.so.1 bin/libggml-base.so
+[49/352] Building CUDA object ggml/src/ggml-cuda/CMakeFiles/ggml-cuda.dir/fp8.cu.o
+[50/352] Building CUDA object ggml/src/ggml-cuda/CMakeFiles/ggml-cuda.dir/cpy.cu.o
+[51/352] Building CUDA object ggml/src/ggml-cuda/CMakeFiles/ggml-cuda.dir/conv3d.cu.o
+[52/352] Building CUDA object ggml/src/ggml-cuda/CMakeFiles/ggml-cuda.dir/fwht.cu.o
+[53/352] Building CUDA object ggml/src/ggml-cuda/CMakeFiles/ggml-cuda.dir/gla.cu.o
+[54/352] Building CUDA object ggml/src/ggml-cuda/CMakeFiles/ggml-cuda.dir/im2col.cu.o
+[55/352] Building CUDA object ggml/src/ggml-cuda/CMakeFiles/ggml-cuda.dir/convert.cu.o
+[56/352] Building CUDA object ggml/src/ggml-cuda/CMakeFiles/ggml-cuda.dir/gated-delta-net-mma.cu.o
+[57/352] Building CUDA object ggml/src/ggml-cuda/CMakeFiles/ggml-cuda.dir/internal-ops.cu.o
+[58/352] Building CXX object ggml/src/CMakeFiles/ggml-cpu.dir/ggml-cpu/ops.cpp.o
+[59/352] Building CUDA object ggml/src/ggml-cuda/CMakeFiles/ggml-cuda.dir/gated_delta_net.cu.o
+[60/352] Linking CXX shared library bin/libggml-cpu.so.1.2.0
+[61/352] Creating library symlink bin/libggml-cpu.so.1 bin/libggml-cpu.so
+[62/352] Building CUDA object ggml/src/ggml-cuda/CMakeFiles/ggml-cuda.dir/mmf.cu.o
+[63/352] Building CUDA object ggml/src/ggml-cuda/CMakeFiles/ggml-cuda.dir/fusion.cu.o
+[64/352] Building CUDA object ggml/src/ggml-cuda/CMakeFiles/ggml-cuda.dir/inkling2.cu.o
+[65/352] Building CUDA object ggml/src/ggml-cuda/CMakeFiles/ggml-cuda.dir/cumsum.cu.o
+[66/352] Building CUDA object ggml/src/ggml-cuda/CMakeFiles/ggml-cuda.dir/opt-step-adamw.cu.o
+[67/352] Building CUDA object ggml/src/ggml-cuda/CMakeFiles/ggml-cuda.dir/moe-weighted-reduction.cu.o
+[68/352] Building CUDA object ggml/src/ggml-cuda/CMakeFiles/ggml-cuda.dir/out-prod.cu.o
+[69/352] Building CUDA object ggml/src/ggml-cuda/CMakeFiles/ggml-cuda.dir/mmid.cu.o
+[70/352] Building CUDA object ggml/src/ggml-cuda/CMakeFiles/ggml-cuda.dir/opt-step-sgd.cu.o
+[71/352] Building CUDA object ggml/src/ggml-cuda/CMakeFiles/ggml-cuda.dir/pad.cu.o
+[72/352] Building CUDA object ggml/src/ggml-cuda/CMakeFiles/ggml-cuda.dir/pad_reflect_1d.cu.o
+[73/352] Building CUDA object ggml/src/ggml-cuda/CMakeFiles/ggml-cuda.dir/pool1d.cu.o
+[74/352] Building CUDA object ggml/src/ggml-cuda/CMakeFiles/ggml-cuda.dir/pool2d.cu.o
+[75/352] Building CUDA object ggml/src/ggml-cuda/CMakeFiles/ggml-cuda.dir/roll.cu.o
+[76/352] Building CUDA object ggml/src/ggml-cuda/CMakeFiles/ggml-cuda.dir/getrows.cu.o
+[77/352] Building CUDA object ggml/src/ggml-cuda/CMakeFiles/ggml-cuda.dir/mmq.cu.o
+[78/352] Building CUDA object ggml/src/ggml-cuda/CMakeFiles/ggml-cuda.dir/mean.cu.o
+[79/352] Building CUDA object ggml/src/ggml-cuda/CMakeFiles/ggml-cuda.dir/ggml-cuda.cu.o
+[80/352] Building CUDA object ggml/src/ggml-cuda/CMakeFiles/ggml-cuda.dir/sleep.cu.o
+[81/352] Building CUDA object ggml/src/ggml-cuda/CMakeFiles/ggml-cuda.dir/scale.cu.o
+[82/352] Building CUDA object ggml/src/ggml-cuda/CMakeFiles/ggml-cuda.dir/snake.cu.o
+[83/352] Building CUDA object ggml/src/ggml-cuda/CMakeFiles/ggml-cuda.dir/set.cu.o
+[84/352] Building CUDA object ggml/src/ggml-cuda/CMakeFiles/ggml-cuda.dir/softcap.cu.o
+[85/352] Building CUDA object ggml/src/ggml-cuda/CMakeFiles/ggml-cuda.dir/quantize.cu.o
+[86/352] Building CUDA object ggml/src/ggml-cuda/CMakeFiles/ggml-cuda.dir/sumrows.cu.o
+[87/352] Building CUDA object ggml/src/ggml-cuda/CMakeFiles/ggml-cuda.dir/norm.cu.o
+[88/352] Building CUDA object ggml/src/ggml-cuda/CMakeFiles/ggml-cuda.dir/tsembd.cu.o
+[89/352] Building CUDA object ggml/src/ggml-cuda/CMakeFiles/ggml-cuda.dir/top-k-mask.cu.o
+[90/352] Building CUDA object ggml/src/ggml-cuda/CMakeFiles/ggml-cuda.dir/ssm-conv.cu.o
+[91/352] Building CUDA object ggml/src/ggml-cuda/CMakeFiles/ggml-cuda.dir/tri.cu.o
+[92/352] Building CUDA object ggml/src/ggml-cuda/CMakeFiles/ggml-cuda.dir/set-rows.cu.o
+[93/352] Building CUDA object ggml/src/ggml-cuda/CMakeFiles/ggml-cuda.dir/solve_tri.cu.o
+[94/352] Building CUDA object ggml/src/ggml-cuda/CMakeFiles/ggml-cuda.dir/upscale.cu.o
+[95/352] Building CUDA object ggml/src/ggml-cuda/CMakeFiles/ggml-cuda.dir/softmax.cu.o
+[96/352] Building CUDA object ggml/src/ggml-cuda/CMakeFiles/ggml-cuda.dir/wkv.cu.o
+[97/352] Building CUDA object ggml/src/ggml-cuda/CMakeFiles/ggml-cuda.dir/rope.cu.o
+[98/352] Building CUDA object ggml/src/ggml-cuda/CMakeFiles/ggml-cuda.dir/lightning-indexer.cu.o
+[99/352] Building CUDA object ggml/src/ggml-cuda/CMakeFiles/ggml-cuda.dir/sum.cu.o
+[100/352] Building CUDA object ggml/src/ggml-cuda/CMakeFiles/ggml-cuda.dir/ssm-scan.cu.o
+[101/352] Building CUDA object ggml/src/ggml-cuda/CMakeFiles/ggml-cuda.dir/top-k.cu.o
+[102/352] Building CUDA object ggml/src/ggml-cuda/CMakeFiles/ggml-cuda.dir/unary.cu.o
+[103/352] Building CUDA object ggml/src/ggml-cuda/CMakeFiles/ggml-cuda.dir/topk-moe.cu.o
+[104/352] Building CUDA object ggml/src/ggml-cuda/CMakeFiles/ggml-cuda.dir/mmq-few.cu.o
+[105/352] Building CUDA object ggml/src/ggml-cuda/CMakeFiles/ggml-cuda.dir/fattn.cu.o
+[106/352] Building CUDA object ggml/src/ggml-cuda/CMakeFiles/ggml-cuda.dir/binbcast.cu.o
+[107/352] Building CUDA object ggml/src/ggml-cuda/CMakeFiles/ggml-cuda.dir/argsort.cu.o
+[108/352] Building CUDA object ggml/src/ggml-cuda/CMakeFiles/ggml-cuda.dir/template-instances/mmq-instance-iq4_nl.cu.o
+[109/352] Building CUDA object ggml/src/ggml-cuda/CMakeFiles/ggml-cuda.dir/template-instances/mmq-instance-iq3_xxs.cu.o
+[110/352] Building CUDA object ggml/src/ggml-cuda/CMakeFiles/ggml-cuda.dir/template-instances/mmq-instance-iq1_s.cu.o
+[111/352] Building CUDA object ggml/src/ggml-cuda/CMakeFiles/ggml-cuda.dir/template-instances/mmq-instance-q2_0.cu.o
+[112/352] Building CUDA object ggml/src/ggml-cuda/CMakeFiles/ggml-cuda.dir/template-instances/mmq-instance-iq3_s.cu.o
+[113/352] Building CUDA object ggml/src/ggml-cuda/CMakeFiles/ggml-cuda.dir/template-instances/mmq-instance-q1_0.cu.o
+[114/352] Building CUDA object ggml/src/ggml-cuda/CMakeFiles/ggml-cuda.dir/template-instances/mmq-instance-iq2_xxs.cu.o
+[115/352] Building CUDA object ggml/src/ggml-cuda/CMakeFiles/ggml-cuda.dir/template-instances/mmq-instance-q4_0.cu.o
+[116/352] Building CUDA object ggml/src/ggml-cuda/CMakeFiles/ggml-cuda.dir/template-instances/mmq-instance-iq2_s.cu.o
+[117/352] Building CUDA object ggml/src/ggml-cuda/CMakeFiles/ggml-cuda.dir/template-instances/mmq-instance-iq2_xs.cu.o
+[118/352] Building CUDA object ggml/src/ggml-cuda/CMakeFiles/ggml-cuda.dir/template-instances/mmq-instance-q5_0.cu.o
+[119/352] Building CUDA object ggml/src/ggml-cuda/CMakeFiles/ggml-cuda.dir/mmvq.cu.o
+[120/352] Building CUDA object ggml/src/ggml-cuda/CMakeFiles/ggml-cuda.dir/template-instances/mmq-instance-q4_1.cu.o
+[121/352] Building CUDA object ggml/src/ggml-cuda/CMakeFiles/ggml-cuda.dir/template-instances/mmq-instance-q3_k.cu.o
+[122/352] Building CUDA object ggml/src/ggml-cuda/CMakeFiles/ggml-cuda.dir/template-instances/mmf-instance-ncols_1.cu.o
+[123/352] Building CUDA object ggml/src/ggml-cuda/CMakeFiles/ggml-cuda.dir/template-instances/mmf-instance-ncols_11.cu.o
+[124/352] Building CUDA object ggml/src/ggml-cuda/CMakeFiles/ggml-cuda.dir/template-instances/mmq-instance-iq4_xs.cu.o
+[125/352] Building CUDA object ggml/src/ggml-cuda/CMakeFiles/ggml-cuda.dir/template-instances/mmf-instance-ncols_12.cu.o
+[126/352] Building CUDA object ggml/src/ggml-cuda/CMakeFiles/ggml-cuda.dir/template-instances/mmf-instance-ncols_10.cu.o
+[127/352] Building CUDA object ggml/src/ggml-cuda/CMakeFiles/ggml-cuda.dir/template-instances/mmf-instance-ncols_15.cu.o
+[128/352] Building CUDA object ggml/src/ggml-cuda/CMakeFiles/ggml-cuda.dir/template-instances/mmf-instance-ncols_14.cu.o
+[129/352] Building CUDA object ggml/src/ggml-cuda/CMakeFiles/ggml-cuda.dir/template-instances/mmf-instance-ncols_13.cu.o
+[130/352] Building CUDA object ggml/src/ggml-cuda/CMakeFiles/ggml-cuda.dir/template-instances/mmf-instance-ncols_2.cu.o
+[131/352] Building CUDA object ggml/src/ggml-cuda/CMakeFiles/ggml-cuda.dir/template-instances/mmq-instance-q5_1.cu.o
+[132/352] Building CUDA object ggml/src/ggml-cuda/CMakeFiles/ggml-cuda.dir/template-instances/mmf-instance-ncols_3.cu.o
+[133/352] Building CUDA object ggml/src/ggml-cuda/CMakeFiles/ggml-cuda.dir/template-instances/mmf-instance-ncols_16.cu.o
+[134/352] Building CUDA object ggml/src/ggml-cuda/CMakeFiles/ggml-cuda.dir/template-instances/mmf-instance-ncols_5.cu.o
+[135/352] Building CUDA object ggml/src/ggml-cuda/CMakeFiles/ggml-cuda.dir/mmvf.cu.o
+[136/352] Building CUDA object ggml/src/ggml-cuda/CMakeFiles/ggml-cuda.dir/template-instances/mmf-instance-ncols_4.cu.o
+[137/352] Building CUDA object ggml/src/ggml-cuda/CMakeFiles/ggml-cuda.dir/template-instances/mmf-instance-ncols_8.cu.o
+[138/352] Building CUDA object ggml/src/ggml-cuda/CMakeFiles/ggml-cuda.dir/template-instances/mmf-instance-ncols_6.cu.o
+[139/352] Building CUDA object ggml/src/ggml-cuda/CMakeFiles/ggml-cuda.dir/template-instances/mmf-instance-ncols_7.cu.o
+[140/352] Building CUDA object ggml/src/ggml-cuda/CMakeFiles/ggml-cuda.dir/template-instances/fattn-tile-instance-f16-f16-dkq320-dv256.cu.o
+[141/352] Building CUDA object ggml/src/ggml-cuda/CMakeFiles/ggml-cuda.dir/template-instances/mmq-instance-q2_k.cu.o
+[142/352] Building CUDA object ggml/src/ggml-cuda/CMakeFiles/ggml-cuda.dir/template-instances/mmf-instance-ncols_9.cu.o
+[143/352] Building CUDA object ggml/src/ggml-cuda/CMakeFiles/ggml-cuda.dir/template-instances/fattn-vec-instance-f16-f16.cu.o
+[144/352] Building CUDA object ggml/src/ggml-cuda/CMakeFiles/ggml-cuda.dir/template-instances/mmq-instance-q4_k.cu.o
+[145/352] Building CUDA object ggml/src/ggml-cuda/CMakeFiles/ggml-cuda.dir/template-instances/fattn-tile-instance-f16-f16-dkq192-dv128.cu.o
+[146/352] Building CUDA object ggml/src/ggml-cuda/CMakeFiles/ggml-cuda.dir/template-instances/fattn-mma-f16-instance-f16-f16-ncols1_1-ncols2_32.cu.o
+[147/352] Building CUDA object ggml/src/ggml-cuda/CMakeFiles/ggml-cuda.dir/template-instances/mmq-instance-q5_k.cu.o
+[148/352] Building CUDA object ggml/src/ggml-cuda/CMakeFiles/ggml-cuda.dir/template-instances/mmq-instance-q8_0.cu.o
+[149/352] Building CUDA object ggml/src/ggml-cuda/CMakeFiles/ggml-cuda.dir/template-instances/fattn-mma-f16-instance-f16-f16-ncols1_1-ncols2_16.cu.o
+[150/352] Building CUDA object ggml/src/ggml-cuda/CMakeFiles/ggml-cuda.dir/template-instances/fattn-tile-instance-f16-f16-dkq40-dv40.cu.o
+[151/352] Building CUDA object ggml/src/ggml-cuda/CMakeFiles/ggml-cuda.dir/template-instances/mmq-instance-mxfp4.cu.o
+[152/352] Building CUDA object ggml/src/ggml-cuda/CMakeFiles/ggml-cuda.dir/template-instances/fattn-mma-f16-instance-f16-f16-ncols1_2-ncols2_16.cu.o
+[153/352] Building CUDA object ggml/src/ggml-cuda/CMakeFiles/ggml-cuda.dir/template-instances/fattn-mma-f16-instance-f16-f16-ncols1_2-ncols2_32.cu.o
+[154/352] Building CUDA object ggml/src/ggml-cuda/CMakeFiles/ggml-cuda.dir/template-instances/fattn-tile-instance-f16-f16-dkq72-dv72.cu.o
+[155/352] Building CUDA object ggml/src/ggml-cuda/CMakeFiles/ggml-cuda.dir/template-instances/fattn-tile-instance-f16-f16-dkq112-dv112.cu.o
+[156/352] Building CUDA object ggml/src/ggml-cuda/CMakeFiles/ggml-cuda.dir/template-instances/fattn-tile-instance-f16-f16-dkq576-dv512.cu.o
+[157/352] Building CUDA object ggml/src/ggml-cuda/CMakeFiles/ggml-cuda.dir/template-instances/fattn-tile-instance-f16-f16-dkq80-dv80.cu.o
+[158/352] Building CUDA object ggml/src/ggml-cuda/CMakeFiles/ggml-cuda.dir/template-instances/mmq-instance-q6_k.cu.o
+[159/352] Building CUDA object ggml/src/ggml-cuda/CMakeFiles/ggml-cuda.dir/template-instances/fattn-tile-instance-f16-f16-dkq96-dv96.cu.o
+[160/352] Building CUDA object ggml/src/ggml-cuda/CMakeFiles/ggml-cuda.dir/template-instances/fattn-mma-f16-instance-f16-f16-ncols1_4-ncols2_16.cu.o
+[161/352] Building CUDA object ggml/src/ggml-cuda/CMakeFiles/ggml-cuda.dir/template-instances/fattn-tile-instance-f16-f16-dkq64-dv64.cu.o
+[162/352] Building CUDA object ggml/src/ggml-cuda/CMakeFiles/ggml-cuda.dir/template-instances/fattn-mma-f16-instance-f16-f16-ncols1_16-ncols2_2.cu.o
+[163/352] Building CUDA object ggml/src/ggml-cuda/CMakeFiles/ggml-cuda.dir/template-instances/fattn-vec-instance-bf16-bf16.cu.o
+[164/352] Building CUDA object ggml/src/ggml-cuda/CMakeFiles/ggml-cuda.dir/template-instances/fattn-tile-instance-f16-f16-dkq512-dv512.cu.o
+[165/352] Building CXX object src/CMakeFiles/llama.dir/Unity/unity_11_cxx.cxx.o
+[166/352] Building CXX object src/CMakeFiles/llama.dir/Unity/unity_9_cxx.cxx.o
+[167/352] Building CXX object src/CMakeFiles/llama.dir/Unity/unity_10_cxx.cxx.o
+[168/352] Building CXX object src/CMakeFiles/llama.dir/Unity/unity_8_cxx.cxx.o
+[169/352] Building CUDA object ggml/src/ggml-cuda/CMakeFiles/ggml-cuda.dir/template-instances/fattn-vec-instance-q8_0-q8_0.cu.o
+[170/352] Building CUDA object ggml/src/ggml-cuda/CMakeFiles/ggml-cuda.dir/template-instances/fattn-vec-instance-q4_0-q4_0.cu.o
+[171/352] Building CXX object src/CMakeFiles/llama.dir/Unity/unity_7_cxx.cxx.o
+[172/352] Building CUDA object ggml/src/ggml-cuda/CMakeFiles/ggml-cuda.dir/template-instances/fattn-tile-instance-f16-f16-dkq128-dv128.cu.o
+[173/352] Building CXX object src/CMakeFiles/llama.dir/Unity/unity_6_cxx.cxx.o
+[174/352] Building CUDA object ggml/src/ggml-cuda/CMakeFiles/ggml-cuda.dir/template-instances/fattn-mma-f16-instance-f16-f16-ncols1_2-ncols2_8.cu.o
+[175/352] Building CXX object src/CMakeFiles/llama.dir/Unity/unity_5_cxx.cxx.o
+[176/352] Building CXX object src/CMakeFiles/llama.dir/llama.cpp.o
+[177/352] Building CXX object src/CMakeFiles/llama.dir/llama-adapter.cpp.o
+[178/352] Building CXX object src/CMakeFiles/llama.dir/Unity/unity_0_cxx.cxx.o
+[179/352] Building CXX object src/CMakeFiles/llama.dir/Unity/unity_3_cxx.cxx.o
+[180/352] Building CXX object src/CMakeFiles/llama.dir/Unity/unity_4_cxx.cxx.o
+[181/352] Building CXX object src/CMakeFiles/llama.dir/llama-cparams.cpp.o
+[182/352] Building CUDA object ggml/src/ggml-cuda/CMakeFiles/ggml-cuda.dir/template-instances/fattn-vec-instance-f8_e4m3-f8_e4m3.cu.o
+[183/352] Building CXX object src/CMakeFiles/llama.dir/Unity/unity_2_cxx.cxx.o
+[184/352] Building CXX object src/CMakeFiles/llama.dir/llama-chat.cpp.o
+[185/352] Building CUDA object ggml/src/ggml-cuda/CMakeFiles/ggml-cuda.dir/template-instances/fattn-mma-f16-instance-f16-f16-ncols1_4-ncols2_8.cu.o
+[186/352] Building CXX object src/CMakeFiles/llama.dir/llama-io.cpp.o
+[187/352] Building CUDA object ggml/src/ggml-cuda/CMakeFiles/ggml-cuda.dir/template-instances/fattn-mma-f16-instance-f16-f16-ncols1_1-ncols2_8.cu.o
+[188/352] Building CXX object src/CMakeFiles/llama.dir/llama-hparams.cpp.o
+[189/352] Building CUDA object ggml/src/ggml-cuda/CMakeFiles/ggml-cuda.dir/template-instances/fattn-mma-f16-instance-f16-f16-ncols1_4-ncols2_4.cu.o
+[190/352] Building CXX object src/CMakeFiles/llama.dir/llama-arch.cpp.o
+[191/352] Building CXX object src/CMakeFiles/llama.dir/llama-impl.cpp.o
+[192/352] Building CUDA object ggml/src/ggml-cuda/CMakeFiles/ggml-cuda.dir/template-instances/fattn-mma-f16-instance-f16-f16-ncols1_16-ncols2_4.cu.o
+[193/352] Building CXX object src/CMakeFiles/llama.dir/Unity/unity_1_cxx.cxx.o
+[194/352] Building CXX object src/CMakeFiles/llama.dir/llama-batch.cpp.o
+[195/352] Building CUDA object ggml/src/ggml-cuda/CMakeFiles/ggml-cuda.dir/template-instances/fattn-mma-f16-instance-f16-f16-ncols1_8-ncols2_2.cu.o
+[196/352] Building CXX object src/CMakeFiles/llama.dir/llama-kv-cache-iswa.cpp.o
+[197/352] Building CXX object src/CMakeFiles/llama.dir/llama-kv-cache-dsa.cpp.o
+[198/352] Building CXX object src/CMakeFiles/llama.dir/llama-kv-cache-dsa-iswa.cpp.o
+[199/352] Building CXX object src/CMakeFiles/llama.dir/llama-memory.cpp.o
+[200/352] Building CXX object src/CMakeFiles/llama.dir/llama-kv-cache-msa.cpp.o
+[201/352] Building CUDA object ggml/src/ggml-cuda/CMakeFiles/ggml-cuda.dir/template-instances/fattn-mma-f16-instance-f16-f16-ncols1_4-ncols2_2.cu.o
+[202/352] Building CUDA object ggml/src/ggml-cuda/CMakeFiles/ggml-cuda.dir/template-instances/fattn-mma-f16-instance-f16-f16-ncols1_2-ncols2_4.cu.o
+[203/352] Building CXX object src/CMakeFiles/llama.dir/llama-mmap.cpp.o
+[204/352] Building CXX object src/CMakeFiles/llama.dir/llama-memory-hybrid.cpp.o
+[205/352] Building CUDA object ggml/src/ggml-cuda/CMakeFiles/ggml-cuda.dir/template-instances/fattn-tile-instance-f16-f16-dkq256-dv256.cu.o
+[206/352] Building CXX object src/CMakeFiles/llama.dir/llama-memory-hybrid-iswa.cpp.o
+[207/352] Building CXX object src/CMakeFiles/llama.dir/llama-model-saver.cpp.o
+[208/352] Building CXX object src/CMakeFiles/llama.dir/llama-memory-recurrent.cpp.o
+[209/352] Building CXX object vendor/hash/CMakeFiles/vendor-hash.dir/hash.cpp.o
+[210/352] Building CXX object vendor/hash/CMakeFiles/vendor-hash.dir/sha1/sha1.c.o
+[211/352] Building C object vendor/hash/CMakeFiles/vendor-hash.dir/sha256/sha256.c.o
+[212/352] Building CXX object src/CMakeFiles/llama.dir/llama-moe-cache.cpp.o
+[213/352] Building CXX object src/CMakeFiles/llama.dir/llama-memory-hybrid-idx.cpp.o
+[214/352] Building CXX object common/CMakeFiles/llama-common-base.dir/build-info.cpp.o
+[215/352] Linking CXX static library common/libllama-common-base.a
+[216/352] Building CXX object src/CMakeFiles/llama.dir/llama-context.cpp.o
+[217/352] Building C object vendor/hash/CMakeFiles/vendor-hash.dir/xxhash/xxhash.c.o
+[218/352] Building CXX object src/CMakeFiles/llama.dir/llama-grammar.cpp.o
+[219/352] Linking CXX static library vendor/hash/libvendor-hash.a
+[220/352] Building CXX object src/CMakeFiles/llama.dir/llama-graph.cpp.o
+[221/352] Building CUDA object ggml/src/ggml-cuda/CMakeFiles/ggml-cuda.dir/template-instances/fattn-mma-f16-instance-f16-f16-ncols1_8-ncols2_4.cu.o
+[222/352] Building CXX object src/CMakeFiles/llama.dir/llama-kv-cache-dsv4.cpp.o
+[223/352] Building CXX object common/CMakeFiles/llama-common.dir/parsers/parsers.cpp.o
+[224/352] Building CXX object src/CMakeFiles/llama.dir/llama-sampler.cpp.o
+[225/352] Building CXX object src/CMakeFiles/llama.dir/llama-kv-cache.cpp.o
+[226/352] Building CUDA object ggml/src/ggml-cuda/CMakeFiles/ggml-cuda.dir/template-instances/fattn-mma-f16-instance-f16-f16-ncols1_32-ncols2_2.cu.o
+[227/352] Building CXX object common/CMakeFiles/llama-common.dir/parsers/gigachat-v3.cpp.o
+[228/352] Building CXX object common/CMakeFiles/llama-common.dir/parsers/functionary-v3-2.cpp.o
+[229/352] Building CXX object common/CMakeFiles/llama-common.dir/parsers/cohere2moe.cpp.o
+[230/352] Building CXX object common/CMakeFiles/llama-common.dir/parsers/apertus.cpp.o
+[231/352] Building CXX object src/CMakeFiles/llama.dir/llama-vocab.cpp.o
+[232/352] Building CXX object common/CMakeFiles/llama-common.dir/parsers/gemma4.cpp.o
+[233/352] Building CXX object common/CMakeFiles/llama-common.dir/parsers/deepseek.cpp.o
+[234/352] Building CXX object src/CMakeFiles/llama.dir/llama-model-loader.cpp.o
+[235/352] Building CUDA object ggml/src/ggml-cuda/CMakeFiles/ggml-cuda.dir/template-instances/mmq-instance-nvfp4.cu.o
+[236/352] Building CXX object common/CMakeFiles/llama-common.dir/parsers/gpt-oss.cpp.o
+[237/352] Building CXX object common/CMakeFiles/llama-common.dir/parsers/harmony-xml.cpp.o
+[238/352] Building CXX object common/CMakeFiles/llama-common.dir/parsers/inkling.cpp.o
+[239/352] Building CXX object common/CMakeFiles/llama-common.dir/parsers/kimi-k2.cpp.o
+[240/352] Building CXX object common/CMakeFiles/llama-common.dir/parsers/lfm2.cpp.o
+[241/352] Building CXX object common/CMakeFiles/llama-common.dir/parsers/ling3.cpp.o
+[242/352] Building CXX object common/CMakeFiles/llama-common.dir/parsers/kimi-k3.cpp.o
+[243/352] Building CXX object common/CMakeFiles/llama-common.dir/parsers/k2-horizon.cpp.o
+[244/352] Building CXX object common/CMakeFiles/llama-common.dir/parsers/minicpm5.cpp.o
+[245/352] Building CXX object common/CMakeFiles/llama-common.dir/parsers/llm-jp-harmony.cpp.o
+[246/352] Building CXX object common/CMakeFiles/llama-common.dir/parsers/ministral3.cpp.o
+[247/352] Building CXX object common/CMakeFiles/llama-common.dir/parsers/minimax-m3.cpp.o
+[248/352] Building CXX object common/CMakeFiles/llama-common.dir/parsers/translate-gemma.cpp.o
+[249/352] Building CXX object common/CMakeFiles/llama-common.dir/parsers/muse-glimmer.cpp.o
+[250/352] Building CXX object src/CMakeFiles/llama.dir/unicode.cpp.o
+[251/352] Building CXX object common/CMakeFiles/llama-common.dir/parsers/olala.cpp.o
+[252/352] Building CXX object common/CMakeFiles/llama-common.dir/parsers/muse-spark.cpp.o
+[253/352] Building CXX object src/CMakeFiles/llama.dir/llama-model.cpp.o
+[254/352] Building CXX object common/CMakeFiles/llama-common.dir/parsers/qwen3-coder.cpp.o
+[255/352] Building CXX object src/CMakeFiles/llama.dir/unicode-data.cpp.o
+[256/352] Building CXX object common/CMakeFiles/llama-common.dir/file-lock.cpp.o
+[257/352] Building CXX object common/CMakeFiles/llama-common.dir/chat-auto-parser-helpers.cpp.o
+[258/352] Building CXX object src/CMakeFiles/llama.dir/llama-quant.cpp.o
+[259/352] Building CUDA object ggml/src/ggml-cuda/CMakeFiles/ggml-cuda.dir/template-instances/fattn-mma-f16-instance-f16-f16-ncols1_16-ncols2_1.cu.o
+[260/352] Building CXX object common/CMakeFiles/llama-common.dir/console.cpp.o
+[261/352] Building CXX object common/CMakeFiles/llama-common.dir/llguidance.cpp.o
+[262/352] Building CXX object common/CMakeFiles/llama-common.dir/ngram-mod.cpp.o
+[263/352] Building CXX object common/CMakeFiles/llama-common.dir/ngram-map.cpp.o
+[264/352] Building CXX object common/CMakeFiles/llama-common.dir/chat-tts-norm.cpp.o
+[265/352] Building CXX object common/CMakeFiles/llama-common.dir/imatrix-loader.cpp.o
+[266/352] Building CXX object common/CMakeFiles/llama-common.dir/chat-auto-parser-generator.cpp.o
+[267/352] Building CXX object common/CMakeFiles/llama-common.dir/log.cpp.o
+[268/352] Building CXX object common/CMakeFiles/llama-common.dir/ngram-cache.cpp.o
+[269/352] Building CXX object common/CMakeFiles/llama-common.dir/subproc.cpp.o
+[270/352] Building CXX object common/CMakeFiles/llama-common.dir/unicode.cpp.o
+[271/352] Building CXX object common/CMakeFiles/llama-common.dir/trie.cpp.o
+[272/352] Building CXX object common/CMakeFiles/llama-common.dir/json-schema.cpp.o
+[273/352] Building CXX object common/CMakeFiles/llama-common.dir/reasoning-budget.cpp.o
+[274/352] Building CXX object common/CMakeFiles/llama-common.dir/fit.cpp.o
+[275/352] Building CXX object common/CMakeFiles/llama-common.dir/chat-peg-parser.cpp.o
+[276/352] Building CXX object common/CMakeFiles/llama-common.dir/debug.cpp.o
+[277/352] Building CXX object common/CMakeFiles/llama-common.dir/hf-cache.cpp.o
+[278/352] Building CXX object tools/llama-bench/CMakeFiles/llama-bench.dir/main.cpp.o
+[279/352] Building CXX object common/CMakeFiles/llama-common.dir/jinja/lexer.cpp.o
+[280/352] Building CXX object common/CMakeFiles/llama-common.dir/jinja/string.cpp.o
+[281/352] Building CXX object common/CMakeFiles/llama-common.dir/sampling.cpp.o
+[282/352] Building CXX object common/CMakeFiles/llama-common.dir/chat-diff-analyzer.cpp.o
+[283/352] Building CXX object common/CMakeFiles/llama-common.dir/common.cpp.o
+[284/352] Building CXX object common/CMakeFiles/llama-common.dir/json.cpp.o
+[285/352] Building CXX object common/CMakeFiles/llama-common.dir/jinja/caps.cpp.o
+[286/352] Building CXX object common/CMakeFiles/llama-common.dir/jinja/parser.cpp.o
+[287/352] Building CXX object common/CMakeFiles/llama-common.dir/jinja/runtime.cpp.o
+[288/352] Building CUDA object ggml/src/ggml-cuda/CMakeFiles/ggml-cuda.dir/template-instances/fattn-mma-f16-instance-f16-f16-ncols1_8-ncols2_8.cu.o
+[289/352] Building CXX object common/CMakeFiles/llama-common.dir/chat.cpp.o
+[290/352] Building CXX object common/CMakeFiles/llama-common.dir/json-schema-to-grammar.cpp.o
+[291/352] Building CXX object common/CMakeFiles/llama-common.dir/download.cpp.o
+[292/352] Building CXX object tools/server/CMakeFiles/server-context.dir/server-chat.cpp.o
+[293/352] Building CXX object vendor/cpp-httplib/CMakeFiles/cpp-httplib.dir/httplib.cpp.o
+[294/352] Linking CXX static library vendor/cpp-httplib/libcpp-httplib.a
+[295/352] Building CXX object common/CMakeFiles/llama-common.dir/preset.cpp.o
+[296/352] Building CXX object common/CMakeFiles/llama-common.dir/speculative.cpp.o
+[297/352] Building CXX object tools/mtmd/CMakeFiles/mtmd.dir/Unity/unity_4_cxx.cxx.o
+[298/352] Building CXX object common/CMakeFiles/llama-common.dir/peg-parser.cpp.o
+[299/352] Building CXX object tools/server/CMakeFiles/server-context.dir/server-stream.cpp.o
+[300/352] Building CXX object tools/server/CMakeFiles/server-context.dir/server-queue.cpp.o
+[301/352] Building CXX object common/CMakeFiles/llama-common.dir/jinja/value.cpp.o
+[302/352] Building CXX object tools/server/CMakeFiles/server-context.dir/server-task.cpp.o
+[303/352] Building CXX object tools/server/CMakeFiles/server-context.dir/server-slot-sched.cpp.o
+[304/352] Provisioning UI assets
+-- UI: downloading from b13059: https://huggingface.co/buckets/ggml-org/llama-ui/resolve/b13059/dist.tar.gz
+-- UI: archive verified and extracted
+-- UI: HF download succeeded, stamp updated (ggml-org/llama-ui|b13059, resolved: b13059)
+-- UI: gzip compression applied (/root/strata_bench/llama.cpp/build/ui/apps/chat/ui-gzip/_gzip)
+-- UI: embedded 295 assets
+[305/352] Building CXX object tools/server/CMakeFiles/server-context.dir/server-mcp.cpp.o
+[306/352] Building CXX object tools/server/CMakeFiles/server-context.dir/server-schema.cpp.o
+[307/352] Building CXX object tools/mtmd/CMakeFiles/mtmd.dir/Unity/unity_1_cxx.cxx.o
+[308/352] Building CXX object tools/mtmd/CMakeFiles/mtmd.dir/Unity/unity_0_cxx.cxx.o
+[309/352] Building CXX object tools/mtmd/CMakeFiles/mtmd.dir/mtmd-audio.cpp.o
+[310/352] Building CXX object tools/mtmd/CMakeFiles/mtmd.dir/Unity/unity_2_cxx.cxx.o
+[311/352] Building CXX object tools/server/CMakeFiles/llama-server.dir/main.cpp.o
+[312/352] Building CXX object tools/server/CMakeFiles/server-context.dir/server-decision.cpp.o
+[313/352] Building CXX object tools/mtmd/CMakeFiles/mtmd.dir/mtmd-image.cpp.o
+[314/352] Building CXX object tools/server/CMakeFiles/server-context.dir/server-realtime.cpp.o
+[315/352] Building CXX object tools/server/CMakeFiles/server-context.dir/server-common.cpp.o
+[316/352] Building CXX object tools/llama-bench/CMakeFiles/llama-bench-impl.dir/llama-bench.cpp.o
+[317/352] Building CXX object tools/server/CMakeFiles/llama-server-impl.dir/server-connect.cpp.o
+[318/352] Building CXX object tools/mtmd/CMakeFiles/mtmd.dir/Unity/unity_3_cxx.cxx.o
+[319/352] Building CXX object tools/mtmd/CMakeFiles/mtmd.dir/mtmd-helper-video-ffmpeg.cpp.o
+[320/352] Building CXX object common/CMakeFiles/llama-common.dir/arg.cpp.o
+[321/352] Building CXX object ui/apps/chat/CMakeFiles/llama-ui.dir/ui.cpp.o
+[322/352] Linking CXX static library ui/apps/chat/libllama-ui.a
+[323/352] Building CXX object tools/mtmd/CMakeFiles/mtmd.dir/mtmd-graph.cpp.o
+[324/352] Building CXX object tools/server/CMakeFiles/llama-server-impl.dir/server-models-sched.cpp.o
+[325/352] Building CXX object tools/mtmd/CMakeFiles/mtmd.dir/mtmd-subcontext.cpp.o
+[326/352] Building CUDA object ggml/src/ggml-cuda/CMakeFiles/ggml-cuda.dir/template-instances/fattn-mma-f16-instance-f16-f16-ncols1_32-ncols2_1.cu.o
+[327/352] Building CXX object tools/mtmd/CMakeFiles/mtmd.dir/mtmd-helper-gen.cpp.o
+[328/352] Building CXX object tools/server/CMakeFiles/llama-server-impl.dir/server-http.cpp.o
+[329/352] Building CXX object tools/server/CMakeFiles/llama-server-impl.dir/server.cpp.o
+[330/352] Building CXX object tools/mtmd/CMakeFiles/mtmd.dir/mtmd.cpp.o
+[331/352] Building CXX object tools/server/CMakeFiles/server-context.dir/server-tools.cpp.o
+[332/352] Building CXX object tools/server/CMakeFiles/server-context.dir/server-context.cpp.o
+[333/352] Building CXX object tools/mtmd/CMakeFiles/mtmd.dir/mtmd-helper.cpp.o
+[334/352] Building CXX object tools/server/CMakeFiles/llama-server-impl.dir/server-models.cpp.o
+[335/352] Building CXX object tools/mtmd/CMakeFiles/mtmd.dir/mtmd-model.cpp.o
+[336/352] Building CUDA object ggml/src/ggml-cuda/CMakeFiles/ggml-cuda.dir/template-instances/fattn-mma-f16-instance-f16-f16-ncols1_64-ncols2_1.cu.o
+[337/352] Building CUDA object ggml/src/ggml-cuda/CMakeFiles/ggml-cuda.dir/template-instances/fattn-mma-f16-instance-f16-f16-ncols1_8-ncols2_1.cu.o
+[338/352] Linking CUDA shared library bin/libggml-cuda.so.1.2.0
+[339/352] Creating library symlink bin/libggml-cuda.so.1 bin/libggml-cuda.so
+[340/352] Linking CXX shared library bin/libggml.so.1.2.0
+[341/352] Creating library symlink bin/libggml.so.1 bin/libggml.so
+[342/352] Linking CXX shared library bin/libllama.so.1.1.1
+[343/352] Creating library symlink bin/libllama.so.1 bin/libllama.so
+[344/352] Linking CXX shared library bin/libmtmd.so.1.1.1
+[345/352] Creating library symlink bin/libmtmd.so.1 bin/libmtmd.so
+[346/352] Linking CXX shared library bin/libllama-common.so.1.1.1
+[347/352] Creating library symlink bin/libllama-common.so.1 bin/libllama-common.so
+[348/352] Linking CXX static library tools/server/libserver-context.a
+[349/352] Linking CXX shared library bin/libllama-bench-impl.so
+[350/352] Linking CXX executable bin/llama-bench
+[351/352] Linking CXX shared library bin/libllama-server-impl.so
+[352/352] Linking CXX executable bin/llama-server
+ggml_cuda_init: found 1 CUDA devices (Total VRAM: 48510 MiB):
+  Device 0: NVIDIA RTX 6000 Ada Generation, compute capability 8.9, VMM: yes, VRAM: 48510 MiB
+Available devices:
+  CUDA0: NVIDIA RTX 6000 Ada Generation (48510 MiB, 48075 MiB free)
+=== [6/6] Download Datasets & Model Packs (HF fast transfer) ===
+Datasets ready: HumanEval=164, AIME2024=30
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Downloaded Qwen4-35B-A3B-Compact-v3.strata: 15.26 GB in 7.3s (2092 MB/s)
+Downloaded Qwen4-35B-A3B-Compact.strata: 11.49 GB in 4.8s (2417 MB/s)
+Downloaded Qwen4-35B-A3B-Balanced-v3.strata: 24.87 GB in 8.1s (3061 MB/s)
+Downloaded Qwen4-35B-A3B-PLE-Q4.gguf: 11.52 GB in 4.8s (2398 MB/s)
+Downloaded Qwen4-35B-A3B-MTP-ptq-e45bb9529f2e.strata: 0.38 GB in 1.7s (216 MB/s)
+Downloaded tokenizer/SHA256SUMS.txt: 0.00 GB in 0.2s (0 MB/s)
+Downloaded tokenizer/chat_template.jinja: 0.00 GB in 0.1s (0 MB/s)
+Downloaded tokenizer/generation_config.json: 0.00 GB in 0.1s (0 MB/s)
+Downloaded tokenizer/tiktoken.model: 0.00 GB in 1.3s (4 MB/s)
+Downloaded tokenizer/tokenizer.json: 0.01 GB in 1.3s (10 MB/s)
+Downloaded tokenizer/tokenizer_config.json: 0.00 GB in 0.1s (0 MB/s)
+Downloaded UD-Q4_K_M/Qwen4-35B-A3B-UD-Q4_K_M-00001-of-00002.gguf: 23.66 GB in 11.4s (2067 MB/s)
+Downloaded UD-Q4_K_M/Qwen4-35B-A3B-UD-Q4_K_M-00002-of-00002.gguf: 11.52 GB in 4.8s (2397 MB/s)
+Filesystem      Size  Used Avail Use% Mounted on
+overlay         180G   94G   87G  52% /
+overlay         180G   94G   87G  52% /
+SETUP_STRATA_POD_OK mode=accuracy tier=accuracy-pod 2026-12-24T11:07:21Z
+=== Accuracy Shootout Host Meta ===
+{
+  "gpu": "NVIDIA RTX 6000 Ada Generation, 595.112.13, 49140 MiB, 300.00 W, 300.00 W, 300.00 W, 8.9, 4, 1, 16, 16",
+  "cpu_model": "Model name:                              AMD EPYC 9354 32-Core Processor",
+  "lscpu_summary": "CPU(s):                                  128\nModel name:                              AMD EPYC 9354 32-Core Processor\nThread(s) per core:                      2\nCore(s) per socket:                      32\nSocket(s):                               2\nCPU(s) scaling MHz:                      61%\nCPU max MHz:                             3800.2410\nCPU min MHz:                             1500.0000\nNUMA node(s):                            2\nNUMA node0 CPU(s):                       0-31,64-95\nNUMA node1 CPU(s):                       32-63,96-127",
+  "os_cpu_count": 128,
+  "cgroup_quota": null,
+  "cgroup_cpuset": "",
+  "ram_total": "1.5Ti",
+  "stream_bw": [
+    "threads=1 triad_gbps=40.08 best_s=0.0201",
+    "threads=2 triad_gbps=77.94 best_s=0.0103",
+    "threads=4 triad_gbps=149.01 best_s=0.0054",
+    "threads=6 triad_gbps=207.87 best_s=0.0039",
+    "threads=8 triad_gbps=181.51 best_s=0.0044",
+    "threads=12 triad_gbps=403.46 best_s=0.0020",
+    "threads=16 triad_gbps=442.07 best_s=0.0018"
+  ],
+  "threads": 16,
+  "mode": "accuracy"
+}
+
+================ MODEL: strata_compact_v3 ================
+
+=== HumanEval (164 tasks, temp=0, max_tokens=4096): strata_compact_v3 ===
+  [Strata] Starting compact_v3 (ctx=16384, kv=int8, mtp=on): strata launch --context 16k --kv int8 --vision off --parallel 1 --mtp on --port 8080 --yes --no-tui --family qwen4-35b-a3b --model Compact --ple q4
+  [Strata] Ready (strata_compact_v3-he, pid=6820) in 194.6s
+  Warmup OK: 3 tok in 0.097s (133.3 tok/s, accept=0.0%)
+  [strata_compact_v3] 41/164: passed=40 (97.6%), trunc=0, elapsed=18.9s
+  [strata_compact_v3] 82/164: passed=80 (97.6%), trunc=0, elapsed=38.8s
+  [strata_compact_v3] 123/164: passed=118 (95.9%), trunc=0, elapsed=62.5s
+  [strata_compact_v3] 164/164: passed=153 (93.3%), trunc=0, elapsed=90.9s
+  => HumanEval strata_compact_v3: 153/164 (93.29%, trunc=0) @ 483.4 weighted tok/s
+
+=== AIME 2024 (30 tasks x 3 seeds, temp=1.0, max_tokens=32768, effort=high): strata_compact_v3 ===
+  [Strata] Starting compact_v3 (ctx=40960, kv=int8, mtp=on): strata launch --context 40k --kv int8 --vision off --parallel 1 --mtp on --port 8080 --yes --no-tui --family qwen4-35b-a3b --model Compact --ple q4
+  [Strata] Ready (strata_compact_v3-aime, pid=9335) in 25.3s
+  Warmup OK: 3 tok in 0.103s (133.3 tok/s, accept=0.0%)
+  [strata_compact_v3 seed=42] 10/30: ok=8 wrong=2 trunc=0 (275.7s)
+  [strata_compact_v3 seed=42] 20/30: ok=18 wrong=2 trunc=0 (525.0s)
+  [strata_compact_v3 seed=42] 30/30: ok=26 wrong=4 trunc=0 (826.0s)
+  => [strata_compact_v3 seed=42] 26/30 (86.67%) | wrong=4 | trunc=0
+  [strata_compact_v3 seed=43] 10/30: ok=8 wrong=2 trunc=0 (309.3s)
+  [strata_compact_v3 seed=43] 20/30: ok=16 wrong=4 trunc=0 (519.6s)
+  [strata_compact_v3 seed=43] 30/30: ok=23 wrong=7 trunc=0 (826.9s)
+  => [strata_compact_v3 seed=43] 23/30 (76.67%) | wrong=7 | trunc=0
+  [strata_compact_v3 seed=44] 10/30: ok=9 wrong=1 trunc=0 (213.7s)
+  [strata_compact_v3 seed=44] 20/30: ok=18 wrong=2 trunc=0 (457.0s)
+  [strata_compact_v3 seed=44] 30/30: ok=26 wrong=4 trunc=0 (670.7s)
+  => [strata_compact_v3 seed=44] 26/30 (86.67%) | wrong=4 | trunc=0
+  => AIME 2024 strata_compact_v3 avg@3: 25.0/30 (83.33%) | wrong=15/90 | trunc=0/90 | avg_tok=6845.6 @ 267.0 tok/s
+
+=== 64K & 126K Multi-Hop + Uncapped Breakout: strata_compact_v3 ===
+  [Strata] Starting compact_v3 (ctx=135168, kv=int8, mtp=on): strata launch --context 132k --kv int8 --vision off --parallel 1 --mtp on --port 8080 --yes --no-tui --family qwen4-35b-a3b --model Compact --ple q4
+  [Strata] Ready (strata_compact_v3-lc, pid=13479) in 26.0s
+  Warmup OK: 3 tok in 0.102s (133.3 tok/s, accept=0.0%)
+  Tokenized corpus: 1,075,184 tokens
+  [strata_compact_v3]  64K #1: FAIL (fin=stop code=False sum=False 6nums=True read=8444.0 write=211.7 cache=0)
+  [strata_compact_v3]  64K #2: PASS (fin=stop code=True sum=True 6nums=True read=8951.6 write=245.1 cache=0)
+  [strata_compact_v3]  64K #3: PASS (fin=stop code=True sum=True 6nums=True read=8913.7 write=212.5 cache=0)
+  [strata_compact_v3] 126K #1: PASS (fin=stop code=True sum=True 6nums=True read=8556.1 write=236.5 cache=0)
+  [strata_compact_v3] 126K #2: PASS (fin=stop code=True sum=True 6nums=True read=8172.2 write=228.1 cache=0)
+  [strata_compact_v3] 126K #3: PASS (fin=stop code=True sum=True 6nums=True read=8210.2 write=244.3 cache=0)
+  [Breakout strata_compact_v3] finish=stop tok=3972 (339.4 tok/s, acc=92.3%) lines=400 </html>=True node_ok=True
+
+================ MODEL: strata_compact_v2 ================
+
+=== HumanEval (164 tasks, temp=0, max_tokens=4096): strata_compact_v2 ===
+  [Strata] Starting compact_v2 (ctx=16384, kv=int8, mtp=on): strata launch --context 16k --kv int8 --vision off --parallel 1 --mtp on --port 8080 --yes --no-tui --family qwen4-35b-a3b --model Compact --ple q4 --model-path /root/strata_bench/models/strata_v2_staged/Qwen4-35B-A3B-Compact.strata --custom-label Compact-v2
+  [Strata] Ready (strata_compact_v2-he, pid=15499) in 110.7s
+  Warmup OK: 3 tok in 0.093s (132.7 tok/s, accept=0.0%)
+  [strata_compact_v2] 41/164: passed=39 (95.1%), trunc=0, elapsed=18.5s
+  [strata_compact_v2] 82/164: passed=76 (92.7%), trunc=0, elapsed=48.2s
+  [strata_compact_v2] 123/164: passed=109 (88.6%), trunc=0, elapsed=72.1s
+  [strata_compact_v2] 164/164: passed=142 (86.6%), trunc=0, elapsed=105.9s
+  => HumanEval strata_compact_v2: 142/164 (86.59%, trunc=0) @ 487.4 weighted tok/s
+
+=== AIME 2024 (30 tasks x 3 seeds, temp=1.0, max_tokens=32768, effort=high): strata_compact_v2 ===
+  [Strata] Starting compact_v2 (ctx=40960, kv=int8, mtp=on): strata launch --context 40k --kv int8 --vision off --parallel 1 --mtp on --port 8080 --yes --no-tui --family qwen4-35b-a3b --model Compact --ple q4 --model-path /root/strata_bench/models/strata_v2_staged/Qwen4-35B-A3B-Compact.strata --custom-label Compact-v2
+  [Strata] Ready (strata_compact_v2-aime, pid=18043) in 25.6s
+  Warmup OK: 3 tok in 0.1s (111.1 tok/s, accept=0.0%)
+  [strata_compact_v2 seed=42] 10/30: ok=5 wrong=5 trunc=0 (451.2s)
+  [strata_compact_v2 seed=42] 20/30: ok=8 wrong=12 trunc=0 (907.6s)
+  [strata_compact_v2 seed=42] 30/30: ok=11 wrong=19 trunc=0 (1501.1s)
+  => [strata_compact_v2 seed=42] 11/30 (36.67%) | wrong=19 | trunc=0
+  [strata_compact_v2 seed=43] 10/30: ok=4 wrong=6 trunc=0 (344.3s)

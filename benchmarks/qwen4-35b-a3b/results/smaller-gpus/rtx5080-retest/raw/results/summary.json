@@ -1,0 +1,202 @@
+{
+  "meta": {
+    "tier": "rtx5080-retest",
+    "gpu": "NVIDIA GeForce RTX 5080, 16303 MiB, 325.00 W, 1, 16",
+    "cpu_model": "Model name:                           AMD EPYC 7663 56-Core Processor",
+    "os_cpu_count": 112,
+    "cgroup_quota": 23.8,
+    "cgroup_cpuset": "0-111",
+    "ram_total": "251Gi",
+    "stream_bw": [
+      "threads=1 triad_gbps=7.69 best_s=0.1048",
+      "threads=2 triad_gbps=14.79 best_s=0.0544",
+      "threads=4 triad_gbps=26.45 best_s=0.0304",
+      "threads=6 triad_gbps=33.73 best_s=0.0239",
+      "threads=8 triad_gbps=38.71 best_s=0.0208",
+      "threads=12 triad_gbps=47.38 best_s=0.0170",
+      "threads=16 triad_gbps=51.73 best_s=0.0156"
+    ]
+  },
+  "probes": {
+    "UD-IQ4_XS": {
+      "min_ncmoe_32k": 12,
+      "pp512": 425.2,
+      "tg16": 15.01
+    },
+    "UD-IQ3_XXS": {
+      "min_ncmoe_32k": null
+    }
+  },
+  "thread_sweep": [
+    {
+      "threads": 2,
+      "pp512": 403.94,
+      "tg64": 6.86
+    },
+    {
+      "threads": 4,
+      "pp512": 407.88,
+      "tg64": 15.07
+    },
+    {
+      "threads": 6,
+      "pp512": 417.59,
+      "tg64": 18.13
+    },
+    {
+      "threads": 8,
+      "pp512": 414.23,
+      "tg64": 18.36
+    },
+    {
+      "threads": 12,
+      "pp512": 412.79,
+      "tg64": 14.37
+    },
+    {
+      "threads": 16,
+      "pp512": 419.98,
+      "tg64": 9.16
+    },
+    {
+      "threads": 24,
+      "pp512": 415.78,
+      "tg64": 3.98
+    }
+  ],
+  "llama_bench": {
+    "iq4xs": [
+      {
+        "type": "read",
+        "n": 2048,
+        "depth": 0,
+        "avg_ts": 741.58,
+        "std": 18.95
+      },
+      {
+        "type": "write",
+        "n": 128,
+        "depth": 0,
+        "avg_ts": 18.31,
+        "std": 0.06
+      },
+      {
+        "type": "read",
+        "n": 2048,
+        "depth": 32768,
+        "avg_ts": 743.77,
+        "std": 6.77
+      },
+      {
+        "type": "write",
+        "n": 128,
+        "depth": 32768,
+        "avg_ts": 16.47,
+        "std": 1.95
+      },
+      {
+        "type": "read",
+        "n": 2048,
+        "depth": 0,
+        "avg_ts": 736.66,
+        "std": 22.12
+      },
+      {
+        "type": "write",
+        "n": 128,
+        "depth": 0,
+        "avg_ts": 18.36,
+        "std": 0.3
+      },
+      {
+        "type": "read",
+        "n": 2048,
+        "depth": 32768,
+        "avg_ts": 742.18,
+        "std": 11.06
+      },
+      {
+        "type": "write",
+        "n": 128,
+        "depth": 32768,
+        "avg_ts": 17.59,
+        "std": 0.19
+      }
+    ]
+  },
+  "server": [
+    {
+      "prompt_tok": 37,
+      "cache_tok": 13,
+      "ttft_s": 1.195,
+      "read_tps": 30.97,
+      "written": 132,
+      "write_tps": 17.67,
+      "wall_s": 8.611,
+      "draft_n": 0,
+      "draft_acc": 0,
+      "accept_pct": null,
+      "finish": "stop",
+      "quant": "UD-IQ4_XS",
+      "ncmoe": 12,
+      "drafts": 0,
+      "task": "qa",
+      "boot_s": 17.07
+    },
+    {
+      "prompt_tok": 43,
+      "cache_tok": 13,
+      "ttft_s": 0.886,
+      "read_tps": 48.54,
+      "written": 512,
+      "write_tps": 17.66,
+      "wall_s": 29.903,
+      "draft_n": 0,
+      "draft_acc": 0,
+      "accept_pct": null,
+      "finish": "length",
+      "quant": "UD-IQ4_XS",
+      "ncmoe": 12,
+      "drafts": 0,
+      "task": "breakout_d0",
+      "boot_s": 17.07
+    },
+    {
+      "prompt_tok": 8452,
+      "cache_tok": 13,
+      "ttft_s": 15.15,
+      "read_tps": 557.89,
+      "written": 200,
+      "write_tps": 17.49,
+      "wall_s": 26.629,
+      "draft_n": 0,
+      "draft_acc": 0,
+      "accept_pct": null,
+      "finish": "length",
+      "quant": "UD-IQ4_XS",
+      "ncmoe": 12,
+      "drafts": 0,
+      "task": "summarize_8k",
+      "boot_s": 17.07
+    },
+    {
+      "prompt_tok": 43,
+      "cache_tok": 13,
+      "ttft_s": 1.165,
+      "read_tps": 36.91,
+      "written": 1000,
+      "write_tps": 25.69,
+      "wall_s": 40.058,
+      "draft_n": 797,
+      "draft_acc": 732,
+      "accept_pct": 91.8,
+      "finish": "length",
+      "quant": "UD-IQ4_XS",
+      "ncmoe": 12,
+      "drafts": 3,
+      "task": "breakout_mtp3",
+      "boot_s": 19.02
+    }
+  ],
+  "best_threads": 8
+}

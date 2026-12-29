@@ -1,0 +1,1 @@
+{"step": "real12-llama-baseline", "error": "Server exited rc=1:\nerror: invalid argument: --cache-type-k-swa\n", "t": 1798307570.0097601}

@@ -1,0 +1,13 @@
+{
+  "label": "gsq-rco-iq2_s",
+  "finish": "stop",
+  "truncated": false,
+  "written_n": 8683,
+  "write_tps": 235.2,
+  "accept_rate": null,
+  "wall_s": 37.068,
+  "lines": 520,
+  "has_closing_html": true,
+  "node_syntax_ok": true,
+  "js_err": ""
+}

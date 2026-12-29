@@ -1,0 +1,7 @@
+threads=1 triad_gbps=24.76 best_s=0.0325
+threads=2 triad_gbps=39.89 best_s=0.0202
+threads=4 triad_gbps=52.82 best_s=0.0152
+threads=6 triad_gbps=49.95 best_s=0.0161
+threads=8 triad_gbps=53.48 best_s=0.0151
+threads=12 triad_gbps=63.27 best_s=0.0127
+threads=16 triad_gbps=61.39 best_s=0.0131

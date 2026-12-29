@@ -1,0 +1,57 @@
+{
+  "label": "gsq-iq2xs-int8",
+  "engine": "ninfer",
+  "results": {
+    "humaneval": {
+      "label": "gsq-iq2xs-int8",
+      "total": 164,
+      "effort": "low",
+      "sampling": {
+        "temperature": 1.0,
+        "top_p": 0.95,
+        "top_k": 64
+      },
+      "passed": 160,
+      "wrong_finished": 4,
+      "truncated_max_tokens": 0,
+      "timeout": 0,
+      "error": 0,
+      "pass_at_1_pct": 97.56,
+      "avg_write_tps": 195.1,
+      "wall_s": 392.6
+    },
+    "multihop": {
+      "label": "gsq-iq2xs-int8",
+      "passed": 9,
+      "total": 9,
+      "truncated": 0,
+      "by_depth": {
+        "64000": {
+          "passed": 3,
+          "total": 3
+        },
+        "128000": {
+          "passed": 3,
+          "total": 3
+        },
+        "256000": {
+          "passed": 3,
+          "total": 3
+        }
+      }
+    },
+    "breakout": {
+      "label": "gsq-iq2xs-int8",
+      "finish": "stop",
+      "truncated": false,
+      "written_n": 3057,
+      "write_tps": 216.0,
+      "accept_rate": 0.416,
+      "wall_s": 14.31,
+      "lines": 282,
+      "has_closing_html": true,
+      "node_syntax_ok": true,
+      "js_err": ""
+    }
+  }
+}

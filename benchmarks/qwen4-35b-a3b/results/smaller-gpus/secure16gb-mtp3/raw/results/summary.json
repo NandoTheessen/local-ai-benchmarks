@@ -1,0 +1,137 @@
+{
+  "meta": {
+    "tier": "ada2000-mtp3",
+    "ncmoe": 12,
+    "quant": "UD-IQ4_XS",
+    "gpu": "NVIDIA RTX 2000 Ada Generation, 16380 MiB, 70.00 W, 1, 8",
+    "cpu_model": "Model name:                              AMD EPYC 7702 64-Core Processor",
+    "os_cpu_count": 128,
+    "cgroup_quota": 27.2,
+    "cgroup_cpuset": "0-127",
+    "ram_total": "125Gi",
+    "stream_bw": [
+      "threads=1 triad_gbps=20.02 best_s=0.0402",
+      "threads=2 triad_gbps=28.07 best_s=0.0287",
+      "threads=4 triad_gbps=29.05 best_s=0.0277",
+      "threads=6 triad_gbps=28.23 best_s=0.0285",
+      "threads=8 triad_gbps=28.77 best_s=0.0280",
+      "threads=12 triad_gbps=28.09 best_s=0.0287",
+      "threads=16 triad_gbps=28.47 best_s=0.0283"
+    ]
+  },
+  "thread_check": [
+    {
+      "threads": 6,
+      "pp512": 723.15,
+      "tg64": 43.57
+    },
+    {
+      "threads": 8,
+      "pp512": 766.03,
+      "tg64": 44.16
+    },
+    {
+      "threads": 12,
+      "pp512": 772.47,
+      "tg64": 45.51
+    }
+  ],
+  "server": [
+    {
+      "prompt_tok": 43,
+      "cache_tok": 13,
+      "ttft_s": 0.537,
+      "read_tps": 80.09,
+      "written": 1000,
+      "write_tps": 74.54,
+      "wall_s": 13.943,
+      "draft_n": 785,
+      "draft_acc": 737,
+      "accept_pct": 93.9,
+      "finish": "length",
+      "quant": "UD-IQ4_XS",
+      "ncmoe": 12,
+      "threads": 12,
+      "drafts": 3,
+      "task": "breakout_mtp3_1k",
+      "boot_s": 9.28
+    },
+    {
+      "prompt_tok": 4,
+      "cache_tok": 52,
+      "ttft_s": 0.128,
+      "read_tps": 31.21,
+      "written": 3000,
+      "write_tps": 71.06,
+      "wall_s": 42.414,
+      "draft_n": 2475,
+      "draft_acc": 2173,
+      "accept_pct": 87.8,
+      "finish": "length",
+      "quant": "UD-IQ4_XS",
+      "ncmoe": 12,
+      "threads": 12,
+      "drafts": 3,
+      "task": "breakout_mtp3_3k",
+      "boot_s": 9.28
+    },
+    {
+      "prompt_tok": 37,
+      "cache_tok": 13,
+      "ttft_s": 0.434,
+      "read_tps": 85.19,
+      "written": 106,
+      "write_tps": 50.01,
+      "wall_s": 2.65,
+      "draft_n": 126,
+      "draft_acc": 63,
+      "accept_pct": 50.0,
+      "finish": "stop",
+      "quant": "UD-IQ4_XS",
+      "ncmoe": 12,
+      "threads": 12,
+      "drafts": 3,
+      "task": "qa_mtp3",
+      "boot_s": 9.28
+    },
+    {
+      "prompt_tok": 8452,
+      "cache_tok": 13,
+      "ttft_s": 9.807,
+      "read_tps": 861.86,
+      "written": 200,
+      "write_tps": 52.32,
+      "wall_s": 13.682,
+      "draft_n": 216,
+      "draft_acc": 127,
+      "accept_pct": 58.8,
+      "finish": "length",
+      "quant": "UD-IQ4_XS",
+      "ncmoe": 12,
+      "threads": 12,
+      "drafts": 3,
+      "task": "summarize_8k_mtp3",
+      "boot_s": 9.28
+    },
+    {
+      "prompt_tok": 43,
+      "cache_tok": 13,
+      "ttft_s": 0.531,
+      "read_tps": 80.91,
+      "written": 512,
+      "write_tps": 44.88,
+      "wall_s": 11.921,
+      "draft_n": 0,
+      "draft_acc": 0,
+      "accept_pct": null,
+      "finish": "length",
+      "quant": "UD-IQ4_XS",
+      "ncmoe": 12,
+      "threads": 12,
+      "drafts": 0,
+      "task": "breakout_d0",
+      "boot_s": 8.9
+    }
+  ],
+  "best_threads": 12
+}

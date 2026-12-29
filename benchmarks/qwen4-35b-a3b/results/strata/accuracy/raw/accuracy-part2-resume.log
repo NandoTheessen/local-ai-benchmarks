@@ -1,0 +1,113 @@
+/etc/ssh/ssh_config line 53: Unsupported option "gssapiauthentication"
+
+Warning: Permanently added '[<pod-ip>]:37453' (ED25519) to the list of known hosts.
+
+/etc/ssh/ssh_config line 53: Unsupported option "gssapiauthentication"
+
+Warning: Permanently added '[<pod-ip>]:37453' (ED25519) to the list of known hosts.
+
+Exception in thread Thread-2 (_loop):
+Traceback (most recent call last):
+  File "/usr/lib/python3.12/threading.py", line 1073, in _bootstrap_inner
+[RESUME] Reconstructed HumanEval strata_compact_v2: 142/164 (86.59%)
+    self.run()
+  File "/usr/lib/python3.12/threading.py", line 1010, in run
+    self._target(*self._args, **self._kwargs)
+  File "/root/strata_bench/scripts/resume_accuracy.py", line 25, in _loop
+
+=== RESUMING AIME 2024 (60/90 done): strata_compact_v2 ===
+    with mon.path.open("a") as f:
+         ^^^^^^^^
+AttributeError: 'HealthMonitor' object has no attribute 'path'
+  [Strata] Starting compact_v2 (ctx=40960, kv=int8, mtp=on): strata launch --context 40k --kv int8 --vision off --parallel 1 --mtp on --port 8080 --yes --no-tui --family qwen4-35b-a3b --model Compact --ple q4 --model-path /root/strata_bench/models/strata_v2_staged/Qwen4-35B-A3B-Compact.strata --custom-label Compact-v2
+  [Strata] Ready (strata_compact_v2-aime-resume, pid=22995) in 24.7s
+  Warmup OK: 3 tok in 0.085s (209.8 tok/s, accept=50.0%)
+  [strata_compact_v2 seed=42] already complete (11/30)
+  [strata_compact_v2 seed=43] already complete (13/30)
+  [strata_compact_v2 seed=44] 10/30: ok=2 wrong=8 trunc=0 (345.2s)
+  [strata_compact_v2 seed=44] 20/30: ok=7 wrong=13 trunc=0 (915.7s)
+  [strata_compact_v2 seed=44] 30/30: ok=11 wrong=19 trunc=0 (1487.1s)
+  => AIME 2024 strata_compact_v2 avg@3: 11.67/30 (38.89%) | per_seed={'42': {'correct': 11, 'wrong_finished': 19, 'truncated': 0, 'total': 30, 'acc_pct': 36.67, 'wall_s': 1501.1}, '43': {'correct': 13, 'wrong_finished': 17, 'truncated': 0, 'total': 30, 'acc_pct': 43.33, 'wall_s': 1458.4}, '44': {'correct': 11, 'wrong_finished': 19, 'truncated': 0, 'total': 30, 'acc_pct': 36.67, 'wall_s': 1487.1}}
+
+=== 64K & 126K Multi-Hop + Uncapped Breakout: strata_compact_v2 ===
+  [Strata] Starting compact_v2 (ctx=135168, kv=int8, mtp=on): strata launch --context 132k --kv int8 --vision off --parallel 1 --mtp on --port 8080 --yes --no-tui --family qwen4-35b-a3b --model Compact --ple q4 --model-path /root/strata_bench/models/strata_v2_staged/Qwen4-35B-A3B-Compact.strata --custom-label Compact-v2
+  [Strata] Ready (strata_compact_v2-lc, pid=23596) in 25.0s
+  Warmup OK: 3 tok in 0.092s (132.7 tok/s, accept=0.0%)
+  Tokenized corpus: 1,075,184 tokens
+  [strata_compact_v2]  64K #1: PASS (fin=stop code=True sum=True 6nums=True read=8374.8 write=250.7 cache=0)
+  [strata_compact_v2]  64K #2: PASS (fin=stop code=True sum=True 6nums=True read=9097.7 write=247.1 cache=0)
+  [strata_compact_v2]  64K #3: PASS (fin=stop code=True sum=True 6nums=True read=8737.3 write=252.8 cache=0)
+  [strata_compact_v2] 126K #1: PASS (fin=stop code=True sum=True 6nums=True read=8490.7 write=236.0 cache=0)
+  [strata_compact_v2] 126K #2: PASS (fin=stop code=True sum=True 6nums=True read=8200.9 write=235.0 cache=0)
+  [strata_compact_v2] 126K #3: PASS (fin=stop code=True sum=True 6nums=True read=8231.6 write=246.2 cache=0)
+  [Breakout strata_compact_v2] finish=stop tok=2367 (337.9 tok/s, acc=92.1%) lines=279 </html>=True node_ok=True
+
+================ MODEL: strata_balanced_v3 ================
+
+=== HumanEval (164 tasks, temp=0, max_tokens=4096): strata_balanced_v3 ===
+  [Strata] Starting balanced_v3 (ctx=16384, kv=int8, mtp=on): strata launch --context 16k --kv int8 --vision off --parallel 1 --mtp on --port 8080 --yes --no-tui --family qwen4-35b-a3b --model Balanced --ple q4
+  [Strata] Ready (strata_balanced_v3-he, pid=25380) in 117.7s
+  Warmup OK: 3 tok in 0.101s (125.5 tok/s, accept=0.0%)
+  [strata_balanced_v3] 41/164: passed=40 (97.6%), trunc=0, elapsed=20.6s
+  [strata_balanced_v3] 82/164: passed=81 (98.8%), trunc=0, elapsed=43.0s
+  [strata_balanced_v3] 123/164: passed=117 (95.1%), trunc=0, elapsed=69.1s
+  [strata_balanced_v3] 164/164: passed=155 (94.5%), trunc=0, elapsed=102.5s
+  => HumanEval strata_balanced_v3: 155/164 (94.51%, trunc=0) @ 454.3 weighted tok/s
+
+=== AIME 2024 (30 tasks x 3 seeds, temp=1.0, max_tokens=32768, effort=high): strata_balanced_v3 ===
+  [Strata] Starting balanced_v3 (ctx=40960, kv=int8, mtp=on): strata launch --context 40k --kv int8 --vision off --parallel 1 --mtp on --port 8080 --yes --no-tui --family qwen4-35b-a3b --model Balanced --ple q4
+  [Strata] Ready (strata_balanced_v3-aime, pid=27797) in 30.8s
+  Warmup OK: 3 tok in 0.101s (125.0 tok/s, accept=0.0%)
+  [strata_balanced_v3 seed=42] 10/30: ok=9 wrong=1 trunc=0 (313.0s)
+  [strata_balanced_v3 seed=42] 20/30: ok=17 wrong=3 trunc=0 (530.9s)
+  [strata_balanced_v3 seed=42] 30/30: ok=27 wrong=3 trunc=0 (705.0s)
+  => [strata_balanced_v3 seed=42] 27/30 (90.0%) | wrong=3 | trunc=0
+  [strata_balanced_v3 seed=43] 10/30: ok=9 wrong=1 trunc=0 (273.9s)
+  [strata_balanced_v3 seed=43] 20/30: ok=19 wrong=1 trunc=0 (530.3s)
+  [strata_balanced_v3 seed=43] 30/30: ok=29 wrong=1 trunc=0 (701.8s)
+  => [strata_balanced_v3 seed=43] 29/30 (96.67%) | wrong=1 | trunc=0
+  [strata_balanced_v3 seed=44] 10/30: ok=9 wrong=1 trunc=0 (267.7s)
+  [strata_balanced_v3 seed=44] 20/30: ok=19 wrong=1 trunc=0 (476.3s)
+  [strata_balanced_v3 seed=44] 30/30: ok=29 wrong=1 trunc=0 (622.7s)
+  => [strata_balanced_v3 seed=44] 29/30 (96.67%) | wrong=1 | trunc=0
+  => AIME 2024 strata_balanced_v3 avg@3: 28.33/30 (94.44%) | wrong=5/90 | trunc=0/90 | avg_tok=5675.9 @ 253.8 tok/s
+
+=== 64K & 126K Multi-Hop + Uncapped Breakout: strata_balanced_v3 ===
+  [Strata] Starting balanced_v3 (ctx=135168, kv=int8, mtp=on): strata launch --context 132k --kv int8 --vision off --parallel 1 --mtp on --port 8080 --yes --no-tui --family qwen4-35b-a3b --model Balanced --ple q4
+  [Strata] Ready (strata_balanced_v3-lc, pid=28924) in 31.7s
+  Warmup OK: 3 tok in 0.099s (126.1 tok/s, accept=0.0%)
+  Tokenized corpus: 1,075,184 tokens
+  [strata_balanced_v3]  64K #1: PASS (fin=stop code=True sum=True 6nums=True read=7451.2 write=225.3 cache=0)
+  [strata_balanced_v3]  64K #2: PASS (fin=stop code=True sum=True 6nums=True read=7935.0 write=231.5 cache=0)
+  [strata_balanced_v3]  64K #3: PASS (fin=stop code=True sum=True 6nums=False read=7671.5 write=170.5 cache=0)
+  [strata_balanced_v3] 126K #1: PASS (fin=stop code=True sum=True 6nums=True read=7541.5 write=225.8 cache=0)
+  [strata_balanced_v3] 126K #2: PASS (fin=stop code=True sum=True 6nums=True read=7301.7 write=231.7 cache=0)
+  [strata_balanced_v3] 126K #3: PASS (fin=stop code=True sum=True 6nums=True read=7362.4 write=226.5 cache=0)
+  [Breakout strata_balanced_v3] finish=stop tok=5654 (321.2 tok/s, acc=94.1%) lines=661 </html>=True node_ok=True
+
+================ MODEL: llama_ud_q4_k_m ================
+
+=== HumanEval (164 tasks, temp=0, max_tokens=4096): llama_ud_q4_k_m ===
+  [llama.cpp] Starting llama_ud_q4_k_m-he: /root/strata_bench/llama.cpp/build/bin/llama-server -m /root/strata_bench/models/unsloth/UD-Q4_K_M/Qwen4-35B-A3B-UD-Q4_K_M-00001-of-00002.gguf -ngl 99 -t 16 --ctx-size 16384 --parallel 1 --cache-ram 0 --metrics --offline --host <pod-ip> --port 8080 -b 4096 -ub 2048 -fa on --spec-type draft-mtp --spec-draft-n-max 3
+  [llama.cpp] Ready (llama_ud_q4_k_m-he, ctx=16384) in 7.6s
+  Warmup OK: 3 tok in 0.742s (14.1 tok/s, accept=0.0%)
+  [llama_ud_q4_k_m] 41/164: passed=40 (97.6%), trunc=0, elapsed=32.6s
+  [llama_ud_q4_k_m] 82/164: passed=80 (97.6%), trunc=0, elapsed=66.5s
+  [llama_ud_q4_k_m] 123/164: passed=116 (94.3%), trunc=0, elapsed=103.9s
+  [llama_ud_q4_k_m] 164/164: passed=156 (95.1%), trunc=0, elapsed=151.4s
+  => HumanEval llama_ud_q4_k_m: 156/164 (95.12%, trunc=0) @ 268.7 weighted tok/s
+
+=== AIME 2024 (30 tasks x 3 seeds, temp=1.0, max_tokens=32768, effort=high): llama_ud_q4_k_m ===
+  [llama.cpp] Starting llama_ud_q4_k_m-aime: /root/strata_bench/llama.cpp/build/bin/llama-server -m /root/strata_bench/models/unsloth/UD-Q4_K_M/Qwen4-35B-A3B-UD-Q4_K_M-00001-of-00002.gguf -ngl 99 -t 16 --ctx-size 40960 --parallel 1 --cache-ram 0 --metrics --offline --host <pod-ip> --port 8080 -b 4096 -ub 2048 -fa on --spec-type draft-mtp --spec-draft-n-max 3
+  [llama.cpp] Ready (llama_ud_q4_k_m-aime, ctx=40960) in 8.0s
+  Warmup OK: 8 tok in 0.729s (41.3 tok/s, accept=44.4%)
+  [llama_ud_q4_k_m seed=42] 10/30: ok=9 wrong=0 trunc=1 (355.3s)
+  [llama_ud_q4_k_m seed=42] 20/30: ok=18 wrong=0 trunc=2 (666.8s)
+  [llama_ud_q4_k_m seed=42] 30/30: ok=27 wrong=1 trunc=2 (855.0s)
+  => [llama_ud_q4_k_m seed=42] 27/30 (90.0%) | wrong=1 | trunc=2
+  [llama_ud_q4_k_m seed=43] 10/30: ok=9 wrong=0 trunc=1 (427.8s)
+  [llama_ud_q4_k_m seed=43] 20/30: ok=19 wrong=0 trunc=1 (669.8s)
+  [llama_ud_q4_k_m seed=43] 30/30: ok=29 wrong=0 trunc=1 (828.2s)
+  => [llama_ud_q4_k_m seed=43] 29/30 (96.67%) | wrong=0 | trunc=1
+  [llama_ud_q4_k_m seed=44] 10/30: ok=9 wrong=0 trunc=1 (296.9s)
+  [llama_ud_q4_k_m seed=44] 20/30: ok=19 wrong=0 trunc=1 (580.6s)

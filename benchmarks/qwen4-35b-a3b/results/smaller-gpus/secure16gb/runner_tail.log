@@ -1,0 +1,120 @@
+[318/352] Building CXX object tools/mtmd/CMakeFiles/mtmd.dir/mtmd-helper-video-ffmpeg.cpp.o
+[319/352] Building CXX object tools/mtmd/CMakeFiles/mtmd.dir/Unity/unity_3_cxx.cxx.o
+[320/352] Building CXX object tools/mtmd/CMakeFiles/mtmd.dir/mtmd-graph.cpp.o
+[321/352] Building CXX object tools/server/CMakeFiles/llama-server-impl.dir/server-connect.cpp.o
+[322/352] Building CXX object tools/mtmd/CMakeFiles/mtmd.dir/mtmd-helper-gen.cpp.o
+[323/352] Building CXX object tools/server/CMakeFiles/llama-server-impl.dir/server-models-sched.cpp.o
+[324/352] Building CXX object ui/apps/chat/CMakeFiles/llama-ui.dir/ui.cpp.o
+[325/352] Linking CXX static library ui/apps/chat/libllama-ui.a
+[326/352] Building CXX object tools/server/CMakeFiles/server-context.dir/server-tools.cpp.o
+[327/352] Building CXX object tools/mtmd/CMakeFiles/mtmd.dir/mtmd-subcontext.cpp.o
+[328/352] Building CXX object tools/server/CMakeFiles/llama-server-impl.dir/server-http.cpp.o
+[329/352] Building CXX object tools/server/CMakeFiles/llama-server-impl.dir/server.cpp.o
+[330/352] Building CXX object tools/mtmd/CMakeFiles/mtmd.dir/mtmd.cpp.o
+[331/352] Building CXX object tools/server/CMakeFiles/server-context.dir/server-context.cpp.o
+[332/352] Building CUDA object ggml/src/ggml-cuda/CMakeFiles/ggml-cuda.dir/template-instances/fattn-mma-f16-instance-f16-f16-ncols1_32-ncols2_1.cu.o
+[333/352] Building CXX object tools/mtmd/CMakeFiles/mtmd.dir/mtmd-helper.cpp.o
+[334/352] Building CXX object tools/server/CMakeFiles/llama-server-impl.dir/server-models.cpp.o
+[335/352] Building CXX object tools/mtmd/CMakeFiles/mtmd.dir/mtmd-model.cpp.o
+[336/352] Building CUDA object ggml/src/ggml-cuda/CMakeFiles/ggml-cuda.dir/template-instances/fattn-mma-f16-instance-f16-f16-ncols1_64-ncols2_1.cu.o
+[337/352] Building CUDA object ggml/src/ggml-cuda/CMakeFiles/ggml-cuda.dir/template-instances/fattn-mma-f16-instance-f16-f16-ncols1_8-ncols2_1.cu.o
+[338/352] Linking CUDA shared library bin/libggml-cuda.so.1.2.0
+[339/352] Creating library symlink bin/libggml-cuda.so.1 bin/libggml-cuda.so
+[340/352] Linking CXX shared library bin/libggml.so.1.2.0
+[341/352] Creating library symlink bin/libggml.so.1 bin/libggml.so
+[342/352] Linking CXX shared library bin/libllama.so.1.1.1
+[343/352] Creating library symlink bin/libllama.so.1 bin/libllama.so
+[344/352] Linking CXX shared library bin/libmtmd.so.1.1.1
+[345/352] Creating library symlink bin/libmtmd.so.1 bin/libmtmd.so
+[346/352] Linking CXX shared library bin/libllama-common.so.1.1.1
+[347/352] Creating library symlink bin/libllama-common.so.1 bin/libllama-common.so
+[348/352] Linking CXX static library tools/server/libserver-context.a
+[349/352] Linking CXX shared library bin/libllama-bench-impl.so
+[350/352] Linking CXX executable bin/llama-bench
+[351/352] Linking CXX shared library bin/libllama-server-impl.so
+[352/352] Linking CXX executable bin/llama-server
+=== Fail-Fast CUDA Check ===
+ggml_cuda_init: found 1 CUDA devices (Total VRAM: 15949 MiB):
+  Device 0: NVIDIA RTX 2000 Ada Generation, compute capability 8.9, VMM: yes, VRAM: 15949 MiB
+Available devices:
+  CUDA0: NVIDIA RTX 2000 Ada Generation (15949 MiB, 15854 MiB free)
+=== [5/5] Download UD-IQ4_XS (32.0 GB) + UD-IQ3_XXS (28.7 GB) ===
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Downloaded UD-IQ4_XS/Qwen4-35B-A3B-UD-IQ4_XS-00001-of-00002.gguf: 20.52 GB in 45.0s (456 MB/s)
+Downloaded UD-IQ4_XS/Qwen4-35B-A3B-UD-IQ4_XS-00002-of-00002.gguf: 11.52 GB in 17.3s (665 MB/s)
+Downloaded UD-IQ3_XXS/Qwen4-35B-A3B-UD-IQ3_XXS-00001-of-00002.gguf: 17.21 GB in 12.7s (1352 MB/s)
+Downloaded UD-IQ3_XXS/Qwen4-35B-A3B-UD-IQ3_XXS-00002-of-00002.gguf: 11.52 GB in 10.0s (1149 MB/s)
+SETUP_16GB_OK secure16gb 2026-12-17T09:12:05Z
+=== 16 GB Re-test Meta (secure16gb) ===
+{
+  "tier": "secure16gb",
+  "gpu": "NVIDIA RTX 2000 Ada Generation, 16380 MiB, 70.00 W, 1, 8",
+  "cpu_model": "Model name:                              AMD EPYC 7352 24-Core Processor",
+  "os_cpu_count": 48,
+  "cgroup_quota": null,
+  "cgroup_cpuset": "",
+  "ram_total": "251Gi",
+  "stream_bw": [
+    "threads=1 triad_gbps=20.27 best_s=0.0397",
+    "threads=2 triad_gbps=28.34 best_s=0.0284",
+    "threads=4 triad_gbps=52.52 best_s=0.0153",
+    "threads=6 triad_gbps=71.50 best_s=0.0113",
+    "threads=8 triad_gbps=64.77 best_s=0.0124",
+    "threads=12 triad_gbps=69.32 best_s=0.0116",
+    "threads=16 triad_gbps=71.09 best_s=0.0113"
+  ]
+}
+  Probe UD-IQ4_XS -ncmoe 8 @ depth=32768: OOM/fail
+  Probe UD-IQ4_XS -ncmoe 10 @ depth=32768: FIT! (pp512=721.9, tg16=31.7)
+  Probe UD-IQ3_XXS -ncmoe 0 @ depth=32768: OOM/fail
+  Probe UD-IQ3_XXS -ncmoe 2 @ depth=32768: OOM/fail
+  Probe UD-IQ3_XXS -ncmoe 4 @ depth=32768: FIT! (pp512=1004.7, tg16=31.1)
+
+=== Thread Sweep on UD-IQ4_XS (-ncmoe 10) ===
+  lb-tsweep-iq4-t2 (-t 2): OK in 16.0s
+    read    512 @      0: 787.5 +- 14.7
+    write    64 @      0: 35.3 +- 0.0
+  lb-tsweep-iq4-t4 (-t 4): OK in 15.2s
+    read    512 @      0: 819.7 +- 12.4
+    write    64 @      0: 41.2 +- 0.3
+  lb-tsweep-iq4-t6 (-t 6): OK in 15.2s
+    read    512 @      0: 811.5 +- 18.4
+    write    64 @      0: 43.8 +- 0.1
+  lb-tsweep-iq4-t8 (-t 8): OK in 15.1s
+    read    512 @      0: 813.3 +- 6.7
+    write    64 @      0: 45.2 +- 0.0
+  lb-tsweep-iq4-t12 (-t 12): OK in 15.7s
+    read    512 @      0: 820.0 +- 12.0
+    write    64 @      0: 39.8 +- 0.3
+  lb-tsweep-iq4-t16 (-t 16): OK in 16.4s
+    read    512 @      0: 820.0 +- 11.9
+    write    64 @      0: 29.7 +- 0.1
+  lb-tsweep-iq4-t24 (-t 24): OK in 19.2s
+    read    512 @      0: 783.8 +- 11.2
+    write    64 @      0: 19.6 +- 0.1
+  => Best thread count: -t 8 (45.2 tok/s @ tg64)
+
+=== Context Scaling (0 & 32K) @ -t 8 ===
+  [SKIP/OOM] lb-iq4xs-ncmoe10-t8 exited 1 in 21.7s: init_from_model: failed to initialize the context: failed to allocate compute pp buffers
+llama_bench: error: failed to create context with model '/root/bench/models/UD-IQ4_XS/Qwen4-35B-A3B-UD-IQ4_XS-00001-of-00002.gguf'
+  [SKIP/OOM] lb-iq3xxs-ncmoe4-t8 exited 1 in 18.9s: it_from_model: failed to initialize the context: failed to allocate compute pp buffers
+llama_bench: error: failed to create context with model '/root/bench/models/UD-IQ3_XXS/Qwen4-35B-A3B-UD-IQ3_XXS-00001-of-00002.gguf'
+  lb-iq3xxs-0k-ncmoe2 (-t 8): OK in 12.9s
+    read    512 @      0: 1286.3 +- 8.5
+    write    64 @      0: 47.7 +- 0.1
+  Server [UD-IQ4_XS-d0] ready in 9.73s
+  [SRV UD-IQ4_XS d=0 qa] ttft=0.538s read=68.83 write=42.94 tok/s
+  [SRV UD-IQ4_XS d=0 breakout_d0] ttft=0.38s read=113.1 write=43.03 tok/s
+  [SRV UD-IQ4_XS d=0 summarize_8k] ttft=9.21s read=917.66 write=39.86 tok/s
+Traceback (most recent call last):
+  File "/root/bench/scripts/bench_16gb_retest.py", line 290, in <module>
+    main()
+  File "/root/bench/scripts/bench_16gb_retest.py", line 274, in main
+    boot3 = start_server(f"{lbl}-d3", mpath, best_t, 32768, [*base_srv, "--spec-type", "draft-mtp", "--spec-draft-n-max", "3"])
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/bench/scripts/bench_16gb_retest.py", line 139, in start_server
+    boot_s = wait_server()
+             ^^^^^^^^^^^^^
+  File "/root/bench/scripts/bench_16gb_retest.py", line 115, in wait_server
+    raise RuntimeError(f"llama-server exited early ({cur['p'].returncode})")
+RuntimeError: llama-server exited early (1)

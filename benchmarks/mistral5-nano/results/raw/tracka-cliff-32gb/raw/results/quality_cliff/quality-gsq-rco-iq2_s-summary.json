@@ -1,0 +1,108 @@
+{
+  "label": "gsq-rco-iq2_s",
+  "engine": "strata",
+  "results": {
+    "humaneval": {
+      "label": "gsq-rco-iq2_s",
+      "total": 164,
+      "effort": "low",
+      "temperature": 1.0,
+      "max_tokens": 8192,
+      "seed": 42,
+      "passed": 158,
+      "wrong_finished": 6,
+      "truncated_max_tokens": 0,
+      "timeout": 0,
+      "error": 0,
+      "pass_at_1_pct": 96.34,
+      "avg_write_tps": 240.6,
+      "wall_s": 320.4
+    },
+    "aime2024": {
+      "label": "gsq-rco-iq2_s",
+      "problems": 30,
+      "seeds": [
+        42,
+        43,
+        44
+      ],
+      "total_trials": 90,
+      "effort": "high",
+      "max_tokens": 32768,
+      "sampling": {
+        "temperature": 1.0,
+        "top_p": 1.0,
+        "min_p": 0.005
+      },
+      "correct": 89,
+      "wrong_finished": 1,
+      "truncated_max_tokens": 0,
+      "parse_missing": 0,
+      "error": 0,
+      "avg_at_k_pct": 98.89,
+      "per_seed": {
+        "42": {
+          "correct": 30,
+          "wrong_finished": 0,
+          "truncated_max_tokens": 0,
+          "parse_missing": 0,
+          "error": 0,
+          "acc_pct": 100.0
+        },
+        "43": {
+          "correct": 29,
+          "wrong_finished": 1,
+          "truncated_max_tokens": 0,
+          "parse_missing": 0,
+          "error": 0,
+          "acc_pct": 96.67
+        },
+        "44": {
+          "correct": 30,
+          "wrong_finished": 0,
+          "truncated_max_tokens": 0,
+          "parse_missing": 0,
+          "error": 0,
+          "acc_pct": 100.0
+        }
+      },
+      "avg_tokens": 5891.6,
+      "max_tokens_seen": 25196,
+      "avg_write_tps": 241.0,
+      "wall_s": 2262.2
+    },
+    "multihop": {
+      "label": "gsq-rco-iq2_s",
+      "passed": 9,
+      "total": 9,
+      "truncated": 0,
+      "by_depth": {
+        "64000": {
+          "passed": 3,
+          "total": 3
+        },
+        "128000": {
+          "passed": 3,
+          "total": 3
+        },
+        "256000": {
+          "passed": 3,
+          "total": 3
+        }
+      }
+    },
+    "breakout": {
+      "label": "gsq-rco-iq2_s",
+      "finish": "stop",
+      "truncated": false,
+      "written_n": 8683,
+      "write_tps": 235.2,
+      "accept_rate": null,
+      "wall_s": 37.068,
+      "lines": 520,
+      "has_closing_html": true,
+      "node_syntax_ok": true,
+      "js_err": ""
+    }
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "BF16": {
+    "passed": 154,
+    "total": 164,
+    "pass_at_1_pct": 93.9,
+    "wall_s": 175.5,
+    "avg_write_tps": 227.9
+  },
+  "UD-Q4_K_M": {
+    "passed": 153,
+    "total": 164,
+    "pass_at_1_pct": 93.29,
+    "wall_s": 126.2,
+    "avg_write_tps": 341.0
+  }
+}

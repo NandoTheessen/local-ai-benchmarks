@@ -1,0 +1,301 @@
+[ms12gb-blackwell-5070] Trying Vast offer 55222854 (RTX 5070, $0.184/hr, RAM=30GB, PCIe Gen5.0 x16 55.0 GB/s, disk=4753 MB/s, Hungary, HU)
+[ms12gb-blackwell-5070] SSH ready in 115.5s -> root@<redacted-vast-ssh>
+[ms12gb-blackwell-5070] Host verified:
+NVIDIA GeForce RTX 5070, 12227 MiB, 12.0
+               total        used        free      shared  buff/cache   available
+Mem:            30Gi       2.0Gi        13Gi       2.0Mi        15Gi        28Gi
+Swap:          8.0Gi       256Ki       8.0Gi
+Filesystem      Size  Used Avail Use% Mounted on
+overlay         115G  1.3M  115G   1% /
+/etc/ssh/ssh_config line 53: Unsupported option "gssapiauthentication"
+Warning: Permanently added '[<redacted-vast-ssh>]' (ED25519) to the list of known hosts.
+Welcome to vast.ai. If authentication fails, try again after a few seconds, and double check your ssh key.
+Have fun!
+/etc/ssh/ssh_config line 53: Unsupported option "gssapiauthentication"
+Warning: Permanently added '[<redacted-vast-ssh>]' (ED25519) to the list of known hosts.
+Welcome to vast.ai. If authentication fails, try again after a few seconds, and double check your ssh key.
+Have fun!
+/etc/ssh/ssh_config line 53: Unsupported option "gssapiauthentication"
+Warning: Permanently added '[<redacted-vast-ssh>]' (ED25519) to the list of known hosts.
+Welcome to vast.ai. If authentication fails, try again after a few seconds, and double check your ssh key.
+Have fun!
+[ms12gb-blackwell-5070] Running remote benchmark suite via SSH...
+/etc/ssh/ssh_config line 53: Unsupported option "gssapiauthentication"
+Warning: Permanently added '[<redacted-vast-ssh>]' (ED25519) to the list of known hosts.
+Welcome to vast.ai. If authentication fails, try again after a few seconds, and double check your ssh key.
+Have fun!
+=== [1/5] Hardware & CUDA Fingerprint ===
+Mon Dec 28 08:14:58 UTC 2026
+name, driver_version, memory.total [MiB], power.limit [W], compute_cap, pcie.link.gen.current, pcie.link.width.current, pcie.link.gen.max, pcie.link.width.max
+NVIDIA GeForce RTX 5070, 595.99.02, 12227 MiB, 250.00 W, 12.0, 1, 16, 5, 16
+Detected SM=120
+CPU(s):                                  24
+Model name:                              AMD Ryzen 9 7900X 12-Core Processor
+Core(s) per socket:                      12
+Socket(s):                               1
+NUMA node(s):                            1
+NUMA node0 CPU(s):                       0-23
+cgroup cpu.max: 2304000 100000
+cgroup memory.max: 31402754048
+               total        used        free      shared  buff/cache   available
+Mem:            30Gi       2.0Gi        13Gi       2.0Mi        15Gi        28Gi
+Swap:          8.0Gi       256Ki       8.0Gi
+Filesystem      Size  Used Avail Use% Mounted on
+overlay         115G  1.4M  115G   1% /
+overlay         115G  1.4M  115G   1% /
+nvcc: NVIDIA (R) Cuda compiler driver
+Copyright (c) 2005-2025 NVIDIA Corporation
+Built on Fri_Feb_21_20:23:50_PST_2025
+Cuda compilation tools, release 12.8, V12.8.93
+Build cuda_12.8.r12.8/compiler.35583870_0
+=== [2/5] System & Python Dependencies ===
+W: https://developer.download.nvidia.com/compute/cuda/repos/ubuntu2404/x86_64/InRelease: Key is stored in legacy trusted.gpg keyring (/etc/apt/trusted.gpg), see the DEPRECATION section in apt-key(8) for details.
+debconf: delaying package configuration, since apt-utils is not installed
+=== [3a] Install NInfer-all (2026-12-28.3, SM=120) ===
+Downloading NInfer: https://github.com/iamwavecut/ninfer-all/releases/download/2026-12-28.3/ninfer-linux-x64-cuda13.4-sm75-80-86-89-120a-2ae49c7760df.tar.zst.001
+total 0
+drwxr-xr-x 2 root root  40 Dec 28 08:15 .
+drwxrwxr-x 9 root root 103 Dec 28 08:15 ..
+lrwxrwxrwx 1 root root  85 Dec 28 08:15 ninfer -> /root/msbench/ninfer/ninfer-linux-x64-cuda13.4-sm75-80-86-89-120a-2ae49c7760df/ninfer
+lrwxrwxrwx 1 root root  91 Dec 28 08:15 ninfer-serve -> /root/msbench/ninfer/ninfer-linux-x64-cuda13.4-sm75-80-86-89-120a-2ae49c7760df/ninfer-serve
+=== [3b] Install Strata (latest >= v0.2.44) ===
+Strata Terminal installer
+  This computer: Linux x86_64 (linux-x86_64), graphics: NVIDIA GeForce RTX 5070
+  Release folder: https://github.com/Niko1221/Strata/releases/latest/download
+  Terminal 0.1.96 (92 MB)
+Downloading…
+  Checksum ok.
+Checking the release's signature…
+  Signature ok.
+Installed. Run: strata launch
+/root/.local/bin/strata
+strata 0.2.44 (build 0.1.96; python 3.12.15 at /root/.local/share/strata/terminal/0.1.96/python/bin/python3)
+=== [3c] Install Basalt (SM=120) ===
+Installing CUDA 13.0 toolkit for Basalt main build...
+nvcc: NVIDIA (R) Cuda compiler driver
+Copyright (c) 2005-2025 NVIDIA Corporation
+Built on Wed_Aug_20_01:58:59_PM_PDT_2025
+Cuda compilation tools, release 13.0, V13.0.88
+Build cuda_13.0.r13.0/compiler.36424714_0
+Building Basalt main (mistral5,qwen4exp,museglimmer)...
+Cloning into '/root/msbench/basalt_main'...
+BASALT_MAIN_READY=1
+Using freshly built Basalt main!
+=== [4/5] Prepare Tokenized Multi-Model Long-Context Corpora ===
+Base prose corpus ready: 4,021,076 chars
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+  [mistral5] Downloaded tokenizer from strata-engine/NemoChonk-Nano-95B-A7B-Preview-Strata/tokenizer/tokenizer.json (22.18 MB)
+  Built corpus_mistral5.u32: 600,000 tokens (2.4 MB)
+  [qwen4] Downloaded tokenizer from Qwen/Qwen4-35B-A3B/tokenizer-compat/tokenizer.json (13.31 MB)
+  Built corpus_qwen4.u32: 600,000 tokens (2.4 MB)
+  [glimmer15] Downloaded tokenizer from meta-models/Muse-Glimmer-1.5-30B/tokenizer.json (28.13 MB)
+  Built corpus_glimmer15.u32: 600,000 tokens (2.4 MB)
+=== [5/5] Host Hardware Profile (GPU, PCIe, RAM BW, NVMe) ===
+{
+  "timestamp": "2026-12-28T08:18:35Z",
+  "hostname": "055d0786cf86",
+  "kernel": "6.8.0-163-generic",
+  "os_cpus": 24,
+  "cgroup_vcpus": 23.04,
+  "cgroup_ram_gib": 29.25,
+  "host_mem": {
+    "rss_gib": null,
+    "ram_total_gib": 30.46,
+    "ram_avail_gib": 28.05,
+    "free_pct": 92.1,
+    "swap_gb": 0.0
+  },
+  "gpus": [
+    {
+      "index": 0,
+      "name": "NVIDIA GeForce RTX 5070",
+      "driver": "595.99.02",
+      "vram_total_mib": 12227.0,
+      "power_limit_w": 250.0,
+      "pcie_gen_cur": "1",
+      "pcie_width_cur": "16",
+      "pcie_gen_max": "5",
+      "pcie_width_max": "16",
+      "compute_cap": "12.0"
+    }
+  ],
+  "cpu_model": "AMD Ryzen 9 7900X 12-Core Processor",
+  "ram_bandwidth": {
+    "method": "omp_stream_copy",
+    "results": {
+      "t1_gbps": 37.32,
+      "t8_gbps": 40.49,
+      "t16_gbps": 40.36,
+      "t23_gbps": 39.83
+    }
+  },
+  "disk_seq_read_mbps": 1841.7
+}POD_SETUP_DONE engines=ninfer,strata,basalt 2026-12-28T08:18:37Z
+  [Disk cleanup] Removed basalt_main/build, .git, and basalt_v011
+  [Disk status] overlay         115G  3.6G  112G   4% /
+=== Multi-Stream Suite | Tier=vast_blackwell_5070_12gb | GPU=NVIDIA GeForce RTX 5070 (phys 11.9 GiB, sm_120) | VRAM modes=[None] | RAM cap=28.0 GiB avail | Basalt=True ===
+  evict .bench_disk_probe.bin (0.5 GiB): 100% -> 0% (rc=0)
+  [RamBallast] Effective avail RAM 28.2 GiB <= target 28.0 GiB; no ballast needed.
+  [Memory Budgets] Avail RAM=28.2 GiB, Budget=28.0 GiB -> NInfer host_mib=19968/20992 MiB (locked=0, host_cache=1536 MiB), Basalt resident=20 GiB
+
+==================== MODEL 1: MISTRAL 5 NANO ====================
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+  HF WaveCut/NemoChonk-Nano-95B-A7B-OrbitQuant-STQ-3bit-NInfer-all/NemoChonk-Nano-95B-A7B-OrbitQuant-STQ-3bit-ninferall-v4.ninfer: 39.50 GB in 343.5s (115 MB/s)
+  evict rbitQuant-STQ-3bit-ninferall-v4.ninfer (36.79 GiB): 58% -> 0% (rc=0)
+  [Probe m5-stq3-12g C=2] Trying per-stream ctx=262,144 (agg=524,288)...
+  [NInfer] Starting (m5-ninfer-stq3-12g-c2-256k): /root/msbench/bin/ninfer-serve /root/msbench/models/mistral5/stq3/NemoChonk-Nano-95B-A7B-OrbitQuant-STQ-3bit-ninferall-v4.ninfer --host 127.0.0.1 --port 8080 --no-webui --max-context 262144 --max-concurrency 2 --kv-dtype fp8 --expert-residency host --expert-host-mib 19968 --expert-locked-mib 0 --host-cache-mib 1536
+  [NInfer] Ready (m5-ninfer-stq3-12g-c2-256k, pid=7817) in 9.5s
+  [Probe m5-stq3-12g C=2] FIT @ 262,144/stream (agg_live=417,382, agg_tg=3.6 tok/s, needles_ok=True)
+
+>>> MULTI-STREAM CASE: m5-ninfer-stq3-12g-c2-256k (C=2, ctx/stream=262,144)
+
+=== [m5-ninfer-stq3-12g-c2-256k] Warm-up ===
+  [burst_4k_c1               ] C=1 ok=1/1 agg_pp=1533.9 agg_tg=51.7 per_stream_med=51.6 ttft_med=2.14s ttft_max=2.14s wall=9.56s
+  [burst_4k_c2               ] C=2 ok=2/2 agg_pp=1480.8 agg_tg=64.1 per_stream_med=33.0 ttft_med=4.28s ttft_max=4.33s wall=16.22s
+  [multiturn_t1_32k_c2       ] C=2 ok=2/2 agg_pp=3312.4 agg_tg=30.7 per_stream_med=49.8 ttft_med=15.36s ttft_max=19.62s wall=23.61s
+  [multiturn_t2_32k_c2       ] C=2 ok=2/2 agg_pp=64.8 agg_tg=68.8 per_stream_med=35.1 ttft_med=2.57s ttft_max=2.58s wall=9.99s
+  [maxctx_needle_c2          ] C=2 ok=2/2 agg_pp=4486.2 agg_tg=7.8 per_stream_med=34.4 ttft_med=72.09s ttft_max=97.63s wall=104.66s
+    Needle verification: all_ok=True scores=[{'stream': 0, 'content_passed': 3, 'any_passed': 3, 'total': 3, 'ok': True}, {'stream': 1, 'content_passed': 3, 'any_passed': 3, 'total': 3, 'ok': True}]
+
+MULTI_STREAM_DONE [m5-ninfer-stq3-12g-c2-256k] -> /root/msbench/results/ms-m5-ninfer-stq3-12g-c2-256k.jsonl
+  evict rbitQuant-STQ-3bit-ninferall-v4.ninfer (36.79 GiB): 10% -> 0% (rc=0)
+  [Probe m5-stq3-12g C=4] Trying per-stream ctx=131,072 (agg=524,288)...
+  [NInfer] Starting (m5-ninfer-stq3-12g-c4-128k): /root/msbench/bin/ninfer-serve /root/msbench/models/mistral5/stq3/NemoChonk-Nano-95B-A7B-OrbitQuant-STQ-3bit-ninferall-v4.ninfer --host 127.0.0.1 --port 8080 --no-webui --max-context 131072 --max-concurrency 4 --kv-dtype fp8 --expert-residency host --expert-host-mib 19968 --expert-locked-mib 0 --host-cache-mib 1536
+  [NInfer] Ready (m5-ninfer-stq3-12g-c4-128k, pid=8873) in 9.0s
+  [Probe m5-stq3-12g C=4] FIT @ 131,072/stream (agg_live=415,332, agg_tg=0.0 tok/s, needles_ok=False)
+
+>>> MULTI-STREAM CASE: m5-ninfer-stq3-12g-c4-128k (C=4, ctx/stream=131,072)
+Traceback (most recent call last):
+  File "/root/msbench/scripts/multi_stream_bench.py", line 319, in <module>
+    main()
+  File "/root/msbench/scripts/multi_stream_bench.py", line 187, in main
+    client.wait_ready(timeout=120)
+  File "/root/msbench/scripts/client.py", line 96, in wait_ready
+    raise TimeoutError(f"Server at {self.base_url} not ready after {timeout}s")
+TimeoutError: Server at http://<redacted-ip-port> not ready after 120s
+  [ERROR in m5-ninfer-stq3]: multi_stream_bench rc=1 for m5-ninfer-stq3-12g-c4-128k
+  HF WaveCut/NemoChonk-Nano-95B-A7B-OrbitQuant-STQ-2.5bit-NInfer-all/NemoChonk-Nano-95B-A7B-OrbitQuant-STQ-2.5bit-ninferall-v4.ninfer: 33.87 GB in 298.3s (114 MB/s)
+  evict itQuant-STQ-2.5bit-ninferall-v4.ninfer (31.54 GiB): 0% -> 0% (rc=0)
+  [Probe m5-stq25-12g C=2] Trying per-stream ctx=262,144 (agg=524,288)...
+  [NInfer] Starting (m5-ninfer-stq25-12g-c2-256k): /root/msbench/bin/ninfer-serve /root/msbench/models/mistral5/stq25/NemoChonk-Nano-95B-A7B-OrbitQuant-STQ-2.5bit-ninferall-v4.ninfer --host 127.0.0.1 --port 8080 --no-webui --max-context 262144 --max-concurrency 2 --kv-dtype fp8 --expert-residency host --expert-host-mib 20992 --expert-locked-mib 0 --host-cache-mib 1536
+  [NInfer] Ready (m5-ninfer-stq25-12g-c2-256k, pid=10372) in 8.5s
+  [Probe m5-stq25-12g C=2] FIT @ 262,144/stream (agg_live=417,382, agg_tg=3.8 tok/s, needles_ok=True)
+
+>>> MULTI-STREAM CASE: m5-ninfer-stq25-12g-c2-256k (C=2, ctx/stream=262,144)
+
+=== [m5-ninfer-stq25-12g-c2-256k] Warm-up ===
+  [burst_4k_c1               ] C=1 ok=1/1 agg_pp=2658.4 agg_tg=63.9 per_stream_med=63.7 ttft_med=1.23s ttft_max=1.23s wall=7.25s
+  [burst_4k_c2               ] C=2 ok=2/2 agg_pp=2433.4 agg_tg=74.9 per_stream_med=37.9 ttft_med=2.55s ttft_max=2.6s wall=12.75s
+  [multiturn_t1_32k_c2       ] C=2 ok=2/2 agg_pp=3690.3 agg_tg=30.5 per_stream_med=49.2 ttft_med=13.33s ttft_max=17.59s wall=21.64s
+  [multiturn_t2_32k_c2       ] C=2 ok=2/2 agg_pp=64.5 agg_tg=75.7 per_stream_med=38.4 ttft_med=2.58s ttft_max=2.6s wall=9.31s
+  [maxctx_needle_c2          ] C=2 ok=2/2 agg_pp=4645.3 agg_tg=8.9 per_stream_med=43.6 ttft_med=69.92s ttft_max=94.28s wall=100.4s
+    Needle verification: all_ok=True scores=[{'stream': 0, 'content_passed': 3, 'any_passed': 3, 'total': 3, 'ok': True}, {'stream': 1, 'content_passed': 3, 'any_passed': 3, 'total': 3, 'ok': True}]
+
+MULTI_STREAM_DONE [m5-ninfer-stq25-12g-c2-256k] -> /root/msbench/results/ms-m5-ninfer-stq25-12g-c2-256k.jsonl
+  evict itQuant-STQ-2.5bit-ninferall-v4.ninfer (31.54 GiB): 6% -> 0% (rc=0)
+  [Probe m5-stq25-12g C=4] Trying per-stream ctx=131,072 (agg=524,288)...
+  [NInfer] Starting (m5-ninfer-stq25-12g-c4-128k): /root/msbench/bin/ninfer-serve /root/msbench/models/mistral5/stq25/NemoChonk-Nano-95B-A7B-OrbitQuant-STQ-2.5bit-ninferall-v4.ninfer --host 127.0.0.1 --port 8080 --no-webui --max-context 131072 --max-concurrency 4 --kv-dtype fp8 --expert-residency host --expert-host-mib 20992 --expert-locked-mib 0 --host-cache-mib 1536
+  [NInfer] Ready (m5-ninfer-stq25-12g-c4-128k, pid=11422) in 7.5s
+  [Probe m5-stq25-12g C=4] FIT @ 131,072/stream (agg_live=415,332, agg_tg=0.0 tok/s, needles_ok=False)
+
+>>> MULTI-STREAM CASE: m5-ninfer-stq25-12g-c4-128k (C=4, ctx/stream=131,072)
+Traceback (most recent call last):
+  File "/root/msbench/scripts/multi_stream_bench.py", line 319, in <module>
+    main()
+  File "/root/msbench/scripts/multi_stream_bench.py", line 187, in main
+    client.wait_ready(timeout=120)
+  File "/root/msbench/scripts/client.py", line 96, in wait_ready
+    raise TimeoutError(f"Server at {self.base_url} not ready after {timeout}s")
+TimeoutError: Server at http://<redacted-ip-port> not ready after 120s
+  [ERROR in m5-ninfer-stq25]: multi_stream_bench rc=1 for m5-ninfer-stq25-12g-c4-128k
+/usr/local/lib/python3.12/dist-packages/huggingface_hub/file_download.py:807: UserWarning: Not enough free disk space to download the file. The expected file size is: 61109.58 MB. The target location /root/msbench/models/mistral5/mxfp4/.cache/huggingface/download only has 46312.90 MB free disk space.
+  warnings.warn(
+/usr/local/lib/python3.12/dist-packages/huggingface_hub/file_download.py:807: UserWarning: Not enough free disk space to download the file. The expected file size is: 61109.58 MB. The target location /root/msbench/models/mistral5/mxfp4 only has 46312.90 MB free disk space.
+  warnings.warn(
+  HF WaveCut/NemoChonk-Nano-95B-A7B-Preview-MXFP4-NInfer-all/NemoChonk-Nano-95B-A7B-Preview-MXFP4-ninferall-v4.ninfer: 61.11 GB in 525.1s (116 MB/s)
+  evict -A7B-Preview-MXFP4-ninferall-v4.ninfer (56.91 GiB): 0% -> 0% (rc=0)
+  [Probe m5-mxfp4-12g C=2] Trying per-stream ctx=262,144 (agg=524,288)...
+  [NInfer] Starting (m5-ninfer-mxfp4-12g-c2-256k): /root/msbench/bin/ninfer-serve /root/msbench/models/mistral5/mxfp4/NemoChonk-Nano-95B-A7B-Preview-MXFP4-ninferall-v4.ninfer --host 127.0.0.1 --port 8080 --no-webui --max-context 262144 --max-concurrency 2 --kv-dtype fp8 --expert-residency host --expert-host-mib 19968 --expert-locked-mib 0 --host-cache-mib 1536
+  [NInfer] Ready (m5-ninfer-mxfp4-12g-c2-256k, pid=12866) in 14.5s
+  [Probe m5-mxfp4-12g C=2] FIT @ 262,144/stream (agg_live=417,382, agg_tg=0.7 tok/s, needles_ok=True)
+
+>>> MULTI-STREAM CASE: m5-ninfer-mxfp4-12g-c2-256k (C=2, ctx/stream=262,144)
+
+=== [m5-ninfer-mxfp4-12g-c2-256k] Warm-up ===
+  [burst_4k_c1               ] C=1 ok=1/1 agg_pp=675.5 agg_tg=24.4 per_stream_med=24.3 ttft_med=4.85s ttft_max=4.85s wall=20.6s
+  [burst_4k_c2               ] C=2 ok=2/2 agg_pp=432.2 agg_tg=22.5 per_stream_med=12.8 ttft_med=11.93s ttft_max=15.09s wall=42.93s
+  [multiturn_t1_32k_c2       ] C=2 ok=2/2 agg_pp=1080.1 agg_tg=10.0 per_stream_med=20.4 ttft_med=45.15s ttft_max=60.58s wall=68.05s
+  [multiturn_t2_32k_c2       ] C=2 ok=2/2 agg_pp=35.0 agg_tg=34.8 per_stream_med=17.4 ttft_med=4.83s ttft_max=4.87s wall=19.52s
+  [maxctx_needle_c2          ] C=2 ok=2/2 agg_pp=1057.2 agg_tg=1.6 per_stream_med=12.2 ttft_med=285.45s ttft_max=414.8s wall=428.01s
+    Needle verification: all_ok=True scores=[{'stream': 0, 'content_passed': 3, 'any_passed': 3, 'total': 3, 'ok': True}, {'stream': 1, 'content_passed': 3, 'any_passed': 3, 'total': 3, 'ok': True}]
+
+MULTI_STREAM_DONE [m5-ninfer-mxfp4-12g-c2-256k] -> /root/msbench/results/ms-m5-ninfer-mxfp4-12g-c2-256k.jsonl
+  evict -A7B-Preview-MXFP4-ninferall-v4.ninfer (56.91 GiB): 4% -> 0% (rc=0)
+  [Probe m5-mxfp4-12g C=4] Trying per-stream ctx=131,072 (agg=524,288)...
+  [NInfer] Starting (m5-ninfer-mxfp4-12g-c4-128k): /root/msbench/bin/ninfer-serve /root/msbench/models/mistral5/mxfp4/NemoChonk-Nano-95B-A7B-Preview-MXFP4-ninferall-v4.ninfer --host 127.0.0.1 --port 8080 --no-webui --max-context 131072 --max-concurrency 4 --kv-dtype fp8 --expert-residency host --expert-host-mib 19968 --expert-locked-mib 0 --host-cache-mib 1536
+  [NInfer] Ready (m5-ninfer-mxfp4-12g-c4-128k, pid=15974) in 14.5s
+  [Probe m5-mxfp4-12g C=4] FIT @ 131,072/stream (agg_live=415,332, agg_tg=0.7 tok/s, needles_ok=True)
+
+>>> MULTI-STREAM CASE: m5-ninfer-mxfp4-12g-c4-128k (C=4, ctx/stream=131,072)
+
+=== [m5-ninfer-mxfp4-12g-c4-128k] Warm-up ===
+  [burst_4k_c1               ] C=1 ok=1/1 agg_pp=563.0 agg_tg=22.3 per_stream_med=22.2 ttft_med=5.82s ttft_max=5.82s wall=23.05s
+  [burst_4k_c4               ] C=4 ok=4/4 agg_pp=319.1 agg_tg=19.5 per_stream_med=6.7 ttft_med=25.45s ttft_max=41.01s wall=87.76s
+  [multiturn_t1_32k_c4       ] C=4 ok=4/4 agg_pp=623.7 agg_tg=4.5 per_stream_med=10.4 ttft_med=131.53s ttft_max=210.11s wall=218.2s
+  [multiturn_t2_32k_c4       ] C=4 ok=4/4 agg_pp=34.4 agg_tg=39.3 per_stream_med=9.9 ttft_med=9.87s ttft_max=10.03s wall=35.9s
+  [maxctx_needle_c4          ] C=4 ok=4/4 agg_pp=644.3 agg_tg=1.6 per_stream_med=7.9 ttft_med=394.48s ttft_max=678.07s wall=692.73s
+    Needle verification: all_ok=True scores=[{'stream': 0, 'content_passed': 3, 'any_passed': 3, 'total': 3, 'ok': True}, {'stream': 1, 'content_passed': 3, 'any_passed': 3, 'total': 3, 'ok': True}, {'stream': 2, 'content_passed': 3, 'any_passed': 3, 'total': 3, 'ok': True}, {'stream': 3, 'content_passed': 3, 'any_passed': 3, 'total': 3, 'ok': True}]
+
+MULTI_STREAM_DONE [m5-ninfer-mxfp4-12g-c4-128k] -> /root/msbench/results/ms-m5-ninfer-mxfp4-12g-c4-128k.jsonl
+  [Disk cleanup] Removed /root/msbench/models/mistral5/mxfp4
+  HF jesdga/Mistral-5-Nano-Basalt/Mistral-5-Nano-Preview-MXFP4.basalt: 59.21 GB in 522.6s (113 MB/s)
+  evict Mistral-5-Nano-Preview-MXFP4.basalt (55.15 GiB): 0% -> 0% (rc=0)
+  [Probe m5-basalt-12g C=2] Trying per-stream ctx=262,144 (agg=524,288)...
+  [Basalt] Starting (m5-basalt-mxfp4-12g-c2-256k): /root/msbench/bin/basalt serve /root/msbench/models/mistral5/basalt/Mistral-5-Nano-Preview-MXFP4.basalt --gpu 0 --host 127.0.0.1 --port 8080 --health-loading 503 --max-context 262144 --max-running 2 --kv fp8 --vram-reserve-mib 350 --kv-resident host --resident-budget-gib 20
+  [Basalt] Ready (m5-basalt-mxfp4-12g-c2-256k, pid=20924) in 6.0s
+  [Probe m5-basalt-12g C=2] FIT @ 262,144/stream (agg_live=417,382, agg_tg=1.2 tok/s, needles_ok=False)
+
+>>> MULTI-STREAM CASE: m5-basalt-mxfp4-12g-c2-256k (C=2, ctx/stream=262,144)
+
+=== [m5-basalt-mxfp4-12g-c2-256k] Warm-up ===
+  [burst_4k_c1               ] C=1 ok=1/1 agg_pp=153.6 agg_tg=29.2 per_stream_med=29.1 ttft_med=21.34s ttft_max=21.34s wall=34.49s
+  [burst_4k_c2               ] C=2 ok=2/2 agg_pp=152.1 agg_tg=18.8 per_stream_med=14.9 ttft_med=32.18s ttft_max=43.08s wall=62.25s
+  [multiturn_t1_32k_c2       ] C=2 ok=2/2 agg_pp=884.2 agg_tg=6.6 per_stream_med=13.1 ttft_med=49.44s ttft_max=74.04s wall=82.66s
+  [multiturn_t2_32k_c2       ] C=2 ok=2/2 agg_pp=48.2 agg_tg=39.9 per_stream_med=22.8 ttft_med=3.57s ttft_max=4.79s wall=15.17s
+  [maxctx_needle_c2          ] C=2 ok=2/2 agg_pp=1390.2 agg_tg=2.2 per_stream_med=10.3 ttft_med=235.63s ttft_max=315.4s wall=325.82s
+    Needle verification: all_ok=True scores=[{'stream': 0, 'content_passed': 3, 'any_passed': 3, 'total': 3, 'ok': True}, {'stream': 1, 'content_passed': 3, 'any_passed': 3, 'total': 3, 'ok': True}]
+
+MULTI_STREAM_DONE [m5-basalt-mxfp4-12g-c2-256k] -> /root/msbench/results/ms-m5-basalt-mxfp4-12g-c2-256k.jsonl
+  evict Mistral-5-Nano-Preview-MXFP4.basalt (55.15 GiB): 0% -> 0% (rc=0)
+  [Probe m5-basalt-12g C=4] Trying per-stream ctx=131,072 (agg=524,288)...
+  [Basalt] Starting (m5-basalt-mxfp4-12g-c4-128k): /root/msbench/bin/basalt serve /root/msbench/models/mistral5/basalt/Mistral-5-Nano-Preview-MXFP4.basalt --gpu 0 --host 127.0.0.1 --port 8080 --health-loading 503 --max-context 131072 --max-running 4 --kv fp8 --vram-reserve-mib 350 --kv-resident host --resident-budget-gib 20
+  [Basalt] Ready (m5-basalt-mxfp4-12g-c4-128k, pid=21745) in 5.5s
+  [Probe m5-basalt-12g C=4] FIT @ 131,072/stream (agg_live=415,332, agg_tg=0.9 tok/s, needles_ok=False)
+
+>>> MULTI-STREAM CASE: m5-basalt-mxfp4-12g-c4-128k (C=4, ctx/stream=131,072)
+
+=== [m5-basalt-mxfp4-12g-c4-128k] Warm-up ===
+  [burst_4k_c1               ] C=1 ok=1/1 agg_pp=152.4 agg_tg=31.6 per_stream_med=31.6 ttft_med=21.51s ttft_max=21.51s wall=33.65s
+  [burst_4k_c4               ] C=4 ok=4/4 agg_pp=151.5 agg_tg=14.9 per_stream_med=10.2 ttft_med=86.17s ttft_max=86.48s wall=124.27s
+  [multiturn_t1_32k_c4       ] C=4 ok=4/4 agg_pp=744.0 agg_tg=4.8 per_stream_med=3.0 ttft_med=99.14s ttft_max=176.07s wall=184.96s
+  [multiturn_t2_32k_c4       ] C=4 ok=4/4 agg_pp=54.2 agg_tg=41.9 per_stream_med=14.1 ttft_med=8.52s ttft_max=8.67s wall=27.04s
+  [maxctx_needle_c4          ] C=4 ok=4/4 agg_pp=911.1 agg_tg=1.8 per_stream_med=3.8 ttft_med=273.08s ttft_max=479.28s wall=485.6s
+    Needle verification: all_ok=True scores=[{'stream': 0, 'content_passed': 3, 'any_passed': 3, 'total': 3, 'ok': True}, {'stream': 1, 'content_passed': 3, 'any_passed': 3, 'total': 3, 'ok': True}, {'stream': 2, 'content_passed': 3, 'any_passed': 3, 'total': 3, 'ok': True}, {'stream': 3, 'content_passed': 3, 'any_passed': 3, 'total': 3, 'ok': True}]
+
+MULTI_STREAM_DONE [m5-basalt-mxfp4-12g-c4-128k] -> /root/msbench/results/ms-m5-basalt-mxfp4-12g-c4-128k.jsonl
+  [Disk cleanup] Removed /root/msbench/models/mistral5/basalt
+  [Disk cleanup] Removed /root/msbench/models/mistral5
+
+==================== MODEL 2: QWEN 4 35B A3B ====================
+  HF WaveCut/Qwen4-35B-A3B-OrbitQuant-STQ-4.5bit-NInfer-all/Qwen4-35B-A3B-OrbitQuant-STQ-4.5bit-ninferall-v4.ninfer: 21.39 GB in 200.7s (107 MB/s)
+  HF WaveCut/Qwen4-35B-A3B-ngram-table-NInfer-all/Qwen4-35B-A3B-ngram-table-IQ4_NL-ninfer-v3.ninfer: 11.52 GB in 109.6s (105 MB/s)
+  [Probe q4-ninfer-stq45-12g C=2] Trying per-stream ctx=131,072 (agg=262,144)...
+  [NInfer] Starting (q4-ninfer-stq45-12g-c2-128k): /root/msbench/bin/ninfer-serve /root/msbench/models/qwen4/ninfer/Qwen4-35B-A3B-OrbitQuant-STQ-4.5bit-ninferall-v4.ninfer --host 127.0.0.1 --port 8080 --no-webui --max-context 131072 --max-concurrency 2 --kv-dtype int8 --expert-residency host --expert-host-mib 19968 --expert-locked-mib 0 --host-cache-mib 2048 --ngram-table /root/msbench/models/qwen4/ninfer/Qwen4-35B-A3B-ngram-table-IQ4_NL-ninfer-v3.ninfer --ngram-residency disk
+  [NInfer] Ready (q4-ninfer-stq45-12g-c2-128k, pid=24007) in 7.5s
+  [Probe q4-ninfer-stq45-12g C=2] FIT @ 131,072/stream (agg_live=207,666, agg_tg=12.7 tok/s, needles_ok=True)
+
+>>> MULTI-STREAM CASE: q4-ninfer-stq45-12g-c2-128k (C=2, ctx/stream=131,072)
+
+=== [q4-ninfer-stq45-12g-c2-128k] Warm-up ===
+  [burst_4k_c1               ] C=1 ok=1/1 agg_pp=717.5 agg_tg=22.1 per_stream_med=22.1 ttft_med=4.58s ttft_max=4.58s wall=21.95s
+  [burst_4k_c2               ] C=2 ok=2/2 agg_pp=520.9 agg_tg=6.5 per_stream_med=3.3 ttft_med=10.51s ttft_max=12.53s wall=126.71s

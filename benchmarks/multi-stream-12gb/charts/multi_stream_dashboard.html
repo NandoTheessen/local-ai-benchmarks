@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Multi-Stream Local LLM Benchmarks (12 GB &amp; 16 GB VRAM)</title>
+<style>
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    padding: 0;
+    color: var(--foreground);
+    font-family: var(--font-sans, system-ui, -apple-system, sans-serif);
+    font-size: 13px;
+    line-height: 1.45;
+  }
+  .stack {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+  .panel {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius, 10px);
+    padding: 16px;
+  }
+  .panel-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+  .panel-title {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--foreground);
+    margin: 0;
+  }
+  .panel-sub {
+    font-size: 11.5px;
+    color: var(--muted-foreground);
+    margin: 0;
+  }
+  .legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    font-size: 11px;
+    color: var(--muted-foreground);
+    margin-bottom: 10px;
+  }
+  .leg-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+  }
+  .swatch {
+    width: 10px;
+    height: 10px;
+    border-radius: 2px;
+    display: inline-block;
+  }
+  .kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+  }
+  @media (max-width: 560px) {
+    .kpi-grid { grid-template-columns: 1fr; }
+  }
+  .kpi {
+    background: var(--secondary);
+    border: 1px solid var(--border);
+    border-radius: calc(var(--radius, 10px) - 2px);
+    padding: 10px 12px;
+  }
+  .kpi-label {
+    font-size: 10.5px;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--muted-foreground);
+    margin-bottom: 3px;
+  }
+  .kpi-val {
+    font-size: 18px;
+    font-weight: 700;
+    font-family: var(--font-mono, ui-monospace, monospace);
+    color: var(--foreground);
+  }
+  .kpi-note {
+    font-size: 11px;
+    color: var(--muted-foreground);
+    margin-top: 2px;
+  }
+  .chart-wrap {
+    width: 100%;
+    overflow-x: auto;
+  }
+  svg {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+  .grid-line { stroke: var(--border); stroke-dasharray: 2 3; stroke-width: 1; }
+  .axis-line { stroke: var(--border); stroke-width: 1; }
+  .lbl { fill: var(--foreground); font-size: 11px; font-weight: 500; }
+  .lbl-sub { fill: var(--muted-foreground); font-size: 10px; }
+  .val { fill: var(--foreground); font-size: 10.5px; font-family: var(--font-mono, ui-monospace, monospace); font-weight: 600; }
+  .val-warn { fill: var(--destructive); font-size: 10.5px; font-family: var(--font-mono, ui-monospace, monospace); font-weight: 700; }
+  .val-ok { fill: var(--success, var(--chart-2)); font-size: 10.5px; font-family: var(--font-mono, ui-monospace, monospace); font-weight: 700; }
+  .pill {
+    display: inline-block;
+    padding: 2px 7px;
+    border-radius: 999px;
+    font-size: 10.5px;
+    font-weight: 600;
+    font-family: var(--font-mono, ui-monospace, monospace);
+  }
+  .pill-ok { background: var(--accent-surface, var(--secondary)); color: var(--foreground); border: 1px solid var(--border); }
+  .pill-bad { background: var(--destructive-surface, var(--secondary)); color: var(--destructive); border: 1px solid var(--destructive); }
+  .foot-note {
+    font-size: 11px;
+    color: var(--muted-foreground);
+    margin-top: 8px;
+  }
+</style>
+</head>
+<body>
+<div class="stack">
+
+  <!-- KPI Strip: Real 12 GB + 32 GB Winners -->
+  <div class="kpi-grid">
+    <div class="kpi">
+      <div class="kpi-label">Mistral 5 Nano · Real 12 GB + 32 GB</div>
+      <div class="kpi-val">95.3 tok/s</div>
+      <div class="kpi-note">NInfer STQ-2.5bit · 4×128K (524K FP8) · 24.1/s · 12/12 needles</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-label">Qwen 4 35B A3B · Real 12 GB + 32 GB</div>
+      <div class="kpi-val">163.4 tok/s</div>
+      <div class="kpi-note">NInfer STQ-4.5bit · 4×64K (262K) · 42.3/s (Basalt 5080: 347)</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-label">Muse Glimmer 1.5 · Real 12 GB + 32 GB</div>
+      <div class="kpi-val">165.3 tok/s</div>
+      <div class="kpi-note">NInfer IQ3_XXS · 4×32K (128K sk4v4) · 42.8/s · 0 MB/s disk</div>
+    </div>
+  </div>
+
+  <!-- Chart 1: Real Physical 12 GB VRAM + 32 GB RAM (Ampere vs Ada vs Blackwell) -->
+  <div class="panel">
+    <div class="panel-head">
+      <h2 class="panel-title">Real Physical 12 GB VRAM + 32 GB RAM — Warm Multi-Turn Aggregate Decode (tok/s)</h2>
+      <p class="panel-sub">All bars verified 100% max-context needles · per-stream median in parentheses</p>
+    </div>
+    <div class="legend">
+      <span class="leg-item"><span class="swatch" style="background:var(--chart-1)"></span>RTX 3080 Ti (Ampere, Gen3×16)</span>
+      <span class="leg-item"><span class="swatch" style="background:var(--chart-2)"></span>RTX 4070 Ti (Ada, Gen4×16, phys 31G)</span>
+      <span class="leg-item"><span class="swatch" style="background:var(--chart-3)"></span>RTX 5070 (Blackwell Utah, Gen3×16, phys 31G)</span>
+      <span class="leg-item"><span class="swatch" style="background:var(--chart-4)"></span>RTX 5070 (Blackwell Hungary, Gen5×16, phys 31G)</span>
+    </div>
+    <div class="chart-wrap">
+      <svg id="chart1" viewBox="0 0 696 340" height="340" xmlns="http://www.w3.org/2000/svg"></svg>
+    </div>
+    <div class="foot-note">Notice PCIe Gen5×16 + 40.5 GB/s RAM (Hungary 5070) runs Mistral 5 STQ-2.5bit/3bit 1.46–1.78× faster than Gen3×16 + 19.8 GB/s RAM (Utah 5070) on the exact same GPU. Dense Glimmer 1.5 hits 3.2–3.9× linear C=4 batching with 0 MB/s disk I/O.</div>
+  </div>
+
+  <!-- Chart 2: Scaling — 12 GB vs 16 GB VRAM & 32 GB vs 64 GB RAM (C=4 Warm) -->
+  <div class="panel">
+    <div class="panel-head">
+      <h2 class="panel-title">C=4 Hardware Scaling — 12 GB vs. 16 GB VRAM &amp; 32 GB vs. 64 GB System RAM</h2>
+      <p class="panel-sub">Warm multi-turn aggregate tok/s at C=4 concurrent streams (with verified max aggregate context)</p>
+    </div>
+    <div class="legend">
+      <span class="leg-item"><span class="swatch" style="background:var(--chart-2)"></span>Real 12 GB + 32 GB RAM (Best Physical 12 GB)</span>
+      <span class="leg-item"><span class="swatch" style="background:var(--chart-4)"></span>16 GB Blackwell + 32 GB RAM (or 22G Basalt)</span>
+      <span class="leg-item"><span class="swatch" style="background:var(--chart-5)"></span>16 GB Blackwell + 64 GB RAM (0 NVMe Spill)</span>
+    </div>
+    <div class="chart-wrap">
+      <svg id="chart2" viewBox="0 0 696 250" height="250" xmlns="http://www.w3.org/2000/svg"></svg>
+    </div>
+    <div class="foot-note">On Mistral 5 Nano, 32 GB → 64 GB RAM buys a bigger speedup (1.7–2.6×) than 12 GB → 16 GB VRAM. On Muse Glimmer 1.5, 16 GB VRAM unlocks C=4 DFlash-2 (311 tok/s) and Basalt STQ-3.00 4×128K (524K int8 KV).</div>
+  </div>
+
+  <!-- Chart 3: Ember v2.2.0 Single-Slot Eviction Cliff vs Multi-Slot Engines (16 GB Blackwell) -->
+  <div class="panel">
+    <div class="panel-head">
+      <h2 class="panel-title">Muse Glimmer 1.5 (16 GB Blackwell) — Ember v2.2.0 vs. Multi-Slot Engines</h2>
+      <p class="panel-sub">C=1 peak decode king vs. C=2 / C=4 warm Turn-2 (32K) TTFT eviction cliff</p>
+    </div>
+    <div class="legend">
+      <span class="leg-item"><span class="swatch" style="background:var(--chart-1)"></span>Ember v2.2.0 4.06 bpw + DF2 (RTX 5070 Ti, 1 KV slot)</span>
+      <span class="leg-item"><span class="swatch" style="background:var(--chart-2)"></span>NInfer IQ2_XS + DF2 (RTX 5080, multi-slot sk4v4)</span>
+      <span class="leg-item"><span class="swatch" style="background:var(--chart-3)"></span>Basalt STQ-3.00 (RTX 5080, multi-slot int8 524K)</span>
+    </div>
+    <div class="chart-wrap">
+      <svg id="chart3" viewBox="0 0 696 225" height="225" xmlns="http://www.w3.org/2000/svg"></svg>
+    </div>
+    <div class="foot-note">Ember v2.2.0 hits 208–257 tok/s (186 tok/s @ 219K!) on C=1 with 0.28s warm TTFT, but its global req_lock single KV slot evicts 100% of cache when alternating C=2/C=4 threads (16.5s / 28.6s warm TTFT vs. 0.20–0.46s on NInfer/Basalt).</div>
+  </div>
+
+</div>
+
+<script>
+const NS = "http://www.w3.org/2000/svg";
+function el(tag, attrs, text) {
+  const n = document.createElementNS(NS, tag);
+  for (const [k, v] of Object.entries(attrs || {})) n.setAttribute(k, String(v));
+  if (text !== undefined) n.textContent = text;
+  return n;
+}
+
+function drawGroupedHBars(svgId, groups, maxVal, width, rowH, groupGap, labelW, unit, padR = 105) {
+  const svg = document.getElementById(svgId);
+  const padT = 10, padB = 26;
+  const plotW = width - labelW - padR;
+  let y = padT;
+
+  // Grid ticks
+  const ticks = 5;
+  let totalH = padT;
+  groups.forEach((g, idx) => {
+    totalH += g.bars.length * rowH + (idx < groups.length - 1 ? groupGap : 0);
+  });
+  totalH += padB;
+  svg.setAttribute("viewBox", `0 0 ${width} ${totalH}`);
+  svg.setAttribute("height", String(totalH));
+
+  for (let i = 0; i <= ticks; i++) {
+    const tv = (maxVal / ticks) * i;
+    const x = labelW + (tv / maxVal) * plotW;
+    svg.appendChild(el("line", { x1: x, y1: padT - 4, x2: x, y2: totalH - padB + 4, class: "grid-line" }));
+    svg.appendChild(el("text", { x: x, y: totalH - 8, "text-anchor": "middle", class: "lbl-sub" }, Math.round(tv) + (i === ticks ? " " + unit : "")));
+  }
+
+  groups.forEach((g) => {
+    const groupH = g.bars.length * rowH;
+    const midY = y + groupH / 2;
+    svg.appendChild(el("text", { x: labelW - 10, y: midY - 2, "text-anchor": "end", class: "lbl" }, g.title));
+    if (g.sub) {
+      svg.appendChild(el("text", { x: labelW - 10, y: midY + 11, "text-anchor": "end", class: "lbl-sub" }, g.sub));
+    }
+    g.bars.forEach((b) => {
+      const bw = Math.max(2, (b.v / maxVal) * plotW);
+      const bh = rowH - 5;
+      svg.appendChild(el("rect", {
+        x: labelW, y: y + 2, width: bw, height: bh, rx: 3, fill: b.color
+      }));
+      svg.appendChild(el("text", {
+        x: labelW + bw + 6, y: y + bh / 2 + 5,
+        class: b.warn ? "val-warn" : (b.ok ? "val-ok" : "val")
+      }, b.label));
+      y += rowH;
+    });
+    y += groupGap;
+  });
+}
+
+// Chart 1: Real Physical 12 GB + 32 GB RAM
+drawGroupedHBars("chart1", [
+  {
+    title: "Mistral 5 STQ-2.5b",
+    sub: "C=2 × 256K (524K)",
+    bars: [
+      { v: 70.8, color: "var(--chart-1)", label: "70.8 (37.1/s)" },
+      { v: 74.5, color: "var(--chart-2)", label: "74.5 (37.5/s)" },
+      { v: 51.8, color: "var(--chart-3)", label: "51.8 (26.2/s)" },
+      { v: 75.7, color: "var(--chart-4)", label: "75.7 (38.4/s)" }
+    ]
+  },
+  {
+    title: "Mistral 5 STQ-2.5b",
+    sub: "C=4 × 128K (524K)",
+    bars: [
+      { v: 89.5, color: "var(--chart-1)", label: "89.5 (22.6/s)" },
+      { v: 95.3, color: "var(--chart-2)", label: "95.3 (24.1/s)", ok: true },
+      { v: 61.8, color: "var(--chart-3)", label: "61.8 (15.9/s)" }
+    ]
+  },
+  {
+    title: "Mistral 5 STQ-3b",
+    sub: "C=4 × 64K (256K)",
+    bars: [
+      { v: 65.3, color: "var(--chart-1)", label: "65.3 (16.5/s)" },
+      { v: 78.9, color: "var(--chart-2)", label: "78.9 (19.9/s)" },
+      { v: 53.5, color: "var(--chart-3)", label: "53.5 (13.6/s)" }
+    ]
+  },
+  {
+    title: "Qwen 4 STQ-4.5b",
+    sub: "C=4 × 64K (262K)",
+    bars: [
+      { v: 121.5, color: "var(--chart-1)", label: "121.5 (31.4/s)" },
+      { v: 163.4, color: "var(--chart-2)", label: "163.4 (42.3/s)", ok: true },
+      { v: 142.3, color: "var(--chart-3)", label: "142.3 (37.6/s)" }
+    ]
+  },
+  {
+    title: "Glimmer IQ3_XXS",
+    sub: "C=4 × 32K (128K)",
+    bars: [
+      { v: 120.8, color: "var(--chart-1)", label: "120.8 (31.2/s)" },
+      { v: 162.6, color: "var(--chart-2)", label: "162.6 (42.0/s)" },
+      { v: 165.3, color: "var(--chart-3)", label: "165.3 (42.8/s)", ok: true }
+    ]
+  },
+  {
+    title: "Glimmer IQ2+DF2",
+    sub: "C=2 × 64K (128K)",
+    bars: [
+      { v: 122.2, color: "var(--chart-1)", label: "122.2 (65.8/s)" },
+      { v: 149.0, color: "var(--chart-2)", label: "149.0 (79.0/s)", ok: true },
+      { v: 139.2, color: "var(--chart-3)", label: "139.2 (75.3/s)" }
+    ]
+  }
+], 180, 696, 17, 11, 146, "tok/s", 112);
+
+// Chart 2: C=4 Scaling (12 GB vs 16 GB VRAM & 32 GB vs 64 GB RAM)
+drawGroupedHBars("chart2", [
+  {
+    title: "Mistral 5 STQ-2.5b",
+    sub: "4×128K (524K FP8)",
+    bars: [
+      { v: 95.3, color: "var(--chart-2)", label: "95.3 (4070 Ti 12G+32G)" },
+      { v: 230.5, color: "var(--chart-5)", label: "230.5 (5080 16G+64G)", ok: true }
+    ]
+  },
+  {
+    title: "Mistral 5 MXFP4",
+    sub: "Lossless 4×128K",
+    bars: [
+      { v: 41.9, color: "var(--chart-2)", label: "41.9 (5070 Basalt 12G+32G)" },
+      { v: 100.2, color: "var(--chart-4)", label: "100.2 (5080 Basalt 16G+22G)" },
+      { v: 113.4, color: "var(--chart-5)", label: "113.4 (5080 NInfer 16G+64G)" }
+    ]
+  },
+  {
+    title: "Qwen 4 35B A3B",
+    sub: "4×64K (262K agg)",
+    bars: [
+      { v: 163.4, color: "var(--chart-2)", label: "163.4 (4070 Ti NInfer 12G)" },
+      { v: 256.5, color: "var(--chart-4)", label: "256.5 (5080 NInfer 16G)" },
+      { v: 438.9, color: "var(--chart-5)", label: "438.9 (5080 Basalt nvfp4)", ok: true }
+    ]
+  },
+  {
+    title: "Glimmer 1.5 30B",
+    sub: "4×32K → 4×128K",
+    bars: [
+      { v: 165.3, color: "var(--chart-2)", label: "165.3 (5070 IQ3 4×32K)" },
+      { v: 199.1, color: "var(--chart-4)", label: "199.1 (5080 Basalt 4×128K)" },
+      { v: 311.1, color: "var(--chart-5)", label: "311.1 (5080 IQ2+DF 4×64K)", ok: true }
+    ]
+  }
+], 460, 696, 19, 12, 138, "tok/s", 178);
+
+// Chart 3: Dual Side-by-Side Panel (Left: Aggregate Warm tok/s, Right: Warm Turn-2 TTFT in seconds)
+(function drawEmberPanel() {
+  const svg = document.getElementById("chart3");
+  const W = 696, H = 225;
+  svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
+  svg.setAttribute("height", String(H));
+
+  // Sub-titles
+  svg.appendChild(el("text", { x: 110, y: 16, class: "lbl" }, "A. Warm Decode Throughput (tok/s · higher = better)"));
+  svg.appendChild(el("text", { x: 425, y: 16, class: "lbl" }, "B. Warm Turn-2 32K TTFT (sec · lower = better)"));
+
+  const cases = [
+    {
+      label: "C = 1",
+      sub: "Single Stream",
+      tps: [
+        { v: 208.2, c: "var(--chart-1)", txt: "208 (4K) / 186 @219K" },
+        { v: 200.0, c: "var(--chart-2)", txt: "200 (4K)" },
+        { v: 69.1,  c: "var(--chart-3)", txt: "69 (solo)" }
+      ],
+      ttft: [
+        { v: 0.28, c: "var(--chart-1)", txt: "0.28s (37× hit)", ok: true },
+        { v: 0.20, c: "var(--chart-2)", txt: "0.20s (120× hit)", ok: true },
+        { v: 0.28, c: "var(--chart-3)", txt: "0.28s (45× hit)", ok: true }
+      ]
+    },
+    {
+      label: "C = 2",
+      sub: "2 Threads",
+      tps: [
+        { v: 35.4,  c: "var(--chart-1)", txt: "35.4 (evicted)", warn: true },
+        { v: 221.4, c: "var(--chart-2)", txt: "221.4 (122/s)", ok: true },
+        { v: 122.0, c: "var(--chart-3)", txt: "122.0 (64/s)" }
+      ],
+      ttft: [
+        { v: 16.48, c: "var(--chart-1)", txt: "16.5s (0.97×!)", warn: true },
+        { v: 0.20,  c: "var(--chart-2)", txt: "0.20s (120×)", ok: true },
+        { v: 0.28,  c: "var(--chart-3)", txt: "0.28s (45×)", ok: true }
+      ]
+    },
+    {
+      label: "C = 4",
+      sub: "4 Threads",
+      tps: [
+        { v: 26.6,  c: "var(--chart-1)", txt: "26.6 (evicted)", warn: true },
+        { v: 311.1, c: "var(--chart-2)", txt: "311.1 (90/s)", ok: true },
+        { v: 199.1, c: "var(--chart-3)", txt: "199.1 (55/s)" }
+      ],
+      ttft: [
+        { v: 28.60, c: "var(--chart-1)", txt: "28.6s (0.96×!)", warn: true },
+        { v: 0.30,  c: "var(--chart-2)", txt: "0.30s (125×)", ok: true },
+        { v: 0.46,  c: "var(--chart-3)", txt: "0.46s (46×)", ok: true }
+      ]
+    }
+  ];
+
+  // Grid left (x: 78..315, max=330)
+  const L0 = 76, LW = 195, LMAX = 330;
+  [0, 100, 200, 300].forEach(t => {
+    const x = L0 + (t / LMAX) * LW;
+    svg.appendChild(el("line", { x1: x, y1: 26, x2: x, y2: 202, class: "grid-line" }));
+    svg.appendChild(el("text", { x: x, y: 216, "text-anchor": "middle", class: "lbl-sub" }, String(t)));
+  });
+
+  // Grid right (x: 425..575, max=30s)
+  const R0 = 425, RW = 152, RMAX = 30;
+  [0, 10, 20, 30].forEach(t => {
+    const x = R0 + (t / RMAX) * RW;
+    svg.appendChild(el("line", { x1: x, y1: 26, x2: x, y2: 202, class: "grid-line" }));
+    svg.appendChild(el("text", { x: x, y: 216, "text-anchor": "middle", class: "lbl-sub" }, t + "s"));
+  });
+
+  let y = 32;
+  cases.forEach(c => {
+    const midY = y + 24;
+    svg.appendChild(el("text", { x: 68, y: midY - 2, "text-anchor": "end", class: "lbl" }, c.label));
+    svg.appendChild(el("text", { x: 68, y: midY + 10, "text-anchor": "end", class: "lbl-sub" }, c.sub));
+
+    for (let i = 0; i < 3; i++) {
+      const b1 = c.tps[i];
+      const w1 = Math.max(2, (b1.v / LMAX) * LW);
+      svg.appendChild(el("rect", { x: L0, y: y + 1, width: w1, height: 12, rx: 2.5, fill: b1.c }));
+      svg.appendChild(el("text", {
+        x: L0 + w1 + 5, y: y + 11,
+        class: b1.warn ? "val-warn" : (b1.ok ? "val-ok" : "val")
+      }, b1.txt));
+
+      const b2 = c.ttft[i];
+      const w2 = Math.max(3, (b2.v / RMAX) * RW);
+      svg.appendChild(el("rect", { x: R0, y: y + 1, width: w2, height: 12, rx: 2.5, fill: b2.c }));
+      svg.appendChild(el("text", {
+        x: R0 + w2 + 5, y: y + 11,
+        class: b2.warn ? "val-warn" : (b2.ok ? "val-ok" : "val")
+      }, b2.txt));
+
+      y += 16;
+    }
+    y += 11;
+  });
+})();
+</script>
+</body>
+</html>

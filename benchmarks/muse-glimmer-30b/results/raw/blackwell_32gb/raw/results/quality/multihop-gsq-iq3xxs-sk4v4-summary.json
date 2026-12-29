@@ -1,0 +1,16 @@
+{
+  "label": "gsq-iq3xxs-sk4v4",
+  "passed": 6,
+  "total": 6,
+  "truncated": 0,
+  "by_depth": {
+    "128000": {
+      "passed": 3,
+      "total": 3
+    },
+    "256000": {
+      "passed": 3,
+      "total": 3
+    }
+  }
+}

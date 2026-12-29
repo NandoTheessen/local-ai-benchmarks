@@ -1,0 +1,2 @@
+Available devices:
+  CUDA0: NVIDIA GeForce RTX 5090 (32110 MiB, 31603 MiB free)

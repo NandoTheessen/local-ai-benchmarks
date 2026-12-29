@@ -1,0 +1,46 @@
+group,test,run,drafts,prompt_tokens,reused_tokens,first_word_s,total_s,read_tps,reply_tokens,write_tps,drafts_accepted,finish
+Baseline prompts,question,1,0,41,0,0.216,1.25,192.4,174,167.5,,stop
+Baseline prompts,question,2,0,41,0,0.173,1.21,240.3,174,166.8,,stop
+Baseline prompts,question,3,0,41,0,0.127,1.14,331.8,174,170.7,,stop
+Baseline prompts,story,1,0,49,0,0.149,3.9,334.9,626,166.4,,stop
+Baseline prompts,story,2,0,49,0,0.142,3.86,353.8,626,168.0,,stop
+Baseline prompts,story,3,0,49,0,0.136,3.8,371.1,626,170.4,,stop
+Baseline prompts,breakout,1,0,93,0,0.173,35.7,552.4,6000,168.9,,length
+Baseline prompts,breakout,2,0,93,0,0.147,35.7,649.9,6000,168.8,,length
+Baseline prompts,breakout,3,0,93,0,0.147,35.53,648.3,6000,169.5,,length
+Baseline prompts,summarize,1,0,8040,0,1.126,2.55,7394.0,237,165.5,,stop
+Baseline prompts,summarize,2,0,8040,0,1.067,2.48,7630.6,237,166.9,,stop
+Baseline prompts,summarize,3,0,8040,0,1.06,2.47,7672.0,237,167.3,,stop
+Baseline prompts,longctx,1,0,29318,0,3.772,4.28,7935.4,80,157.1,,stop
+Baseline prompts,thinkcheck,high,0,40,0,0.138,2.02,295.2,327,173.2,,stop
+Cold start vs. warm start,"8K summary, first run",1,0,8039,0,1.793,4.05,4521.8,357,157.9,,stop
+Cold start vs. warm start,"8K summary, second run",1,0,8039,0,0.984,3.13,8404.4,357,165.9,,stop
+Cold start vs. warm start,"8K summary, third run",1,0,8039,0,0.989,3.13,8377.4,357,166.5,,stop
+Drafts: none,story,1,0,49,0,0.241,4.24,206.0,626,156.4,,stop
+Drafts: none,"breakout, first 3000 tokens",1,0,93,0,0.212,19.11,442.7,3000,158.7,,length
+Drafts: up to 2,story,1,2,49,0,0.228,4.05,217.9,651,170.0,0.402,stop
+Drafts: up to 2,"breakout, first 3000 tokens",1,2,93,0,0.187,11.45,507.8,3000,266.3,0.931,length
+Drafts: up to 3,story,1,3,49,0,0.256,4.39,193.6,640,154.8,0.318,stop
+Drafts: up to 3,"breakout, first 3000 tokens",1,3,93,0,0.176,10.27,543.4,3000,297.0,0.91,length
+Bonus: PLE on CPU (Mac flags) with best drafts,story (PLE CPU),1,3,49,0,0.253,4.2,196.6,640,161.9,0.318,stop
+Bonus: PLE on CPU (Mac flags) with best drafts,breakout 3000 (PLE CPU),1,3,93,0,0.203,10.2,467.1,3000,300.0,0.91,length
+"100K chat with follow-ups, cache-ram 0","A1: first message, 100K",1,3,100034,0,16.304,18.43,6178.1,341,160.9,0.502,stop
+"100K chat with follow-ups, cache-ram 0",A2: follow-up in the same chat,1,3,100397,100375,0.313,0.59,137.0,50,176.2,0.526,stop
+"100K chat with follow-ups, cache-ram 0",B1: a different short chat,1,3,41,13,0.286,1.22,99.0,185,196.2,0.443,stop
+"100K chat with follow-ups, cache-ram 0",A3: back to the 100K chat,1,3,100465,13,12.031,12.11,8393.4,7,85.3,0.167,stop
+"100K chat with follow-ups, cache-ram 4096","A1: first message, 100K",1,3,100034,0,12.951,15.03,7784.5,341,164.1,0.502,stop
+"100K chat with follow-ups, cache-ram 4096",A2: follow-up in the same chat,1,3,100397,100375,0.289,0.56,135.0,50,180.2,0.526,stop
+"100K chat with follow-ups, cache-ram 4096",B1: a different short chat,1,3,41,13,1.356,2.29,156.6,185,197.2,0.443,stop
+"100K chat with follow-ups, cache-ram 4096",A3: back to the 100K chat,1,3,100465,100446,0.867,0.92,122.8,6,97.2,0.333,stop
+"100K chat with follow-ups, cache-ram 8192","A1: first message, 100K",1,3,100034,0,12.895,14.99,7807.3,341,162.5,0.502,stop
+"100K chat with follow-ups, cache-ram 8192",A2: follow-up in the same chat,1,3,100397,100375,0.281,0.57,112.1,50,170.3,0.526,stop
+"100K chat with follow-ups, cache-ram 8192",B1: a different short chat,1,3,41,13,1.503,2.45,121.9,185,195.2,0.443,stop
+"100K chat with follow-ups, cache-ram 8192",A3: back to the 100K chat,1,3,100465,100446,1.058,1.12,114.7,6,91.4,0.333,stop
+Follow-up after thinking,T1: 20K with thinking,1,3,20033,0,3.021,7.59,6671.2,834,182.6,0.483,stop
+Follow-up after thinking,"T2: follow-up, thoughts sent back",1,3,20886,20866,0.22,1.01,115.9,196,248.5,0.738,stop
+Follow-up after thinking,T1: 20K with thinking,1,3,20033,0,2.359,6.6,8586.9,834,196.5,0.481,stop
+Follow-up after thinking,"T2: follow-up, thoughts left out",1,3,20627,20029,0.281,0.95,2345.3,129,191.9,0.487,stop
+"Hidden facts at 128K, f16 KV","hidden facts, 125000 tokens, f16",1,3,125117,0,16.817,17.27,7511.3,80,177.4,0.937,stop
+"Hidden facts at 256K, f16 KV","hidden facts, 250000 tokens, f16",1,3,250116,0,34.141,34.59,7354.9,83,185.0,0.806,stop
+"Hidden facts at 128K, q8_0 KV","hidden facts, 125000 tokens, q8_0",1,3,125117,0,16.043,16.58,7834.6,80,147.2,0.879,stop
+"Hidden facts at 256K, q8_0 KV","hidden facts, 250000 tokens, q8_0",1,3,250116,0,32.966,33.59,7631.5,85,137.5,0.787,stop

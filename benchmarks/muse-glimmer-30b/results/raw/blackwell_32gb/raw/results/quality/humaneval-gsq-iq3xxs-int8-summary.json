@@ -1,0 +1,18 @@
+{
+  "label": "gsq-iq3xxs-int8",
+  "total": 164,
+  "effort": "low",
+  "sampling": {
+    "temperature": 1.0,
+    "top_p": 0.95,
+    "top_k": 64
+  },
+  "passed": 161,
+  "wrong_finished": 3,
+  "truncated_max_tokens": 0,
+  "timeout": 0,
+  "error": 0,
+  "pass_at_1_pct": 98.17,
+  "avg_write_tps": 205.7,
+  "wall_s": 354.0
+}

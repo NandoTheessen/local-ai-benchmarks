@@ -1,0 +1,40 @@
+{
+  "timestamp": "2026-12-28T05:53:43Z",
+  "hostname": "be74394840b6",
+  "kernel": "6.8.0-57-generic",
+  "os_cpus": 112,
+  "cgroup_vcpus": 23.8,
+  "cgroup_ram_gib": 57.74,
+  "host_mem": {
+    "rss_gib": null,
+    "ram_total_gib": 251.53,
+    "ram_avail_gib": 213.26,
+    "free_pct": 84.8,
+    "swap_gb": 0.0
+  },
+  "gpus": [
+    {
+      "index": 0,
+      "name": "NVIDIA GeForce RTX 5080",
+      "driver": "580.65.06",
+      "vram_total_mib": 16303.0,
+      "power_limit_w": 325.0,
+      "pcie_gen_cur": "1",
+      "pcie_width_cur": "16",
+      "pcie_gen_max": "4",
+      "pcie_width_max": "16",
+      "compute_cap": "12.0"
+    }
+  ],
+  "cpu_model": "AMD EPYC 7663 56-Core Processor",
+  "ram_bandwidth": {
+    "method": "omp_stream_copy",
+    "results": {
+      "t1_gbps": 25.22,
+      "t8_gbps": 30.77,
+      "t16_gbps": 34.25,
+      "t23_gbps": 45.27
+    }
+  },
+  "disk_seq_read_mbps": 4707.3
+}

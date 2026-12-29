@@ -1,0 +1,16 @@
+{
+  "BF16": {
+    "correct": 24,
+    "total": 30,
+    "acc_pct": 80.0,
+    "wall_s": 441.4,
+    "avg_write_tps": 200.7
+  },
+  "UD-Q4_K_M": {
+    "correct": 24,
+    "total": 30,
+    "acc_pct": 80.0,
+    "wall_s": 357.9,
+    "avg_write_tps": 299.2
+  }
+}

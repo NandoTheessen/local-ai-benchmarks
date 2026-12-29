@@ -1,0 +1,13 @@
+{
+  "label": "strata-ultra",
+  "finish": "stop",
+  "truncated": false,
+  "written_n": 10099,
+  "write_tps": 95.7,
+  "accept_rate": null,
+  "wall_s": 105.675,
+  "lines": 540,
+  "has_closing_html": true,
+  "node_syntax_ok": true,
+  "js_err": ""
+}

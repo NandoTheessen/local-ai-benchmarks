@@ -1,0 +1,1 @@
+{"step": "real10-llama-iq2xs-auto", "error": "Server exited rc=1:\nerror: invalid argument: --cache-type-k-swa\n", "t": 1798304628.4715621}

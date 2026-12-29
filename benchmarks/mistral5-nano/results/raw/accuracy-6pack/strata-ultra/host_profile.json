@@ -1,0 +1,39 @@
+{
+  "timestamp": "2026-12-24T15:15:54Z",
+  "hostname": "cf030adb1421",
+  "kernel": "6.8.0-149-generic",
+  "os_cpus": 128,
+  "cgroup_vcpus": 13.6,
+  "cgroup_ram_gib": 175.09,
+  "host_mem": {
+    "rss_gib": null,
+    "ram_total_gib": 1511.56,
+    "ram_avail_gib": 1347.9,
+    "free_pct": 89.2,
+    "swap_gb": 0.0
+  },
+  "gpus": [
+    {
+      "index": 0,
+      "name": "NVIDIA L40S",
+      "driver": "595.112.07",
+      "vram_total_mib": 46068.0,
+      "power_limit_w": 350.0,
+      "pcie_gen_cur": "1",
+      "pcie_width_cur": "16",
+      "pcie_gen_max": "4",
+      "pcie_width_max": "16",
+      "compute_cap": "8.9"
+    }
+  ],
+  "cpu_model": "AMD EPYC 9374F 32-Core Processor",
+  "ram_bandwidth": {
+    "method": "omp_stream_copy",
+    "results": {
+      "t1_gbps": 39.79,
+      "t8_gbps": 52.04,
+      "t13_gbps": 84.73
+    }
+  },
+  "disk_seq_read_mbps": 3155.9
+}
