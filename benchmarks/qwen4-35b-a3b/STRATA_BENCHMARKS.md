@@ -123,14 +123,12 @@ Every single speed run below was verified programmatically via [`summarize_strat
 
 *\*On `Strata UD-IQ4_XS`, `summarize_8k #1` ran cold at `1,399 tok/s` while warming unprofiled experts, then `#2` jumped to **`8,085 tok/s`** (`cache_n=0`); similarly `ctx_2k..100k` warmed experts at `817–4,855 tok/s` before `needle_100k` hit **`9,408 tok/s`** (`10.8 s`, `cache_n=0`).*
 
-### 4b. Engineering Edge Cases & Synthetic VRAM-Capped Fallback Lessons
+### 4b. Engineering Edge Cases
 1. **8 GB `Compact v2 + MTP ON` Thrash Bug (`RTX 3070`):** Adding the 0.38 GB MTP draft head + verification buffers pushed `Compact v2` against the 8 GB ceiling (`7,655 / 8,192 MiB`), causing severe PCIe expert thrashing on diverse tokens (`14.4 tok/s` @ 29K, GPU power plunged `150 W → 79 W` at `100%` SM wait). `Compact v3 + MTP ON` did **not** thrash (`64.3–97.1 tok/s`, `150 W`).
 2. **Why `RTX 3080 Ti (12 GB)` Beat `RTX A4000 (15 GiB)` and `RTX 2000 Ada (16 GB)` on `Compact v3`:**
    - `RTX 3080 Ti` (`912 GB/s` VRAM, **PCIe 4 ×16**, `--context 32k`) hit **`195.1` / `94.8 tok/s`**.
    - `RTX A4000` (`448 GB/s` VRAM, **PCIe 3 ×16**, Xeon 6133, `--context 32k`) stalled at `46.0` / `29.0 tok/s` on `Compact v3` (15.26 GB spilling over PCIe 3), then jumped `2.5×` to `116.1` / `76.3 tok/s` on `Compact v2` (11.49 GB fitting 100% in VRAM).
    - `RTX 2000 Ada` (`224 GB/s` VRAM, **PCIe 4 ×8**, `--context 128k`) ran `Compact v3` at `40.1` / `21.1` / `19.8 @ 100K` because `128K` context + `PCIe 4 ×8` + `224 GB/s` squeezed both expert cache and streaming bandwidth — while still delivering **2× faster prefill** (`2,166` vs. `1,004 tok/s`) and **100K context (`3/3` in `49.0 s`)** where `llama.cpp` cannot fit past `32K`.
-3. **Synthetic CUDA Ballast Warning (`speed-capped-12-8gb` on `RTX A4000` 16 GB):**  
-   Holding 4 GB of VRAM via a PyTorch ballast tensor fooled Strata's `--expert-cache auto` planner (which inspects `total_memory = 16 GB` rather than `free_memory = 12 GB`), causing `capped_12gb Compact v3` to oversubscribe VRAM and crawl at `12.0 tok/s` (`74 W` PCIe stall) — whereas **real physical 12 GB (`RTX 3080 Ti`)** reported `12,288 MiB` total and flew at **`195.1 / 94.8 tok/s`**. Capped-12 GB `Balanced v3` (`97.1` Breakout / `51.0` @ 29K) and capped-8 GB `Compact v2` (`98.6` / `76.1`) remained usable because they planned explicit streaming tiers cleanly. **Always prefer physical GPUs over synthetic ballast when benchmarking dynamic VRAM caches.**
 
 ---
 
