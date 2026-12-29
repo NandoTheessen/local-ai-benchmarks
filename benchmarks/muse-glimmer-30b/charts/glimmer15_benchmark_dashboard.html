@@ -167,18 +167,18 @@
       <div class="kpi-sub">Basalt STQ 3.00 (9.75 GiB) · 93.3% AIME</div>
     </div>
     <div class="kpi">
-      <div class="kpi-label">Real 12 GB (3080 Ti)</div>
-      <div class="kpi-val">96.0 tok/s</div>
-      <div class="kpi-sub">@ 242K ctx · 153 tok/s code (NInfer sk4v4)</div>
+      <div class="kpi-label">Real 12 GB (5070 / 3080 Ti)</div>
+      <div class="kpi-val">100.4 tok/s</div>
+      <div class="kpi-sub">@ 242K ctx (5070 NInfer sk4v4) · Basalt 512K fit</div>
     </div>
     <div class="kpi">
       <div class="kpi-label">Real 16 GB (RTX 5080)</div>
-      <div class="kpi-val">135.7 tok/s</div>
-      <div class="kpi-sub">@ 483K ctx · 241 tok/s code (NInfer sk4v4)</div>
+      <div class="kpi-val">406.7 tok/s</div>
+      <div class="kpi-sub">Basalt STQ 3.00 code · 137.3 @ 482K (512K)</div>
     </div>
     <div class="kpi">
       <div class="kpi-label">Max-Ctx Retrieval</div>
-      <div class="kpi-val">15/15 PASS</div>
+      <div class="kpi-val">20/20 PASS</div>
       <div class="kpi-sub">4/4 Needles 60K→965K · sk4v4 6/6 MH</div>
     </div>
   </div>
@@ -197,15 +197,15 @@
     <svg id="chart-reversal" viewBox="0 0 680 250" height="250"></svg>
   </div>
 
-  <!-- Chart 2: Hardware Scaling Across Real 10 / 12 / 16 / 24 / 32 GB GPUs -->
+  <!-- Chart 2: Hardware Scaling Across Real 8 / 10 / 12 / 16 / 24 / 32 GB GPUs -->
   <div class="panel">
     <div class="panel-title">2. Best Engine by Real Physical GPU — Code Burst vs. Deep-Context Decode (tok/s) &amp; Max Verified Context</div>
-    <div class="panel-sub">Every bar measured live on real physical GPUs (10–32 GB, zero synthetic VRAM caps). Bars show breakout_3k code speed (top) and ~92% max-context decode speed (bottom).</div>
+    <div class="panel-sub">Every bar measured live on real physical GPUs (8–32 GB, zero synthetic VRAM caps). Bars show breakout_3k code speed (top) and ~92% max-context decode speed (bottom).</div>
     <div class="legend">
       <span class="leg-item"><span class="swatch" style="background:var(--chart-1,#2563eb)"></span>Code Burst (breakout_3k tok/s)</span>
       <span class="leg-item"><span class="swatch" style="background:var(--chart-2,#10b981)"></span>Deep-Context Decode (~92% max ctx, 4/4 Needle PASS)</span>
     </div>
-    <svg id="chart-tiers" viewBox="0 0 680 185" height="185"></svg>
+    <svg id="chart-tiers" viewBox="0 0 680 245" height="245"></svg>
   </div>
 
   <!-- Chart 3: Track A Quality Table -->
@@ -337,18 +337,20 @@
   // ---- Chart 2: Hardware Scaling Horizontal Grouped Bars ----
   const svg2 = document.getElementById("chart-tiers");
   const rows = [
+    { label: "8G 3070 Ti · Strata CPU-FFN", ctx: "64K",   code: 2.2,   deep: 3.4,   deepLbl: "3.4 @2K (CPU FFN)" },
     { label: "10G 3080 · NInfer sk4v4",    ctx: "128K",  code: 57.9,  deep: 54.5,  deepLbl: "54.5 @121K" },
     { label: "12G 3080 Ti · NInfer sk4v4", ctx: "256K",  code: 152.8, deep: 96.0,  deepLbl: "96.0 @242K" },
-    { label: "16G 5080 · NInfer sk4v4",    ctx: "512K",  code: 241.1, deep: 135.7, deepLbl: "135.7 @483K" },
+    { label: "12G 5070 · NInfer sk4v4",    ctx: "256K",  code: 147.1, deep: 100.4, deepLbl: "100.4 @242K" },
+    { label: "16G 5080 · Basalt STQ3",     ctx: "512K",  code: 406.7, deep: 137.3, deepLbl: "137.3 @482K" },
     { label: "24G 3090 · Strata q8_0",     ctx: "512K",  code: 278.8, deep: 77.6,  deepLbl: "77.6 @483K" },
     { label: "32G PRO4500 · Basalt STQ3",  ctx: "1024K", code: 347.2, deep: 112.4, deepLbl: "112.4 @965K" }
   ];
-  const lpad = 178, rpad = 86, tpad = 10, rowH = 31;
+  const lpad = 186, rpad = 92, tpad = 10, rowH = 31;
   const bw = 680 - lpad - rpad;
-  const maxX = 370;
+  const maxX = 430;
   const sx = v => (v / maxX) * bw;
 
-  [0, 100, 200, 300].forEach(v => {
+  [0, 100, 200, 300, 400].forEach(v => {
     const x = lpad + sx(v);
     el("line", { x1: x, y1: tpad, x2: x, y2: tpad + rows.length * rowH, class: "grid-line" }, svg2);
     const t = el("text", { x, y: tpad + rows.length * rowH + 14, "text-anchor": "middle", class: "axis-label" }, svg2);

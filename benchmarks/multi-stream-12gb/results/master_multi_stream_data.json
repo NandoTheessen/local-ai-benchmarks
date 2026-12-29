@@ -149,6 +149,46 @@
         "dph_total": 0.18888888888888888,
         "billable_s": 5946.5,
         "exit_code": 0
+      },
+      "host_profile_utah_gen4": {
+        "timestamp": "2026-12-29T09:46:57Z",
+        "hostname": "a46be27cb65e",
+        "kernel": "7.0.0-44-generic",
+        "os_cpus": 12,
+        "cgroup_vcpus": 11.52,
+        "cgroup_ram_gib": 29.24,
+        "host_mem": {
+          "rss_gib": null,
+          "ram_total_gib": 30.46,
+          "ram_avail_gib": 27.48,
+          "free_pct": 90.2,
+          "swap_gb": 0.057
+        },
+        "gpus": [
+          {
+            "index": 0,
+            "name": "NVIDIA GeForce RTX 5070",
+            "driver": "615.71.09",
+            "vram_total_mib": 12227.0,
+            "power_limit_w": 250.0,
+            "pcie_gen_cur": "4",
+            "pcie_width_cur": "16",
+            "pcie_gen_max": "4",
+            "pcie_width_max": "16",
+            "compute_cap": "12.0"
+          }
+        ],
+        "cpu_model": "AMD Ryzen 5 9600X 6-Core Processor",
+        "nvcc": "Cuda compilation tools, release 13.0, V13.0.88",
+        "ram_bandwidth": {
+          "method": "omp_stream_copy",
+          "results": {
+            "t1_gbps": 25.07,
+            "t8_gbps": 23.87,
+            "t11_gbps": 23.71
+          }
+        },
+        "disk_seq_read_mbps": 2944.7
       }
     },
     "blackwell_5080_dual": {
@@ -2993,6 +3033,80 @@
       "swap_max_gb": 0.14,
       "vram_peak_mib": 15458.0,
       "power_avg_w": 296.5
+    },
+    {
+      "tier": "blackwell_5070_12gb",
+      "run_id": "q4-basalt-stq40-real5070-c2-128k",
+      "gpu": "NVIDIA GeForce RTX 5070",
+      "vram_gb": 11.9,
+      "family": "qwen4",
+      "engine": "basalt",
+      "pack": "stq-4.000bpw",
+      "kv": "nvfp4",
+      "c": 2,
+      "ctx": 131072,
+      "notes": "real_12gb_5070,ple=direct,phys_32g_ram",
+      "agg_ctx": 262144,
+      "c1_4k_tg": 275.2,
+      "c1_4k_ttft": 0.68,
+      "cc_4k_agg_tg": 272.0,
+      "cc_4k_per_med": 159.3,
+      "cc_4k_ttft_med": 0.9,
+      "cc_4k_wall": 3.45,
+      "mt1_pp": 8274.4,
+      "mt1_ttft_med": 5.74,
+      "mt2_agg_tg": 306.1,
+      "mt2_per_med": 165.1,
+      "mt2_ttft_med": 0.29,
+      "mt2_wall": 1.9,
+      "mt2_speedup": 19.79,
+      "maxctx_pp": 8780.2,
+      "maxctx_per_med": 112.8,
+      "maxctx_live_tok": 218152,
+      "needles": "6/6",
+      "needles_ok": true,
+      "disk_avg_mb_s": 14.3,
+      "disk_max_mb_s": 76.9,
+      "swap_max_gb": 0.06,
+      "vram_peak_mib": 11432.0,
+      "power_avg_w": 214.4
+    },
+    {
+      "tier": "blackwell_5070_12gb",
+      "run_id": "q4-basalt-stq40-real5070-c4-64k",
+      "gpu": "NVIDIA GeForce RTX 5070",
+      "vram_gb": 11.9,
+      "family": "qwen4",
+      "engine": "basalt",
+      "pack": "stq-4.000bpw",
+      "kv": "nvfp4",
+      "c": 4,
+      "ctx": 65536,
+      "notes": "real_12gb_5070,ple=direct,phys_32g_ram",
+      "agg_ctx": 262144,
+      "c1_4k_tg": 253.4,
+      "c1_4k_ttft": 0.65,
+      "cc_4k_agg_tg": 289.2,
+      "cc_4k_per_med": 111.8,
+      "cc_4k_ttft_med": 2.25,
+      "cc_4k_wall": 5.96,
+      "mt1_pp": 7130.1,
+      "mt1_ttft_med": 9.23,
+      "mt2_agg_tg": 316.0,
+      "mt2_per_med": 100.0,
+      "mt2_ttft_med": 0.65,
+      "mt2_wall": 3.48,
+      "mt2_speedup": 14.2,
+      "maxctx_pp": 8048.7,
+      "maxctx_per_med": 22.6,
+      "maxctx_live_tok": 216104,
+      "needles": "12/12",
+      "needles_ok": true,
+      "disk_avg_mb_s": 22.4,
+      "disk_max_mb_s": 104.9,
+      "swap_max_gb": 0.06,
+      "vram_peak_mib": 11460.0,
+      "power_avg_w": 200.5
     }
   ]
 }

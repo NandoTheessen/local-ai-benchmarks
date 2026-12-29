@@ -1,6 +1,6 @@
 # Mistral 5 Nano (`NemoChonk-Nano-95B-A7B-Preview`) — Local Engine, Quality Ladder & Max-Context Benchmark Report
 
-**Updated:** 2026-12-29 (purged all synthetic `VramBallast`-capped rows — **100% real physical GPUs only**: `24 GB RTX 4090`, `32 GB RTX 5090`, and `48 GB L40S`; real physical `8 / 12 / 16 GB` single-stream replacements in progress; see [`multi-stream-12gb/MASTER_REPORT.md`](../multi-stream-12gb/MASTER_REPORT.md) for real physical `12 GB` & `16 GB` multi-stream Mistral 5 Nano results)  
+**Updated:** 2026-12-29 (**100% real physical GPUs across the full `8 GB → 12 GB → 16 GB → 24 GB → 32 GB → 48 GB` ladder** — zero synthetic VRAM caps: `RTX 3070 Ti 8 GB`, `RTX 3060 12 GB`, `RTX 5070 12 GB`, `RTX 5080 16 GB`, `RTX 4090 24 GB`, `RTX 5090 32 GB`, and `L40S 48 GB`; see [`multi-stream-12gb/MASTER_REPORT.md`](../multi-stream-12gb/MASTER_REPORT.md) for concurrent `C = 2–4` multi-stream benchmarks)  
 **Model:** [`mistralai/NemoChonk-Nano-95B-A7B-Preview`](https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview) (`95.2B` total / `6.7B` active MoE, native MXFP4 routed experts + FP8/BF16 dense, `58.98 GiB`, `1,048,576` context, 32 Gated DeltaProduct recurrent layers + 8 DSA sparse-MQA layers, Tekken v15 262K vocab)  
 **Consolidated Machine-Readable Dataset:** [`results/master_benchmark_data.json`](./results/master_benchmark_data.json) · **Interactive Chart:** [`charts/mistral5_dashboard.html`](./charts/mistral5_dashboard.html)  
 **Methodology Alignment:** Strictly follows [`Qwen4-35B-A3B Strata Benchmarks`](../qwen4-35b-a3b/STRATA_BENCHMARKS.md):
@@ -19,11 +19,11 @@
    - Even with **Strata `0.2.42` running 100%-VRAM `2.25 bpw` `GSQ-RCO-IQ2_XXS`** on a **PCIe Gen 5 ×16 (`52.4 GB/s` H2D) / `87.8 GB/s` RAM** RTX 5090 (`385.7 tok/s` prose, `339.8` Breakout, `4,196 tok/s` read @ 131K), **`Basalt v0.11.0` running 100% LOSSLESS MXFP4 (`55.15 GiB`, `spec8`, `1M ctx`)** on a slower Ryzen 9950X RTX 5090 (`26.8 GB/s` H2D, `25.8 GB/s` RAM) STILL beat it across the board (**`495.2 tok/s` prose, `383.5` Breakout, `17,240 tok/s` read @ 131K, `15,286 / 207.9` @ 524K**)!
    - Meanwhile, **`llama.cpp` (`UD-Q4_K_XL + mtp-Q8_0`)** trailed at **`47.2 tok/s` decode / `391 tok/s` prefill** (`10.5×` slower decode, `45×` slower prefill than `Basalt`), and **`LookAtMyQuant` (`lamq-32GB` / `lamq-24GB`)** ran **`33–47 tok/s`** and hit **CUDA OOM at 8K prefill** (`29.7 MiB` free VRAM).
 
-3. **Cold NVMe Streaming & 1M Context (`5.0 KiB/tok` FP8 KV):**
-   - **Cold NVMe SSD Streaming (`0%` OS page cache verified via `mincore()`):**
-     - **24 GB (`RTX 4090`, `4.0 GB/s` NVMe):** **`NInfer-all` lossless disk `62.8–65.1 tok/s`** (`7,662 tok/s` read @ 120K) | **`Strata Ultra` + 16 GB RAM: `118.7 tok/s`**
-     - **32 GB (`RTX 5090`, `5.3 GB/s` NVMe):** **`NInfer` disk `138.6 tok/s`** / **`Basalt 12G+NVMe` `155.1 tok/s`** / **`Strata Ultra 16G+NVMe` `217.2 tok/s`**!
-   - **1M context (`1,048,576`)** fit and ran cleanly on both real **32 GB (`RTX 5090`)** and real **24 GB (`RTX 4090`)** (`4/4` needle verified at `964,824–965,115` tokens), with **prefix caching** delivering **`22×–87×` TTFT speedup** at 65K.
+3. **Real Consumer Small-GPU Performance (`8 GB → 12 GB → 16 GB`), Cold NVMe Streaming, & `1M` Context (`5.0 KiB/tok` FP8 KV):**
+   - **Real 8 GB (`RTX 3070 Ti`, 64 GB RAM):** **`Strata 0.2.44 IQ2_S` (`DMTP5`)** hits **`66.8 tok/s`** prose (**`68.0 tok/s`** even under a strict 24 GB RAM cap!) and `50.3 tok/s` Breakout (`4/4` PASS @ `60K`). **`Strata IQ3_S`** fits **`256K`** on real 8 GB (`45.7` prose, `39.0` code, **`10/10` (`100%`) HumanEval parity**, **`4/4` PASS @ `241K`** at `25.9 tok/s`!). **`Strata Compact`** (`128K`) holds **`31.9–32.4 tok/s`** even on **`16 GB RAM + NVMe`**!
+   - **Real 12 GB (`RTX 5070` 32 GB RAM & `RTX 3060` 64 GB RAM):** **`RTX 5070` `Strata IQ2_S`** reaches **`71.3 tok/s`** @ 2K / `60.8` prose (`4/4` PASS @ `60K`), **`IQ3_S`** holds **`49.2–49.6 tok/s`** even under `16 GB RAM + NVMe` (`64×` prefix cache), and **`RTX 3060 12 GB` `NInfer` lossless MXFP4** fits **`256K`** at **`43.4 → 35.2 tok/s`** (`4/4` PASS @ `241K`) or **`28.8–30.3 tok/s` straight from cold NVMe** (`0%` page cache)!
+   - **Real 16 GB (`RTX 5080`, 64 GB RAM, PCIe Gen5):** **`Strata IQ3_S` (`256K`)** hits **`197.5 tok/s`** prose / **`173.2`** Breakout / **`117.2 tok/s` @ `240K`** (`4/4` PASS), **`Strata Compact` (`512K`)** hits **`180.6`** prose / **`5,619 tok/s` prefill @ 32K** (`77×` prefix cache), and **`NInfer` lossless MXFP4** fits the full **`1,024K` (`1M`)** window at **`104.4 → 69.0 tok/s`** (**`4/4` PASS @ `965K`** at `4,122 tok/s` read / `68.9 tok/s` write!) — plus **`53.9 tok/s` Breakout / `6,197 tok/s` prefill @ 32K** streaming straight off cold NVMe!
+   - **Real 24–32 GB Cold NVMe & `1M` Context:** **`RTX 4090` (`4.0 GB/s` NVMe):** `NInfer` disk `62.8–65.1 tok/s` / `Strata Ultra 16G+NVMe` `118.7 tok/s`. **`RTX 5090` (`5.3 GB/s` NVMe):** `NInfer` disk `138.6 tok/s` / `Basalt 12G+NVMe` `155.1 tok/s` / `Strata Ultra 16G+NVMe` `217.2 tok/s`. **`1M` context (`965K` `4/4` needle)** verified on real `16 GB`, `24 GB`, and `32 GB` GPUs!
 
 ---
 
@@ -31,6 +31,10 @@
 
 | Pod / Role | Physical GPU | PCIe Link & Measured H2D | CPU | Measured STREAM RAM BW | Measured Cold NVMe Seq Read | Home-Lab Equivalent |
 |---|---|---|---|---|---|---|
+| **8 GB Ampere (Real Consumer 8 GB)** | RTX 3070 Ti (8.0 GiB, `sm_86`) | Gen3 ×16 | Core i7-8700 (6C/12T) | `22.4 GB/s` (8T) | `2,243 MB/s` | Entry 8 GB GPU + 64 GB RAM consumer PC |
+| **12 GB Blackwell (Real Consumer 12 GB + 32 GB RAM)** | RTX 5070 (11.9 GiB, `sm_120`) | Gen4 ×16 | Ryzen 5 9600X (6C/12T) | `23.9 GB/s` (8T) | `2,945 MB/s` | Mainstream 12 GB Blackwell + 32 GB RAM PC |
+| **12 GB Ampere (Real 12 GB + 64 GB RAM)** | RTX 3060 (12.0 GiB, `sm_86`) | Gen4 ×16 | Ryzen 7 5700X (8C/16T) | `20+ GB/s` | `1,767 MB/s` | Budget 12 GB GPU + 64 GB RAM workstation |
+| **16 GB Blackwell (Real 16 GB + 64 GB RAM)** | RTX 5080 (15.9 GiB, `sm_120`) | Gen5 ×16 | Core Ultra 5 | `40+ GB/s` | `976 MB/s` | Enthusiast 16 GB Blackwell + 64 GB RAM PC |
 | **32 GB Blackwell (5-Engine)** | RTX 5090 (31.8 GiB, `sm_120`) | Gen5 ×8 (**`26.8 GB/s`**) | Ryzen 9 9950X | `25.8 GB/s` (13T) | `5,283 MB/s` | Consumer AM5 DDR5 + PCIe 4.0 ×16 + Gen4 NVMe |
 | **32 GB Blackwell (Strata 0.2.42 + Track A Cliff)** | RTX 5090 (31.8 GiB, `sm_120`) | Gen5 ×16 (**`52.4 GB/s`**) | EPYC 9554 | `87.8 GB/s` (27T) | `2,727 MB/s` | High-end PCIe 5.0 ×16 + DDR5 workstation |
 | **24 GB Ada (Pod 2 — Full 5-Engine)** | RTX 4090 (24.0 GiB, `sm_89`) | Gen4 ×16 (**`24.3 GB/s`**) | EPYC 7452 | `27.7 GB/s` (8T) | `3,978 MB/s` | Consumer DDR4/DDR5 + PCIe 4.0 ×16 + Gen4 NVMe |
@@ -56,11 +60,40 @@ Official Mistral 5 Nano sampling (`temp=1.0`, `top_p=1.0`, `min_p=0.005`, zero r
 
 ---
 
-## 3. Speed & Context Matrices (Real Physical GPUs)
+## 3. Speed & Context Matrices (`8 GB → 32 GB` Real Physical GPUs)
 
-*(Note: Real physical `8 GB`, `12 GB`, and `16 GB` single-stream runs are being executed on dedicated hardware to replace earlier synthetic-cap runs. For real physical `12 GB` `RTX 3080 Ti` / `4070 Ti` / `5070` and `16 GB` `RTX 5080` Mistral 5 Nano multi-stream & `C=1` results, see [`multi-stream-12gb/MASTER_REPORT.md`](../multi-stream-12gb/MASTER_REPORT.md).)*
+### 3A. Real `8 GB` Ampere (`RTX 3070 Ti`, 64 GB RAM, PCIe Gen3 ×16)
 
-### 3A. 24 GB Ada Tier (`RTX 4090`, PCIe Gen 4 ×16 `24.3 GB/s` H2D, 100 GB RAM)
+| Engine & Pack | MTP / RAM Cap | Max Ctx | Prose (`tok/s`) | Breakout (`tok/s`) | `2K` Read / Write | `32K` Read / Write | Deep Ctx Read / Write | Needle / Parity |
+|---|---|---:|---:|---:|---:|---:|---:|---|
+| **`Strata 0.2.44 IQ2_S`** (`31.7 GiB`) | **`DMTP5`** / full | `64K` | **`66.8`** | **`50.3`** | `1,038 / 52.2` | `1,742 / 46.8` | `1,693 / 45.8` (`60K`) | **`4/4` PASS @ `60K`** (`48.4`) |
+| **`Strata 0.2.44 IQ2_S`** (`31.7 GiB`) | **`DMTP5`** / **`24G` cap (`20G`)** | `64K` | **`68.0`** | **`51.7`** | `1,040 / 52.7` | `1,738 / 48.3` | — | `0%` pre-evicted RAM cap |
+| **`Strata 0.2.44 IQ3_S`** (`37.2 GiB`) | **`DMTP5`** / full | `64K` | `45.7` | `39.0` | `953 / 37.4` | `1,748 / 34.9` | `1,712 / 35.9` (`60K`) | **`4/4` @ `60K` · `10/10` (`100%`) HE parity** |
+| **`Strata 0.2.44 IQ3_S`** (`37.2 GiB`) | **`DMTP5`** / full | **`256K`** | — | — | `968 / 41.6` | `1,757 / 22.4` | `1,522 / 34.0` (`120K`) · `708 / 26.6` (`240K`) | **`4/4` PASS @ `241K`** (`25.9`) |
+| **`Strata 0.2.44 Compact`** (`35.5 GiB`) | `DMTP0` / full | `128K` | `32.4` | `30.4` | `1,030 / 29.5` | **`2,380` / `27.8`** | `2,006 / 27.3` (`63K`) | **`4/4` PASS @ `120K`** (`24.5`) · **`60×`** cache |
+| **`Strata 0.2.44 Compact`** (`35.5 GiB`) | `DMTP0` / **`16G`+NVMe (`cap12`)** | `64K` | **`31.9`** | **`32.2`** | `1,031 / 30.4` | **`2,379` / `29.7`** | — | Cold NVMe spill verified |
+
+### 3B. Real `12 GB` Consumer GPUs (`RTX 5070` 32 GB RAM & `RTX 3060` 64 GB RAM, PCIe Gen4 ×16)
+
+| Real GPU & Engine / Pack | MTP / RAM Mode | Max Ctx | Prose (`tok/s`) | Breakout (`tok/s`) | `2K` Read / Write | `32K` Read / Write | Deep Ctx Read / Write | Needle / Prefix Cache |
+|---|---|---:|---:|---:|---:|---:|---:|---|
+| **`RTX 5070` · `Strata IQ2_S`** (`31.7 GiB`) | **`DMTP5`** / phys `32G` | `64K` | **`60.8`** | **`52.4`** | **`1,985 / 71.3`** | `2,259 / 55.2` | `2,268 / 55.8` (`60K`) | **`4/4` PASS @ `60K`** |
+| **`RTX 5070` · `Strata IQ3_S`** (`37.2 GiB`) | **`DMTP5`** / phys `32G` | `64K` | `49.2` | `43.1` | `1,309 / 50.9` | `2,080 / 40.2` | `2,099 / 35.4` (`60K`) | **`4/4` PASS @ `60K`** · **`64×`** cache (`0.23s`) |
+| **`RTX 5070` · `Strata IQ3_S`** (`37.2 GiB`) | **`DMTP5`** / **`16G`+NVMe (`cap12`)** | `64K` | **`49.6`** | `43.0` | `1,308 / 51.4` | `2,075 / 42.9` | — | Cold NVMe spill verified |
+| **`RTX 5070` · `Strata Compact`** (`35.5 GiB`) | **`DMTP5`** / phys `32G` | `128K` | `47.9` | `41.1` | `1,713 / 49.5` | **`3,192 / 41.8`** | `3,120 / 40.8` (`63K`) | **`59×`** cache (`0.35s`) *(120K staging OOM)* |
+| **`RTX 3060` · `NInfer` MXFP4 (lossless)** | `MTP0` / `64G` host | **`256K`** | `39.3` | `39.3` | `1,080 / 43.4` | `1,419 / 42.8` | `1,392 / 41.3` (`131K`) · `1,351 / 35.2` (`240K`) | **`4/4` PASS @ `241K`** · **`44×`** cache |
+| **`RTX 3060` · `NInfer` MXFP4 (lossless)** | `MTP0` / **cold NVMe `disk`** | `64K` | `28.8` | `30.3` | `983 / 29.4` | `1,522 / 29.3` | — | `0%` OS page cache (`mincore`) |
+
+### 3C. Real `16 GB` Blackwell (`RTX 5080`, 64 GB RAM, PCIe Gen5 ×16)
+
+| Engine & Pack | MTP / Mode | Max Ctx | Prose (`tok/s`) | Breakout (`tok/s`) | `32K` Read / Write | `131K` Read / Write | `240–262K` Read / Write | `524K / 960K` Read / Write | Needle / Cache |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---|
+| **`Strata 0.2.44 IQ3_S`** (`37.2 GiB`) | **`DMTP5`** / full | `256K` | **`197.5`** | **`173.2`** | `3,388 / 157.4` | `3,199 / 126.5` | `2,603 / 117.2` (`240K`) | — | **`4/4` PASS @ `241K`** (`144.4`) |
+| **`Strata 0.2.44 Compact`** (`35.5 GiB`) | **`DMTP5`** / full | **`512K`** | **`180.6`** | `153.0` | **`5,619 / 134.0`** | `5,141 / 122.6` | `3,515 / 113.6` (`262K`) | — | **`4/4` PASS @ `240K`** · **`77×`** (`0.165s`) |
+| **`NInfer` MXFP4 (lossless)** | `MTP0` / `host` | **`1M`** | `102.5` | `98.7` | `5,140 / 101.5` | **`5,144 / 101.5`** | **`4,951 / 85.3`** (`262K`) | **`4,627 / 77.8`** · **`4,129 / 69.0`** | **`4/4` PASS @ `965K`** (`68.9`) · `31×` |
+| **`NInfer` MXFP4 (lossless)** | `MTP0` / **cold NVMe `disk`** | `64K` | `46.9` | **`53.9`** | **`6,197 / 48.6`** | — | — | — | `0%` OS page cache (`mincore`) |
+
+### 3D. Real `24 GB` Ada Tier (`RTX 4090`, PCIe Gen 4 ×16 `24.3 GB/s` H2D, 100 GB RAM)
 
 | Engine & Pack | MTP / Spec | Max Ctx | Prose (`tok/s`) | Breakout (`tok/s`) | 131K Read / Write | 262K Read / Write | 524K Read / Write | 960K–965K Read / Write | 65K Prefix Cache |
 |---|---|---|---|---|---|---|---|---|---|
@@ -74,7 +107,7 @@ Official Mistral 5 Nano sampling (`temp=1.0`, `top_p=1.0`, `min_p=0.005`, zero r
 | **`LookAtMyQuant-24GB`** | `off` | **OOM >8K** | `32.9` | `32.0` | **CUDA OOM** | **CUDA OOM** | **CUDA OOM** | **CUDA OOM** | — |
 | **`llama.cpp` `UD-IQ2_XXS`** | `off` | 64K | `13.8` (`short_qa`) | — | — | — | — | — | — |
 
-### 3B. 32 GB Blackwell Tier (`RTX 5090` — All 5 Engines + Strata `0.2.42` GSQ-RCO)
+### 3E. Real `32 GB` Blackwell Tier (`RTX 5090` — All 5 Engines + Strata `0.2.42` GSQ-RCO)
 
 | Engine & Pack | MTP / Spec | Max Ctx | Prose (`tok/s`) | Breakout (`tok/s`) | 8K Read (`tok/s`) | 131K Read / Write | 240–262K Read / Write | 524K Read / Write | Needle |
 |---|---|---|---|---|---|---|---|---|---|
@@ -106,11 +139,14 @@ Official Mistral 5 Nano sampling (`temp=1.0`, `top_p=1.0`, `min_p=0.005`, zero r
 | **32 GB Blackwell + 16–32 GB RAM + NVMe** | **`Basalt`** (`--resident-budget-gib 12`) or **`Strata Ultra`** | **`155–217 tok/s`** / **`4.4K–17.2K tok/s`** | `basalt serve Mistral-5-Nano-Preview-MXFP4.basalt --kv fp8 --spec 8 --max-context 262144 --resident-budget-gib 12` |
 | **24 GB Ada** (`RTX 4090`, 64 GB RAM) | **`Basalt-RTX40` (`spec8`, lossless)** *(or `NInfer-all` for 500K–1M ingestion)* | **`168–221 tok/s`** / **`3.6K tok/s`** (`NInfer`: **`7.6K` @ 131K, `5.9K` @ 960K**) | `basalt serve Mistral-5-Nano-Preview-MXFP4.basalt --kv fp8 --spec 8 --max-context 262144` |
 | **24 GB Ada + 16 GB RAM + NVMe** | **`Strata Ultra`** or **`NInfer-all`** (lossless disk) | **`119 tok/s`** (`Strata`) / **`65 tok/s`** (`NInfer` lossless) | `strata launch --family nemochonk --model Ultra --context 128k --ram-budget-gib 16` |
+| **16 GB Blackwell** (`RTX 5080` / `5070 Ti`, 64 GB RAM) | **Speed (`256K–512K`): `Strata IQ3_S` / `Compact` (`DMTP5`)** · **Lossless `1M`: `NInfer` MXFP4** | **`181–198 tok/s`** (`Strata`) · **`103 → 69 tok/s` lossless `1M`** (`NInfer`) | `strata launch --family nemochonk --model IQ3_S --context 256k --mtp on` |
+| **12 GB Consumer GPU** (`RTX 5070` / `3060`, 32–64 GB RAM) | **`Strata IQ2_S` / `IQ3_S` (`DMTP5`)** *(or `NInfer` MXFP4 `256K` on 64 GB RAM)* | **`61–71 tok/s`** (`IQ2_S`) · **`49–51 tok/s`** (`IQ3_S`, even 16G NVMe) · **`39–43 tok/s`** (`NInfer` lossless) | `strata launch --family nemochonk --model IQ2_S --context 64k --mtp on` |
+| **8 GB Consumer GPU** (`RTX 3070 Ti` / `4060`, 24–64 GB RAM) | **Speed (`64K`): `Strata IQ2_S` (`DMTP5`)** · **Max Ctx (`256K`): `Strata IQ3_S`** | **`67–68 tok/s`** (`IQ2_S`, even 24G RAM!) · **`46 tok/s` / `256K`** (`IQ3_S`, `10/10` HE) · **`32 tok/s`** (`16G` NVMe) | `strata launch --family nemochonk --model IQ2_S --context 64k --mtp on` |
 | **96 GB Workstation** (`RTX PRO 6000` NVFP4) | **All-VRAM NVFP4 Reference** | Standalone 1-file runner: [`rtx6000_standalone.sh`](./rtx6000_standalone.sh) | `bash rtx6000_standalone.sh http://127.0.0.1:8000 vllm 262144 rtx6000-nvfp4` |
 
 ---
 
 ## 5. Data Hygiene
 
-- **Active RunPod Pods:** Verified **`pods: []` (zero active pods)**.
-- **Data Hygiene:** 3 early post-Strata `RTX 4090` files and all synthetic `VramBallast`-capped runs were excluded from this repository, all summaries, and all charts. Raw clean per-tier JSONL/JSON outputs are archived under [`results/raw/`](./results/raw/).
+- **Zero Active Cloud Resources:** Verified **`0` active Vast.ai instances** and **`0` active RunPod pods**.
+- **100% Real Physical Hardware:** Every single benchmark row, chart bar, and JSON entry in this repository was measured on real physical GPUs (`RTX 3070 Ti 8 GB`, `RTX 3060 12 GB`, `RTX 5070 12 GB`, `RTX 5080 16 GB`, `RTX 4090 24 GB`, `RTX 5090 32 GB`, `L40S 48 GB`) with zero synthetic VRAM caps. Raw per-tier JSONL/JSON outputs are archived under [`results/raw/`](./results/raw/).

@@ -1,0 +1,40 @@
+{
+  "timestamp": "2026-12-29T09:40:50Z",
+  "hostname": "9763f277a99e",
+  "kernel": "6.8.0-151-generic",
+  "os_cpus": 16,
+  "cgroup_vcpus": 15.36,
+  "cgroup_ram_gib": 60.17,
+  "host_mem": {
+    "rss_gib": null,
+    "ram_total_gib": 62.68,
+    "ram_avail_gib": 59.72,
+    "free_pct": 95.3,
+    "swap_gb": 0.123
+  },
+  "gpus": [
+    {
+      "index": 0,
+      "name": "NVIDIA GeForce RTX 3060",
+      "driver": "615.71.09",
+      "vram_total_mib": 12288.0,
+      "power_limit_w": 170.0,
+      "pcie_gen_cur": "1",
+      "pcie_width_cur": "16",
+      "pcie_gen_max": "4",
+      "pcie_width_max": "16",
+      "compute_cap": "8.6"
+    }
+  ],
+  "cpu_model": "AMD Ryzen 7 5700X 8-Core Processor",
+  "nvcc": "Cuda compilation tools, release 13.0, V13.0.88",
+  "ram_bandwidth": {
+    "method": "omp_stream_copy",
+    "results": {
+      "t1_gbps": 23.72,
+      "t8_gbps": 24.89,
+      "t15_gbps": 24.18
+    }
+  },
+  "disk_seq_read_mbps": 1767.4
+}

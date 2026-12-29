@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>Mistral 5 Nano — 5-Engine, 24–32 GB Real Hardware &amp; 6-Pack Quality Benchmarks</title>
+<title>Mistral 5 Nano — 5-Engine, 8–32 GB Real Hardware &amp; 6-Pack Quality Benchmarks</title>
 <style>
   * { box-sizing: border-box; }
   html, body {
@@ -166,9 +166,9 @@
       <div class="kpi-sub">Basalt MXFP4 (spec8, 1M ctx) beats even 100%-VRAM 2.25-bpw IQ2_XXS (385.7)</div>
     </div>
     <div class="kpi">
-      <div class="kpi-label">24 GB RTX 4090 Winner</div>
-      <div class="kpi-val" style="color:var(--chart-2)">232.2 tok/s</div>
-      <div class="kpi-sub">Strata Compact DMTP5 (220.5 Basalt-RTX40 lossless, 1M ctx)</div>
+      <div class="kpi-label">Real 8–16 GB Consumer GPUs</div>
+      <div class="kpi-val" style="color:var(--chart-2)">68 → 198 tok/s</div>
+      <div class="kpi-sub">8G 3070 Ti (68.0 IQ2_S) · 12G 5070 (60.8) · 16G 5080 (197.5 IQ3_S / 103 1M NInfer)</div>
     </div>
     <div class="kpi">
       <div class="kpi-label">6-Pack AIME 2024 Floor</div>
@@ -178,7 +178,7 @@
     <div class="kpi">
       <div class="kpi-label">1M Context Verified</div>
       <div class="kpi-val" style="color:var(--chart-6)">965K 4/4</div>
-      <div class="kpi-sub">Real 24 GB RTX 4090 &amp; 32 GB RTX 5090 (NInfer 5.9K/62, Basalt 2.6K/103)</div>
+      <div class="kpi-sub">Real 16 GB (5080: 69 tok/s), 24 GB (4090: 62–103), &amp; 32 GB (5090: 72)</div>
     </div>
   </div>
 
@@ -189,17 +189,17 @@
     <div id="bars-32gb"></div>
   </div>
 
-  <!-- Chart 2: Real 24 GB RTX 4090 vs 32 GB RTX 5090 (RAM vs Cold NVMe) -->
+  <!-- Chart 2: Full Real Physical GPU VRAM Scaling Ladder (8 GB -> 32 GB) -->
   <div class="panel">
-    <h3>Real Hardware Storage &amp; VRAM Comparison — RTX 4090 (24 GB) vs. RTX 5090 (32 GB)</h3>
-    <p class="sub">Prose decode (tok/s). Cold NVMe verified at 0% OS page cache via mincore().</p>
+    <h3>Real Physical GPU Scaling Ladder — 8 GB → 12 GB → 16 GB → 24 GB → 32 GB (RAM vs. Cold NVMe)</h3>
+    <p class="sub">Prose decode (tok/s) on 100% real physical GPUs (zero synthetic VRAM caps). Cold NVMe / 16 GB RAM cap verified at 0% OS page cache via mincore().</p>
     <div class="legend">
       <span class="leg-item"><span class="swatch" style="background:var(--chart-1)"></span>Best Overall (Host RAM)</span>
       <span class="leg-item"><span class="swatch" style="background:var(--chart-3)"></span>NInfer Bit-Exact Lossless (Host RAM)</span>
       <span class="leg-item"><span class="swatch" style="background:var(--chart-4)"></span>Cold NVMe SSD / 16 GB RAM Cap (0% cache)</span>
     </div>
-    <div class="chart-box"><svg id="svg-vram" viewBox="0 0 680 200"></svg></div>
-    <div class="note-foot">100% real physical GPUs only (RTX 4090 24 GB &amp; RTX 5090 32 GB). Real physical 8 / 12 / 16 GB single-stream replacements pending.</div>
+    <div class="chart-box"><svg id="svg-vram" viewBox="0 0 680 215"></svg></div>
+    <div class="note-foot">Every bar measured live on real physical GPUs: RTX 3070 Ti (8 GB), RTX 5070 / 3060 (12 GB), RTX 5080 (16 GB), RTX 4090 (24 GB), RTX 5090 (32 GB). 8 GB NInfer MXFP4 does not fit 8 GB VRAM; Strata Compact/IQ2_S/IQ3_S runs 32–68 tok/s.</div>
   </div>
 
   <!-- Chart 3: Complete 6-Pack Track A Quality Ladder -->
@@ -217,8 +217,8 @@
 
   <!-- Chart 4: Context Scaling Ladder (2K -> 960K) -->
   <div class="panel">
-    <h3>Context Scaling (2K → 960K) — Prefill &amp; Decode Across Real 24 GB &amp; 32 GB GPUs</h3>
-    <p class="sub">Cold unique-nonce prompts (temp=0). Basalt dominates 5090 (15–17.5K prefill); NInfer dominates 4090 mega-context (5.9K @ 960K).</p>
+    <h3>Context Scaling (2K → 960K) — Prefill &amp; Decode Across Real 8 GB → 32 GB GPUs</h3>
+    <p class="sub">Cold unique-nonce prompts (temp=0). Basalt dominates 5090 (15–17.5K prefill); real 16 GB RTX 5080 NInfer hits 1M at 4.1K/69 tok/s; real 8 GB 3070 Ti hits 256K (4/4 needle).</p>
     <div class="legend" id="ctx-legend"></div>
     <div class="two-col">
       <div class="chart-box"><svg id="svg-prefill" viewBox="0 0 340 205"></svg></div>
@@ -270,14 +270,17 @@ renderBars("bars-32gb", [
   { label: "LookAtMyQuant-32GB", val: 47.1, color: C.dest, tag: "8K OOM", bad: true },
 ], 510);
 
-// Chart 2: Real 24 GB RTX 4090 & 32 GB RTX 5090
+// Chart 2: Full Real Physical GPU VRAM Scaling Ladder (8 GB -> 32 GB)
 (function drawVramChart() {
   const svg = document.getElementById("svg-vram");
-  const W = 680, H = 200, L = 44, R = 20, T = 20, B = 32;
+  const W = 680, H = 215, L = 40, R = 14, T = 20, B = 38;
   const pw = W - L - R, ph = H - T - B;
   const tiers = [
-    { lbl: "RTX 4090 (24 GB)", best: 232.2, ninfer: 97.8,  nvme: 118.7 },
-    { lbl: "RTX 5090 (32 GB)", best: 495.2, ninfer: 218.8, nvme: 217.2 },
+    { lbl: "8 GB",  sub: "RTX 3070 Ti",     best: 68.0,  ninfer: null,  nvme: 31.9 },
+    { lbl: "12 GB", sub: "5070 / 3060",     best: 60.8,  ninfer: 39.3,  nvme: 49.6 },
+    { lbl: "16 GB", sub: "RTX 5080",        best: 197.5, ninfer: 102.5, nvme: 46.9 },
+    { lbl: "24 GB", sub: "RTX 4090",        best: 232.2, ninfer: 97.8,  nvme: 118.7 },
+    { lbl: "32 GB", sub: "RTX 5090",        best: 495.2, ninfer: 218.8, nvme: 217.2 },
   ];
   const maxY = 530;
   const yPos = v => T + ph - (v / maxY) * ph;
@@ -290,20 +293,22 @@ renderBars("bars-32gb", [
   const gw = pw / tiers.length;
   tiers.forEach((t, i) => {
     const gx = L + i * gw;
-    const bw = 42;
+    const bw = 24;
     const vals = [
       { v: t.best, c: C.c1 },
       { v: t.ninfer, c: C.c3 },
       { v: t.nvme, c: C.c4 },
     ];
     vals.forEach((b, j) => {
-      const bx = gx + (gw - 150)/2 + j * 52;
+      if (b.v === null) return;
+      const bx = gx + (gw - 82)/2 + j * 28;
       const bh = (b.v / maxY) * ph;
       const by = T + ph - bh;
       out += `<rect x="${bx.toFixed(1)}" y="${by.toFixed(1)}" width="${bw}" height="${bh.toFixed(1)}" rx="3" fill="${b.c}"/>`;
-      out += `<text x="${(bx+bw/2).toFixed(1)}" y="${(by-5).toFixed(1)}" text-anchor="middle" font-size="10" font-weight="600" fill="${C.fg}">${b.v.toFixed(1)}</text>`;
+      out += `<text x="${(bx+bw/2).toFixed(1)}" y="${(by-4).toFixed(1)}" text-anchor="middle" font-size="9" font-weight="600" fill="${C.fg}">${b.v.toFixed(1)}</text>`;
     });
-    out += `<text x="${(gx + gw/2).toFixed(1)}" y="${H-10}" text-anchor="middle" font-size="11" font-weight="650" fill="${C.fg}">${t.lbl}</text>`;
+    out += `<text x="${(gx + gw/2).toFixed(1)}" y="${H-19}" text-anchor="middle" font-size="10.5" font-weight="650" fill="${C.fg}">${t.lbl}</text>`;
+    out += `<text x="${(gx + gw/2).toFixed(1)}" y="${H-6}" text-anchor="middle" font-size="9" fill="${C.muted}">${t.sub}</text>`;
   });
   svg.innerHTML = out;
 })();
@@ -369,6 +374,12 @@ const ctxSeries = [
   { name: "Basalt-RTX40 spec8 (4090)", color: C.c5,
     prefill: [1306, 3232, 3517, 3586, 3514, 3261, 2593],
     decode:  [168.5, 174.9, 170.8, 148.5, 127.2, 105.2, 103.3] },
+  { name: "NInfer host (5080 16G)", color: C.c6,
+    prefill: [2525, 5135, 5140, 5144, 4951, 4627, 4129],
+    decode:  [103.8, 104.4, 101.5, 101.5, 85.3, 77.8, 69.0] },
+  { name: "Strata IQ3_S (3070 Ti 8G)", color: C.muted,
+    prefill: [968, 1666, 1757, 1522, 708, null, null],
+    decode:  [41.6, 22.2, 22.4, 34.0, 26.6, null, null] },
   { name: "llama.cpp Q4_XL (5090)", color: C.dest,
     prefill: [371, 394, 386, 372, 391, null, null],
     decode:  [53.4, 43.6, 50.4, 49.6, 52.3, null, null] },

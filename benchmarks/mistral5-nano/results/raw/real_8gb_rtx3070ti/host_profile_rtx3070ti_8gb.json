@@ -1,0 +1,40 @@
+{
+  "timestamp": "2026-12-29T09:50:47Z",
+  "hostname": "6036c710c253",
+  "kernel": "5.15.0-185-generic",
+  "os_cpus": 12,
+  "cgroup_vcpus": 11.52,
+  "cgroup_ram_gib": 60.07,
+  "host_mem": {
+    "rss_gib": null,
+    "ram_total_gib": 62.57,
+    "ram_avail_gib": 60.9,
+    "free_pct": 97.3,
+    "swap_gb": 0.0
+  },
+  "gpus": [
+    {
+      "index": 0,
+      "name": "NVIDIA GeForce RTX 3070 Ti",
+      "driver": "595.91.07",
+      "vram_total_mib": 8192.0,
+      "power_limit_w": 290.0,
+      "pcie_gen_cur": "1",
+      "pcie_width_cur": "16",
+      "pcie_gen_max": "3",
+      "pcie_width_max": "16",
+      "compute_cap": "8.6"
+    }
+  ],
+  "cpu_model": "Intel(R) Core(TM) i7-8700 CPU @ 3.20GHz",
+  "nvcc": "Cuda compilation tools, release 13.0, V13.0.88",
+  "ram_bandwidth": {
+    "method": "omp_stream_copy",
+    "results": {
+      "t1_gbps": 22.44,
+      "t8_gbps": 22.35,
+      "t11_gbps": 21.9
+    }
+  },
+  "disk_seq_read_mbps": 2242.9
+}

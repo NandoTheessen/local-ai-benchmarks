@@ -1,5 +1,5 @@
 {
-  "generated_utc": "2026-12-25T11:20:00Z",
+  "generated_utc": "2026-12-29T11:55:00Z",
   "hosts": {
     "rtx_5090_32gb": {
       "timestamp": "2026-12-24T15:30:03Z",
@@ -174,6 +174,167 @@
       "pcie_h2d_gbps": 52.4,
       "pcie_link": "Gen5 x16",
       "strata_version": "0.2.42 (0.1.94)"
+    },
+    "rtx3070ti_8gb": {
+      "timestamp": "2026-12-29T09:50:47Z",
+      "hostname": "6036c710c253",
+      "kernel": "5.15.0-185-generic",
+      "os_cpus": 12,
+      "cgroup_vcpus": 11.52,
+      "cgroup_ram_gib": 60.07,
+      "host_mem": {
+        "rss_gib": null,
+        "ram_total_gib": 62.57,
+        "ram_avail_gib": 60.9,
+        "free_pct": 97.3,
+        "swap_gb": 0.0
+      },
+      "gpus": [
+        {
+          "index": 0,
+          "name": "NVIDIA GeForce RTX 3070 Ti",
+          "driver": "595.91.07",
+          "vram_total_mib": 8192.0,
+          "power_limit_w": 290.0,
+          "pcie_gen_cur": "1",
+          "pcie_width_cur": "16",
+          "pcie_gen_max": "3",
+          "pcie_width_max": "16",
+          "compute_cap": "8.6"
+        }
+      ],
+      "cpu_model": "Intel(R) Core(TM) i7-8700 CPU @ 3.20GHz",
+      "nvcc": "Cuda compilation tools, release 13.0, V13.0.88",
+      "ram_bandwidth": {
+        "method": "omp_stream_copy",
+        "results": {
+          "t1_gbps": 22.44,
+          "t8_gbps": 22.35,
+          "t11_gbps": 21.9
+        }
+      },
+      "disk_seq_read_mbps": 2242.9
+    },
+    "rtx5070_12gb": {
+      "timestamp": "2026-12-29T09:46:57Z",
+      "hostname": "a46be27cb65e",
+      "kernel": "7.0.0-44-generic",
+      "os_cpus": 12,
+      "cgroup_vcpus": 11.52,
+      "cgroup_ram_gib": 29.24,
+      "host_mem": {
+        "rss_gib": null,
+        "ram_total_gib": 30.46,
+        "ram_avail_gib": 27.48,
+        "free_pct": 90.2,
+        "swap_gb": 0.057
+      },
+      "gpus": [
+        {
+          "index": 0,
+          "name": "NVIDIA GeForce RTX 5070",
+          "driver": "615.71.09",
+          "vram_total_mib": 12227.0,
+          "power_limit_w": 250.0,
+          "pcie_gen_cur": "4",
+          "pcie_width_cur": "16",
+          "pcie_gen_max": "4",
+          "pcie_width_max": "16",
+          "compute_cap": "12.0"
+        }
+      ],
+      "cpu_model": "AMD Ryzen 5 9600X 6-Core Processor",
+      "nvcc": "Cuda compilation tools, release 13.0, V13.0.88",
+      "ram_bandwidth": {
+        "method": "omp_stream_copy",
+        "results": {
+          "t1_gbps": 25.07,
+          "t8_gbps": 23.87,
+          "t11_gbps": 23.71
+        }
+      },
+      "disk_seq_read_mbps": 2944.7
+    },
+    "rtx3060_12gb_64ram": {
+      "timestamp": "2026-12-29T09:40:50Z",
+      "hostname": "9763f277a99e",
+      "kernel": "6.8.0-151-generic",
+      "os_cpus": 16,
+      "cgroup_vcpus": 15.36,
+      "cgroup_ram_gib": 60.17,
+      "host_mem": {
+        "rss_gib": null,
+        "ram_total_gib": 62.68,
+        "ram_avail_gib": 59.72,
+        "free_pct": 95.3,
+        "swap_gb": 0.123
+      },
+      "gpus": [
+        {
+          "index": 0,
+          "name": "NVIDIA GeForce RTX 3060",
+          "driver": "615.71.09",
+          "vram_total_mib": 12288.0,
+          "power_limit_w": 170.0,
+          "pcie_gen_cur": "1",
+          "pcie_width_cur": "16",
+          "pcie_gen_max": "4",
+          "pcie_width_max": "16",
+          "compute_cap": "8.6"
+        }
+      ],
+      "cpu_model": "AMD Ryzen 7 5700X 8-Core Processor",
+      "nvcc": "Cuda compilation tools, release 13.0, V13.0.88",
+      "ram_bandwidth": {
+        "method": "omp_stream_copy",
+        "results": {
+          "t1_gbps": 23.72,
+          "t8_gbps": 24.89,
+          "t15_gbps": 24.18
+        }
+      },
+      "disk_seq_read_mbps": 1767.4
+    },
+    "rtx5080_16gb": {
+      "timestamp": "2026-12-29T10:10:26Z",
+      "hostname": "b32e02327545",
+      "kernel": "6.8.0-149-generic",
+      "os_cpus": 20,
+      "cgroup_vcpus": 19.2,
+      "cgroup_ram_gib": 59.88,
+      "host_mem": {
+        "rss_gib": null,
+        "ram_total_gib": 62.37,
+        "ram_avail_gib": 59.34,
+        "free_pct": 95.1,
+        "swap_gb": 0.193
+      },
+      "gpus": [
+        {
+          "index": 0,
+          "name": "NVIDIA GeForce RTX 5080",
+          "driver": "620.73.04",
+          "vram_total_mib": 16303.0,
+          "power_limit_w": 310.0,
+          "pcie_gen_cur": "1",
+          "pcie_width_cur": "16",
+          "pcie_gen_max": "5",
+          "pcie_width_max": "16",
+          "compute_cap": "12.0"
+        }
+      ],
+      "cpu_model": "13th Gen Intel(R) Core(TM) i5-13600K",
+      "nvcc": "Cuda compilation tools, release 13.0, V13.0.88",
+      "ram_bandwidth": {
+        "method": "omp_stream_copy",
+        "results": {
+          "t1_gbps": 25.76,
+          "t8_gbps": 63.74,
+          "t16_gbps": 64.34,
+          "t19_gbps": 63.96
+        }
+      },
+      "disk_seq_read_mbps": 975.7
     }
   },
   "speed_32gb_rtx5090": {
@@ -7137,5 +7298,1769 @@
         }
       }
     }
+  },
+  "speed_8gb_rtx3070ti": {
+    "real8gb-strata-compact-dmtp0-128k": {
+      "short_qa": {
+        "test": "short_qa",
+        "prompt_n": 44,
+        "read_tps": 62.3,
+        "ttft_s": 0.793,
+        "write_tps": 31.4,
+        "written_n": 210,
+        "accept_rate": null,
+        "finish": "stop"
+      },
+      "story_500w": {
+        "test": "story_500w",
+        "prompt_n": 52,
+        "read_tps": 66.6,
+        "ttft_s": 0.881,
+        "write_tps": 32.4,
+        "written_n": 2011,
+        "accept_rate": null,
+        "finish": "stop"
+      },
+      "breakout_3k": {
+        "test": "breakout_3k",
+        "prompt_n": 99,
+        "read_tps": 88.3,
+        "ttft_s": 1.231,
+        "write_tps": 30.4,
+        "written_n": 3000,
+        "accept_rate": null,
+        "finish": "length"
+      },
+      "summarize_8k": {
+        "test": "summarize_8k",
+        "prompt_n": 8041,
+        "read_tps": 2113.4,
+        "ttft_s": 3.978,
+        "write_tps": 30.4,
+        "written_n": 420,
+        "accept_rate": null,
+        "finish": "stop"
+      },
+      "ladder_2k": {
+        "test": "ladder_2k",
+        "prompt_n": 2091,
+        "read_tps": 1029.5,
+        "ttft_s": 2.255,
+        "write_tps": 29.5,
+        "written_n": 128,
+        "accept_rate": null,
+        "finish": "length"
+      },
+      "ladder_8k": {
+        "test": "ladder_8k",
+        "prompt_n": 8236,
+        "read_tps": 2131.4,
+        "ttft_s": 4.027,
+        "write_tps": 29.5,
+        "written_n": 128,
+        "accept_rate": null,
+        "finish": "length"
+      },
+      "ladder_32k": {
+        "test": "ladder_32k",
+        "prompt_n": 32812,
+        "read_tps": 2379.5,
+        "ttft_s": 14.004,
+        "write_tps": 27.8,
+        "written_n": 128,
+        "accept_rate": null,
+        "finish": "length"
+      },
+      "prefix_t1_63k": {
+        "test": "prefix_t1_63k",
+        "prompt_n": 63534,
+        "read_tps": 2006.4,
+        "ttft_s": 31.893,
+        "write_tps": 27.3,
+        "written_n": 256,
+        "accept_rate": null,
+        "finish": "length"
+      },
+      "prefix_t2_63k": {
+        "test": "prefix_t2_63k",
+        "prompt_n": 21,
+        "read_tps": 54.4,
+        "ttft_s": 0.534,
+        "write_tps": 26.3,
+        "written_n": 128,
+        "accept_rate": null,
+        "finish": "length"
+      },
+      "maxctx_needle_120k": {
+        "test": "maxctx_needle_120k",
+        "prompt_n": 120791,
+        "read_tps": 913.5,
+        "ttft_s": 132.621,
+        "write_tps": 24.5,
+        "written_n": 244,
+        "accept_rate": null,
+        "finish": "stop",
+        "needle_hits": {
+          "copper-violet-88": true,
+          "417": true,
+          "6:42": true,
+          "HELIOS-904": true
+        },
+        "needle_total": 4,
+        "all_ok": true
+      },
+      "_meta": {
+        "gpu": "NVIDIA GeForce RTX 3070 Ti",
+        "vram_gb": 8.0,
+        "ram_cap_gb": "full",
+        "engine": "strata",
+        "pack": "strata-compact",
+        "mtp": "off",
+        "kv": "fp8",
+        "max_ctx": 131072,
+        "vram_peak_mib": 7727.0
+      }
+    },
+    "real8gb-strata-compact-ram16g-nvme-64k": {
+      "short_qa": {
+        "test": "short_qa",
+        "prompt_n": 44,
+        "read_tps": 62.8,
+        "ttft_s": 0.787,
+        "write_tps": 32.8,
+        "written_n": 299,
+        "accept_rate": null,
+        "finish": "stop"
+      },
+      "story_500w": {
+        "test": "story_500w",
+        "prompt_n": 51,
+        "read_tps": 64.7,
+        "ttft_s": 0.888,
+        "write_tps": 31.9,
+        "written_n": 2048,
+        "accept_rate": null,
+        "finish": "length"
+      },
+      "breakout_3k": {
+        "test": "breakout_3k",
+        "prompt_n": 97,
+        "read_tps": 86.8,
+        "ttft_s": 1.229,
+        "write_tps": 32.2,
+        "written_n": 3000,
+        "accept_rate": null,
+        "finish": "length"
+      },
+      "summarize_8k": {
+        "test": "summarize_8k",
+        "prompt_n": 8041,
+        "read_tps": 2107.5,
+        "ttft_s": 3.982,
+        "write_tps": 30.9,
+        "written_n": 443,
+        "accept_rate": null,
+        "finish": "stop"
+      },
+      "ladder_2k": {
+        "test": "ladder_2k",
+        "prompt_n": 2092,
+        "read_tps": 1031.1,
+        "ttft_s": 2.252,
+        "write_tps": 30.4,
+        "written_n": 128,
+        "accept_rate": null,
+        "finish": "length"
+      },
+      "ladder_8k": {
+        "test": "ladder_8k",
+        "prompt_n": 8237,
+        "read_tps": 2139.9,
+        "ttft_s": 4.012,
+        "write_tps": 28.9,
+        "written_n": 128,
+        "accept_rate": null,
+        "finish": "length"
+      },
+      "ladder_32k": {
+        "test": "ladder_32k",
+        "prompt_n": 32811,
+        "read_tps": 2379.0,
+        "ttft_s": 14.005,
+        "write_tps": 29.7,
+        "written_n": 128,
+        "accept_rate": null,
+        "finish": "length"
+      },
+      "_meta": {
+        "gpu": "NVIDIA GeForce RTX 3070 Ti",
+        "vram_gb": 8.0,
+        "ram_cap_gb": "16+nvme(cap12)",
+        "engine": "strata",
+        "pack": "strata-compact",
+        "mtp": "off",
+        "kv": "fp8",
+        "max_ctx": 65536,
+        "vram_peak_mib": 7715.0
+      }
+    },
+    "real8gb-strata-iq2s-dmtp5-64k": {
+      "short_qa": {
+        "test": "short_qa",
+        "prompt_n": 44,
+        "read_tps": 78.7,
+        "ttft_s": 0.624,
+        "write_tps": 50.8,
+        "written_n": 320,
+        "accept_rate": 0.571,
+        "finish": "stop"
+      },
+      "story_500w": {
+        "test": "story_500w",
+        "prompt_n": 51,
+        "read_tps": 78.7,
+        "ttft_s": 0.735,
+        "write_tps": 66.8,
+        "written_n": 1979,
+        "accept_rate": 0.718,
+        "finish": "stop"
+      },
+      "breakout_3k": {
+        "test": "breakout_3k",
+        "prompt_n": 97,
+        "read_tps": 103.4,
+        "ttft_s": 1.021,
+        "write_tps": 50.3,
+        "written_n": 3000,
+        "accept_rate": 0.694,
+        "finish": "length"
+      },
+      "summarize_8k": {
+        "test": "summarize_8k",
+        "prompt_n": 8044,
+        "read_tps": 1719.8,
+        "ttft_s": 4.874,
+        "write_tps": 51.8,
+        "written_n": 406,
+        "accept_rate": 0.795,
+        "finish": "stop"
+      },
+      "ladder_2k": {
+        "test": "ladder_2k",
+        "prompt_n": 2089,
+        "read_tps": 1038.0,
+        "ttft_s": 2.117,
+        "write_tps": 52.2,
+        "written_n": 128,
+        "accept_rate": 0.911,
+        "finish": "length"
+      },
+      "ladder_8k": {
+        "test": "ladder_8k",
+        "prompt_n": 8236,
+        "read_tps": 1701.0,
+        "ttft_s": 5.024,
+        "write_tps": 51.0,
+        "written_n": 128,
+        "accept_rate": 0.863,
+        "finish": "length"
+      },
+      "ladder_32k": {
+        "test": "ladder_32k",
+        "prompt_n": 32815,
+        "read_tps": 1742.3,
+        "ttft_s": 19.116,
+        "write_tps": 46.8,
+        "written_n": 128,
+        "accept_rate": 0.735,
+        "finish": "length"
+      },
+      "ladder_60k": {
+        "test": "ladder_60k",
+        "prompt_n": 60044,
+        "read_tps": 1693.3,
+        "ttft_s": 35.765,
+        "write_tps": 45.8,
+        "written_n": 128,
+        "accept_rate": 0.717,
+        "finish": "length"
+      },
+      "maxctx_needle_60k": {
+        "test": "maxctx_needle_60k",
+        "prompt_n": 60499,
+        "read_tps": 1686.9,
+        "ttft_s": 36.166,
+        "write_tps": 48.4,
+        "written_n": 197,
+        "accept_rate": 0.768,
+        "finish": "stop",
+        "needle_hits": {
+          "copper-violet-88": true,
+          "417": true,
+          "6:42": true,
+          "HELIOS-904": true
+        },
+        "needle_total": 4,
+        "all_ok": true
+      },
+      "_meta": {
+        "gpu": "NVIDIA GeForce RTX 3070 Ti",
+        "vram_gb": 8.0,
+        "ram_cap_gb": "full",
+        "engine": "strata",
+        "pack": "gsq-rco-iq2s",
+        "mtp": "dmtp5",
+        "kv": "fp8",
+        "max_ctx": 65536,
+        "vram_peak_mib": 7719.0
+      }
+    },
+    "real8gb-strata-iq2s-ram24g-cap-64k": {
+      "short_qa": {
+        "test": "short_qa",
+        "prompt_n": 43,
+        "read_tps": 77.8,
+        "ttft_s": 0.615,
+        "write_tps": 55.6,
+        "written_n": 321,
+        "accept_rate": 0.637,
+        "finish": "stop"
+      },
+      "story_500w": {
+        "test": "story_500w",
+        "prompt_n": 53,
+        "read_tps": 80.9,
+        "ttft_s": 0.746,
+        "write_tps": 68.0,
+        "written_n": 2048,
+        "accept_rate": 0.761,
+        "finish": "length"
+      },
+      "breakout_3k": {
+        "test": "breakout_3k",
+        "prompt_n": 99,
+        "read_tps": 104.9,
+        "ttft_s": 1.025,
+        "write_tps": 51.7,
+        "written_n": 3000,
+        "accept_rate": 0.725,
+        "finish": "length"
+      },
+      "summarize_8k": {
+        "test": "summarize_8k",
+        "prompt_n": 8042,
+        "read_tps": 1716.0,
+        "ttft_s": 4.883,
+        "write_tps": 52.3,
+        "written_n": 426,
+        "accept_rate": 0.693,
+        "finish": "stop"
+      },
+      "ladder_2k": {
+        "test": "ladder_2k",
+        "prompt_n": 2090,
+        "read_tps": 1039.7,
+        "ttft_s": 2.12,
+        "write_tps": 52.7,
+        "written_n": 128,
+        "accept_rate": 0.833,
+        "finish": "length"
+      },
+      "ladder_8k": {
+        "test": "ladder_8k",
+        "prompt_n": 8237,
+        "read_tps": 1700.5,
+        "ttft_s": 5.028,
+        "write_tps": 58.1,
+        "written_n": 128,
+        "accept_rate": 0.918,
+        "finish": "length"
+      },
+      "ladder_32k": {
+        "test": "ladder_32k",
+        "prompt_n": 32811,
+        "read_tps": 1738.3,
+        "ttft_s": 19.17,
+        "write_tps": 48.3,
+        "written_n": 128,
+        "accept_rate": 0.741,
+        "finish": "length"
+      },
+      "_meta": {
+        "gpu": "NVIDIA GeForce RTX 3070 Ti",
+        "vram_gb": 8.0,
+        "ram_cap_gb": "24(cap20)",
+        "engine": "strata",
+        "pack": "gsq-rco-iq2s",
+        "mtp": "dmtp5",
+        "kv": "fp8",
+        "max_ctx": 65536,
+        "vram_peak_mib": 7719.0
+      }
+    },
+    "real8gb-strata-iq3s-dmtp5-256k": {
+      "ladder_2k": {
+        "test": "ladder_2k",
+        "prompt_n": 2091,
+        "read_tps": 967.9,
+        "ttft_s": 2.357,
+        "write_tps": 41.6,
+        "written_n": 128,
+        "accept_rate": null,
+        "finish": "length"
+      },
+      "ladder_8k": {
+        "test": "ladder_8k",
+        "prompt_n": 8238,
+        "read_tps": 1666.4,
+        "ttft_s": 5.124,
+        "write_tps": 22.2,
+        "written_n": 128,
+        "accept_rate": null,
+        "finish": "length"
+      },
+      "ladder_32k": {
+        "test": "ladder_32k",
+        "prompt_n": 32810,
+        "read_tps": 1756.9,
+        "ttft_s": 18.977,
+        "write_tps": 22.4,
+        "written_n": 128,
+        "accept_rate": null,
+        "finish": "length"
+      },
+      "ladder_120k": {
+        "test": "ladder_120k",
+        "prompt_n": 120043,
+        "read_tps": 1521.7,
+        "ttft_s": 79.228,
+        "write_tps": 34.0,
+        "written_n": 128,
+        "accept_rate": null,
+        "finish": "length"
+      },
+      "ladder_240k": {
+        "test": "ladder_240k",
+        "prompt_n": 240042,
+        "read_tps": 708.0,
+        "ttft_s": 339.424,
+        "write_tps": 26.6,
+        "written_n": 71,
+        "accept_rate": null,
+        "finish": "stop"
+      },
+      "maxctx_needle_241k": {
+        "test": "maxctx_needle_241k",
+        "prompt_n": 241376,
+        "read_tps": 707.5,
+        "ttft_s": 341.742,
+        "write_tps": 25.9,
+        "written_n": 244,
+        "accept_rate": null,
+        "finish": "stop",
+        "needle_hits": {
+          "copper-violet-88": true,
+          "417": true,
+          "6:42": true,
+          "HELIOS-904": true
+        },
+        "needle_total": 4,
+        "all_ok": true
+      },
+      "_meta": {
+        "gpu": "NVIDIA GeForce RTX 3070 Ti",
+        "vram_gb": 8.0,
+        "ram_cap_gb": "full",
+        "engine": "strata",
+        "pack": "gsq-rco-iq3s",
+        "mtp": "dmtp5",
+        "kv": "fp8",
+        "max_ctx": 262144,
+        "vram_peak_mib": 7727.0
+      }
+    },
+    "real8gb-strata-iq3s-dmtp5-64k": {
+      "short_qa": {
+        "test": "short_qa",
+        "prompt_n": 44,
+        "read_tps": 63.1,
+        "ttft_s": 0.761,
+        "write_tps": 40.7,
+        "written_n": 200,
+        "accept_rate": null,
+        "finish": "stop"
+      },
+      "story_500w": {
+        "test": "story_500w",
+        "prompt_n": 51,
+        "read_tps": 65.8,
+        "ttft_s": 0.857,
+        "write_tps": 45.7,
+        "written_n": 2043,
+        "accept_rate": null,
+        "finish": "stop"
+      },
+      "breakout_3k": {
+        "test": "breakout_3k",
+        "prompt_n": 100,
+        "read_tps": 87.1,
+        "ttft_s": 1.242,
+        "write_tps": 39.0,
+        "written_n": 3000,
+        "accept_rate": null,
+        "finish": "length"
+      },
+      "summarize_8k": {
+        "test": "summarize_8k",
+        "prompt_n": 8043,
+        "read_tps": 1689.9,
+        "ttft_s": 4.949,
+        "write_tps": 37.8,
+        "written_n": 369,
+        "accept_rate": null,
+        "finish": "stop"
+      },
+      "ladder_2k": {
+        "test": "ladder_2k",
+        "prompt_n": 2091,
+        "read_tps": 953.3,
+        "ttft_s": 2.414,
+        "write_tps": 37.4,
+        "written_n": 128,
+        "accept_rate": null,
+        "finish": "length"
+      },
+      "ladder_8k": {
+        "test": "ladder_8k",
+        "prompt_n": 8237,
+        "read_tps": 1682.0,
+        "ttft_s": 5.076,
+        "write_tps": 37.4,
+        "written_n": 128,
+        "accept_rate": null,
+        "finish": "length"
+      },
+      "ladder_32k": {
+        "test": "ladder_32k",
+        "prompt_n": 32813,
+        "read_tps": 1747.6,
+        "ttft_s": 19.055,
+        "write_tps": 34.9,
+        "written_n": 128,
+        "accept_rate": null,
+        "finish": "length"
+      },
+      "ladder_60k": {
+        "test": "ladder_60k",
+        "prompt_n": 60044,
+        "read_tps": 1712.3,
+        "ttft_s": 35.361,
+        "write_tps": 35.9,
+        "written_n": 128,
+        "accept_rate": null,
+        "finish": "length"
+      },
+      "maxctx_needle_60k": {
+        "test": "maxctx_needle_60k",
+        "prompt_n": 60500,
+        "read_tps": 1700.6,
+        "ttft_s": 35.849,
+        "write_tps": 36.4,
+        "written_n": 149,
+        "accept_rate": null,
+        "finish": "stop",
+        "needle_hits": {
+          "copper-violet-88": true,
+          "417": true,
+          "6:42": true,
+          "HELIOS-904": true
+        },
+        "needle_total": 4,
+        "all_ok": true
+      },
+      "_meta": {
+        "gpu": "NVIDIA GeForce RTX 3070 Ti",
+        "vram_gb": 8.0,
+        "ram_cap_gb": "full",
+        "engine": "strata",
+        "pack": "gsq-rco-iq3s",
+        "mtp": "dmtp5",
+        "kv": "fp8",
+        "max_ctx": 65536,
+        "vram_peak_mib": 7717.0
+      }
+    }
+  },
+  "speed_12gb_real": {
+    "real12gb-strata-compact-dmtp5-128k": {
+      "short_qa": {
+        "test": "short_qa",
+        "prompt_n": 43,
+        "read_tps": 137.3,
+        "ttft_s": 0.358,
+        "write_tps": 44.6,
+        "written_n": 225,
+        "accept_rate": 0.674,
+        "finish": "stop"
+      },
+      "story_500w": {
+        "test": "story_500w",
+        "prompt_n": 51,
+        "read_tps": 143.9,
+        "ttft_s": 0.4,
+        "write_tps": 47.9,
+        "written_n": 2048,
+        "accept_rate": 0.682,
+        "finish": "length"
+      },
+      "breakout_3k": {
+        "test": "breakout_3k",
+        "prompt_n": 100,
+        "read_tps": 180.9,
+        "ttft_s": 0.615,
+        "write_tps": 41.1,
+        "written_n": 3000,
+        "accept_rate": 0.688,
+        "finish": "length"
+      },
+      "summarize_8k": {
+        "test": "summarize_8k",
+        "prompt_n": 8042,
+        "read_tps": 2573.0,
+        "ttft_s": 3.523,
+        "write_tps": 46.4,
+        "written_n": 438,
+        "accept_rate": 0.885,
+        "finish": "stop"
+      },
+      "ladder_2k": {
+        "test": "ladder_2k",
+        "prompt_n": 2091,
+        "read_tps": 1712.9,
+        "ttft_s": 1.403,
+        "write_tps": 49.5,
+        "written_n": 128,
+        "accept_rate": 0.852,
+        "finish": "length"
+      },
+      "ladder_8k": {
+        "test": "ladder_8k",
+        "prompt_n": 8239,
+        "read_tps": 2562.6,
+        "ttft_s": 3.55,
+        "write_tps": 42.4,
+        "written_n": 128,
+        "accept_rate": 0.66,
+        "finish": "length"
+      },
+      "ladder_32k": {
+        "test": "ladder_32k",
+        "prompt_n": 32813,
+        "read_tps": 3192.1,
+        "ttft_s": 10.88,
+        "write_tps": 41.8,
+        "written_n": 128,
+        "accept_rate": 0.818,
+        "finish": "length"
+      },
+      "prefix_t1_63k": {
+        "test": "prefix_t1_63k",
+        "prompt_n": 63534,
+        "read_tps": 3120.4,
+        "ttft_s": 20.989,
+        "write_tps": 40.8,
+        "written_n": 256,
+        "accept_rate": 0.679,
+        "finish": "length"
+      },
+      "prefix_t2_63k": {
+        "test": "prefix_t2_63k",
+        "prompt_n": 21,
+        "read_tps": 93.4,
+        "ttft_s": 0.353,
+        "write_tps": 45.1,
+        "written_n": 128,
+        "accept_rate": 0.7,
+        "finish": "length"
+      },
+      "maxctx_needle": {
+        "test": "maxctx_needle",
+        "error": "Server stream error: {'type': 'server_error', 'message': 'the engine stopped unexpectedly (process exited; status unavailable): [kv] pos 120791: mapped 1.172 GiB of 1.25 GiB reserved; device used 11.47 GiB | [pp-pool] prefill chunk 4096 (super 24576, S=6, decode 1024): 1.87 GiB borrowed from 920 hot slots (920 evicted, 52%), 158 stg groups, 0 ms | [pp-pool] + 64 staging slots (0.20 GiB), scratch region no; the next request restarts it'}"
+      },
+      "_meta": {
+        "gpu": "NVIDIA GeForce RTX 5070",
+        "vram_gb": 11.9,
+        "ram_cap_gb": "phys32",
+        "engine": "strata",
+        "pack": "strata-compact",
+        "mtp": "dmtp5",
+        "kv": "fp8",
+        "max_ctx": 131072,
+        "vram_peak_mib": 11746.0
+      }
+    },
+    "real12gb-strata-iq2s-dmtp5-64k": {
+      "short_qa": {
+        "test": "short_qa",
+        "prompt_n": 43,
+        "read_tps": 192.6,
+        "ttft_s": 0.26,
+        "write_tps": 59.8,
+        "written_n": 300,
+        "accept_rate": 0.504,
+        "finish": "stop"
+      },
+      "story_500w": {
+        "test": "story_500w",
+        "prompt_n": 51,
+        "read_tps": 209.6,
+        "ttft_s": 0.28,
+        "write_tps": 60.8,
+        "written_n": 2048,
+        "accept_rate": 0.737,
+        "finish": "length"
+      },
+      "breakout_3k": {
+        "test": "breakout_3k",
+        "prompt_n": 98,
+        "read_tps": 297.8,
+        "ttft_s": 0.369,
+        "write_tps": 52.4,
+        "written_n": 3000,
+        "accept_rate": 0.728,
+        "finish": "length"
+      },
+      "summarize_8k": {
+        "test": "summarize_8k",
+        "prompt_n": 8041,
+        "read_tps": 2302.6,
+        "ttft_s": 3.87,
+        "write_tps": 65.7,
+        "written_n": 415,
+        "accept_rate": 0.775,
+        "finish": "stop"
+      },
+      "ladder_2k": {
+        "test": "ladder_2k",
+        "prompt_n": 2092,
+        "read_tps": 1984.8,
+        "ttft_s": 1.21,
+        "write_tps": 71.3,
+        "written_n": 128,
+        "accept_rate": 0.727,
+        "finish": "length"
+      },
+      "ladder_8k": {
+        "test": "ladder_8k",
+        "prompt_n": 8237,
+        "read_tps": 2257.3,
+        "ttft_s": 4.03,
+        "write_tps": 66.0,
+        "written_n": 128,
+        "accept_rate": 0.787,
+        "finish": "length"
+      },
+      "ladder_32k": {
+        "test": "ladder_32k",
+        "prompt_n": 32812,
+        "read_tps": 2258.6,
+        "ttft_s": 15.181,
+        "write_tps": 55.2,
+        "written_n": 128,
+        "accept_rate": 0.676,
+        "finish": "length"
+      },
+      "ladder_60k": {
+        "test": "ladder_60k",
+        "prompt_n": 60045,
+        "read_tps": 2252.9,
+        "ttft_s": 27.535,
+        "write_tps": 48.0,
+        "written_n": 128,
+        "accept_rate": 0.632,
+        "finish": "length"
+      },
+      "maxctx_needle_60k": {
+        "test": "maxctx_needle_60k",
+        "prompt_n": 60500,
+        "read_tps": 2268.1,
+        "ttft_s": 27.4,
+        "write_tps": 55.8,
+        "written_n": 223,
+        "accept_rate": 0.794,
+        "finish": "stop",
+        "needle_hits": {
+          "copper-violet-88": true,
+          "417": true,
+          "6:42": true,
+          "HELIOS-904": true
+        },
+        "needle_total": 4,
+        "all_ok": true
+      },
+      "_meta": {
+        "gpu": "NVIDIA GeForce RTX 5070",
+        "vram_gb": 11.9,
+        "ram_cap_gb": "phys32",
+        "engine": "strata",
+        "pack": "gsq-rco-iq2s",
+        "mtp": "dmtp5",
+        "kv": "fp8",
+        "max_ctx": 65536,
+        "vram_peak_mib": 11750.0
+      }
+    },
+    "real12gb-strata-iq3s-dmtp5-64k": {
+      "short_qa": {
+        "test": "short_qa",
+        "prompt_n": 44,
+        "read_tps": 139.0,
+        "ttft_s": 0.358,
+        "write_tps": 46.2,
+        "written_n": 311,
+        "accept_rate": 0.621,
+        "finish": "stop"
+      },
+      "story_500w": {
+        "test": "story_500w",
+        "prompt_n": 53,
+        "read_tps": 141.1,
+        "ttft_s": 0.434,
+        "write_tps": 49.2,
+        "written_n": 2001,
+        "accept_rate": 0.754,
+        "finish": "stop"
+      },
+      "breakout_3k": {
+        "test": "breakout_3k",
+        "prompt_n": 99,
+        "read_tps": 160.7,
+        "ttft_s": 0.687,
+        "write_tps": 43.1,
+        "written_n": 3000,
+        "accept_rate": 0.725,
+        "finish": "length"
+      },
+      "summarize_8k": {
+        "test": "summarize_8k",
+        "prompt_n": 8043,
+        "read_tps": 1690.4,
+        "ttft_s": 5.395,
+        "write_tps": 42.8,
+        "written_n": 359,
+        "accept_rate": 0.752,
+        "finish": "stop"
+      },
+      "ladder_2k": {
+        "test": "ladder_2k",
+        "prompt_n": 2092,
+        "read_tps": 1309.4,
+        "ttft_s": 1.815,
+        "write_tps": 50.9,
+        "written_n": 128,
+        "accept_rate": 0.765,
+        "finish": "length"
+      },
+      "ladder_8k": {
+        "test": "ladder_8k",
+        "prompt_n": 8237,
+        "read_tps": 1687.6,
+        "ttft_s": 5.355,
+        "write_tps": 48.5,
+        "written_n": 128,
+        "accept_rate": 0.787,
+        "finish": "length"
+      },
+      "ladder_32k": {
+        "test": "ladder_32k",
+        "prompt_n": 32813,
+        "read_tps": 2080.2,
+        "ttft_s": 16.535,
+        "write_tps": 40.2,
+        "written_n": 128,
+        "accept_rate": 0.745,
+        "finish": "length"
+      },
+      "prefix_t1_30k": {
+        "test": "prefix_t1_30k",
+        "prompt_n": 30768,
+        "read_tps": 2160.6,
+        "ttft_s": 14.935,
+        "write_tps": 46.1,
+        "written_n": 256,
+        "accept_rate": 0.783,
+        "finish": "length"
+      },
+      "prefix_t2_30k": {
+        "test": "prefix_t2_30k",
+        "prompt_n": 21,
+        "read_tps": 125.5,
+        "ttft_s": 0.232,
+        "write_tps": 53.1,
+        "written_n": 128,
+        "accept_rate": 0.73,
+        "finish": "length"
+      },
+      "maxctx_needle_60k": {
+        "test": "maxctx_needle_60k",
+        "prompt_n": 60502,
+        "read_tps": 2099.2,
+        "ttft_s": 29.801,
+        "write_tps": 35.4,
+        "written_n": 171,
+        "accept_rate": 0.688,
+        "finish": "stop",
+        "needle_hits": {
+          "copper-violet-88": true,
+          "417": true,
+          "6:42": true,
+          "HELIOS-904": true
+        },
+        "needle_total": 4,
+        "all_ok": true
+      },
+      "_meta": {
+        "gpu": "NVIDIA GeForce RTX 5070",
+        "vram_gb": 11.9,
+        "ram_cap_gb": "phys32",
+        "engine": "strata",
+        "pack": "gsq-rco-iq3s",
+        "mtp": "dmtp5",
+        "kv": "fp8",
+        "max_ctx": 65536,
+        "vram_peak_mib": 11740.0
+      }
+    },
+    "real12gb-strata-iq3s-ram16g-nvme-64k": {
+      "short_qa": {
+        "test": "short_qa",
+        "prompt_n": 44,
+        "read_tps": 130.2,
+        "ttft_s": 0.392,
+        "write_tps": 42.3,
+        "written_n": 199,
+        "accept_rate": 0.641,
+        "finish": "stop"
+      },
+      "story_500w": {
+        "test": "story_500w",
+        "prompt_n": 53,
+        "read_tps": 131.9,
+        "ttft_s": 0.486,
+        "write_tps": 49.6,
+        "written_n": 2048,
+        "accept_rate": 0.717,
+        "finish": "length"
+      },
+      "breakout_3k": {
+        "test": "breakout_3k",
+        "prompt_n": 101,
+        "read_tps": 170.5,
+        "ttft_s": 0.659,
+        "write_tps": 43.0,
+        "written_n": 3000,
+        "accept_rate": 0.697,
+        "finish": "length"
+      },
+      "summarize_8k": {
+        "test": "summarize_8k",
+        "prompt_n": 8045,
+        "read_tps": 1704.1,
+        "ttft_s": 5.198,
+        "write_tps": 43.8,
+        "written_n": 393,
+        "accept_rate": 0.754,
+        "finish": "stop"
+      },
+      "ladder_2k": {
+        "test": "ladder_2k",
+        "prompt_n": 2090,
+        "read_tps": 1308.3,
+        "ttft_s": 1.807,
+        "write_tps": 51.4,
+        "written_n": 128,
+        "accept_rate": 0.778,
+        "finish": "length"
+      },
+      "ladder_8k": {
+        "test": "ladder_8k",
+        "prompt_n": 8236,
+        "read_tps": 1706.1,
+        "ttft_s": 5.233,
+        "write_tps": 48.5,
+        "written_n": 128,
+        "accept_rate": 0.8,
+        "finish": "length"
+      },
+      "ladder_32k": {
+        "test": "ladder_32k",
+        "prompt_n": 32810,
+        "read_tps": 2075.0,
+        "ttft_s": 16.491,
+        "write_tps": 42.9,
+        "written_n": 128,
+        "accept_rate": 0.809,
+        "finish": "length"
+      },
+      "_meta": {
+        "gpu": "NVIDIA GeForce RTX 5070",
+        "vram_gb": 11.9,
+        "ram_cap_gb": "16+nvme(cap12)",
+        "engine": "strata",
+        "pack": "gsq-rco-iq3s",
+        "mtp": "dmtp5",
+        "kv": "fp8",
+        "max_ctx": 65536,
+        "vram_peak_mib": 11742.0
+      }
+    },
+    "real12gb-ninfer-lossless-disk-nvme-64k": {
+      "short_qa": {
+        "test": "short_qa",
+        "prompt_n": 44,
+        "read_tps": 19.5,
+        "ttft_s": 2.309,
+        "write_tps": 18.6,
+        "written_n": 215,
+        "accept_rate": null,
+        "finish": "stop"
+      },
+      "story_500w": {
+        "test": "story_500w",
+        "prompt_n": 51,
+        "read_tps": 38.1,
+        "ttft_s": 1.404,
+        "write_tps": 28.8,
+        "written_n": 2011,
+        "accept_rate": null,
+        "finish": "stop"
+      },
+      "breakout_3k": {
+        "test": "breakout_3k",
+        "prompt_n": 99,
+        "read_tps": 54.1,
+        "ttft_s": 1.895,
+        "write_tps": 30.3,
+        "written_n": 3000,
+        "accept_rate": null,
+        "finish": "length"
+      },
+      "summarize_8k": {
+        "test": "summarize_8k",
+        "prompt_n": 8043,
+        "read_tps": 1555.3,
+        "ttft_s": 5.236,
+        "write_tps": 29.2,
+        "written_n": 388,
+        "accept_rate": null,
+        "finish": "stop"
+      },
+      "ladder_2k": {
+        "test": "ladder_2k",
+        "prompt_n": 2091,
+        "read_tps": 982.8,
+        "ttft_s": 2.186,
+        "write_tps": 29.4,
+        "written_n": 128,
+        "accept_rate": null,
+        "finish": "length"
+      },
+      "ladder_8k": {
+        "test": "ladder_8k",
+        "prompt_n": 8236,
+        "read_tps": 1526.3,
+        "ttft_s": 5.464,
+        "write_tps": 29.0,
+        "written_n": 128,
+        "accept_rate": null,
+        "finish": "length"
+      },
+      "ladder_32k": {
+        "test": "ladder_32k",
+        "prompt_n": 32811,
+        "read_tps": 1522.2,
+        "ttft_s": 21.629,
+        "write_tps": 29.3,
+        "written_n": 128,
+        "accept_rate": null,
+        "finish": "length"
+      },
+      "_meta": {
+        "gpu": "NVIDIA GeForce RTX 3060",
+        "vram_gb": 12.0,
+        "ram_cap_gb": "disk_nvme",
+        "engine": "ninfer",
+        "pack": "mxfp4-lossless",
+        "mtp": "off",
+        "kv": "fp8",
+        "max_ctx": 65536,
+        "vram_peak_mib": 11643.0
+      }
+    },
+    "real12gb-ninfer-lossless-host-256k": {
+      "short_qa": {
+        "test": "short_qa",
+        "prompt_n": 46,
+        "read_tps": 94.9,
+        "ttft_s": 0.52,
+        "write_tps": 38.5,
+        "written_n": 259,
+        "accept_rate": null,
+        "finish": "stop"
+      },
+      "story_500w": {
+        "test": "story_500w",
+        "prompt_n": 52,
+        "read_tps": 99.1,
+        "ttft_s": 0.558,
+        "write_tps": 39.3,
+        "written_n": 2007,
+        "accept_rate": null,
+        "finish": "stop"
+      },
+      "breakout_3k": {
+        "test": "breakout_3k",
+        "prompt_n": 98,
+        "read_tps": 107.8,
+        "ttft_s": 0.943,
+        "write_tps": 39.3,
+        "written_n": 3000,
+        "accept_rate": null,
+        "finish": "length"
+      },
+      "summarize_8k": {
+        "test": "summarize_8k",
+        "prompt_n": 8043,
+        "read_tps": 1443.7,
+        "ttft_s": 5.609,
+        "write_tps": 38.2,
+        "written_n": 464,
+        "accept_rate": null,
+        "finish": "stop"
+      },
+      "ladder_2k": {
+        "test": "ladder_2k",
+        "prompt_n": 2092,
+        "read_tps": 1079.9,
+        "ttft_s": 1.971,
+        "write_tps": 43.4,
+        "written_n": 128,
+        "accept_rate": null,
+        "finish": "length"
+      },
+      "ladder_8k": {
+        "test": "ladder_8k",
+        "prompt_n": 8238,
+        "read_tps": 1429.9,
+        "ttft_s": 5.8,
+        "write_tps": 43.1,
+        "written_n": 128,
+        "accept_rate": null,
+        "finish": "length"
+      },
+      "ladder_32k": {
+        "test": "ladder_32k",
+        "prompt_n": 32811,
+        "read_tps": 1419.4,
+        "ttft_s": 23.167,
+        "write_tps": 42.8,
+        "written_n": 128,
+        "accept_rate": null,
+        "finish": "length"
+      },
+      "ladder_131k": {
+        "test": "ladder_131k",
+        "prompt_n": 131119,
+        "read_tps": 1392.2,
+        "ttft_s": 94.316,
+        "write_tps": 41.3,
+        "written_n": 128,
+        "accept_rate": null,
+        "finish": "length"
+      },
+      "ladder_240k": {
+        "test": "ladder_240k",
+        "prompt_n": 240040,
+        "read_tps": 1350.8,
+        "ttft_s": 177.883,
+        "write_tps": 35.2,
+        "written_n": 71,
+        "accept_rate": null,
+        "finish": "stop"
+      },
+      "prefix_t1_65k": {
+        "test": "prefix_t1_65k",
+        "prompt_n": 65582,
+        "read_tps": 1426.9,
+        "ttft_s": 46.027,
+        "write_tps": 39.4,
+        "written_n": 256,
+        "accept_rate": null,
+        "finish": "length"
+      },
+      "prefix_t2_65k": {
+        "test": "prefix_t2_65k",
+        "prompt_n": 103,
+        "read_tps": 103.4,
+        "ttft_s": 1.039,
+        "write_tps": 43.8,
+        "written_n": 98,
+        "accept_rate": null,
+        "finish": "stop"
+      },
+      "maxctx_needle_241k": {
+        "test": "maxctx_needle_241k",
+        "prompt_n": 241377,
+        "read_tps": 1361.5,
+        "ttft_s": 177.502,
+        "write_tps": 35.2,
+        "written_n": 693,
+        "accept_rate": null,
+        "finish": "stop",
+        "needle_hits": {
+          "copper-violet-88": true,
+          "417": true,
+          "6:42": true,
+          "HELIOS-904": true
+        },
+        "needle_total": 4,
+        "all_ok": true
+      },
+      "_meta": {
+        "gpu": "NVIDIA GeForce RTX 3060",
+        "vram_gb": 12.0,
+        "ram_cap_gb": "full",
+        "engine": "ninfer",
+        "pack": "mxfp4-lossless",
+        "mtp": "off",
+        "kv": "fp8",
+        "max_ctx": 262144,
+        "vram_peak_mib": 11641.0
+      }
+    }
+  },
+  "speed_16gb_rtx5080": {
+    "real16gb-ninfer-lossless-disk-nvme-64k": {
+      "short_qa": {
+        "test": "short_qa",
+        "prompt_n": 44,
+        "read_tps": 14.4,
+        "ttft_s": 3.123,
+        "write_tps": 20.0,
+        "written_n": 254,
+        "accept_rate": null,
+        "finish": "stop"
+      },
+      "story_500w": {
+        "test": "story_500w",
+        "prompt_n": 51,
+        "read_tps": 30.1,
+        "ttft_s": 1.738,
+        "write_tps": 46.9,
+        "written_n": 2008,
+        "accept_rate": null,
+        "finish": "stop"
+      },
+      "breakout_3k": {
+        "test": "breakout_3k",
+        "prompt_n": 97,
+        "read_tps": 41.1,
+        "ttft_s": 2.405,
+        "write_tps": 53.9,
+        "written_n": 3000,
+        "accept_rate": null,
+        "finish": "length"
+      },
+      "summarize_8k": {
+        "test": "summarize_8k",
+        "prompt_n": 8043,
+        "read_tps": 1809.4,
+        "ttft_s": 4.493,
+        "write_tps": 56.3,
+        "written_n": 463,
+        "accept_rate": null,
+        "finish": "stop"
+      },
+      "ladder_2k": {
+        "test": "ladder_2k",
+        "prompt_n": 2090,
+        "read_tps": 1269.8,
+        "ttft_s": 1.685,
+        "write_tps": 52.5,
+        "written_n": 128,
+        "accept_rate": null,
+        "finish": "length"
+      },
+      "ladder_8k": {
+        "test": "ladder_8k",
+        "prompt_n": 8238,
+        "read_tps": 3179.2,
+        "ttft_s": 2.636,
+        "write_tps": 52.4,
+        "written_n": 128,
+        "accept_rate": null,
+        "finish": "length"
+      },
+      "ladder_32k": {
+        "test": "ladder_32k",
+        "prompt_n": 32812,
+        "read_tps": 6197.2,
+        "ttft_s": 5.351,
+        "write_tps": 48.6,
+        "written_n": 128,
+        "accept_rate": null,
+        "finish": "length"
+      },
+      "_meta": {
+        "gpu": "NVIDIA GeForce RTX 5080",
+        "vram_gb": 15.9,
+        "ram_cap_gb": "disk_nvme",
+        "engine": "ninfer",
+        "pack": "mxfp4-lossless",
+        "mtp": "off",
+        "kv": "fp8",
+        "max_ctx": 65536,
+        "vram_peak_mib": 15584.0
+      }
+    },
+    "real16gb-ninfer-lossless-host-1024k": {
+      "short_qa": {
+        "test": "short_qa",
+        "prompt_n": 42,
+        "read_tps": 210.5,
+        "ttft_s": 0.211,
+        "write_tps": 98.4,
+        "written_n": 359,
+        "accept_rate": null,
+        "finish": "stop"
+      },
+      "story_500w": {
+        "test": "story_500w",
+        "prompt_n": 53,
+        "read_tps": 207.5,
+        "ttft_s": 0.268,
+        "write_tps": 102.5,
+        "written_n": 2048,
+        "accept_rate": null,
+        "finish": "length"
+      },
+      "breakout_3k": {
+        "test": "breakout_3k",
+        "prompt_n": 99,
+        "read_tps": 233.1,
+        "ttft_s": 0.439,
+        "write_tps": 98.7,
+        "written_n": 3000,
+        "accept_rate": null,
+        "finish": "length"
+      },
+      "summarize_8k": {
+        "test": "summarize_8k",
+        "prompt_n": 8045,
+        "read_tps": 4901.5,
+        "ttft_s": 1.663,
+        "write_tps": 94.7,
+        "written_n": 404,
+        "accept_rate": null,
+        "finish": "stop"
+      },
+      "ladder_2k": {
+        "test": "ladder_2k",
+        "prompt_n": 2092,
+        "read_tps": 2525.4,
+        "ttft_s": 0.847,
+        "write_tps": 103.8,
+        "written_n": 128,
+        "accept_rate": null,
+        "finish": "length"
+      },
+      "ladder_8k": {
+        "test": "ladder_8k",
+        "prompt_n": 8236,
+        "read_tps": 5135.1,
+        "ttft_s": 1.626,
+        "write_tps": 104.4,
+        "written_n": 128,
+        "accept_rate": null,
+        "finish": "length"
+      },
+      "ladder_32k": {
+        "test": "ladder_32k",
+        "prompt_n": 32813,
+        "read_tps": 5140.1,
+        "ttft_s": 6.411,
+        "write_tps": 101.5,
+        "written_n": 128,
+        "accept_rate": null,
+        "finish": "length"
+      },
+      "ladder_131k": {
+        "test": "ladder_131k",
+        "prompt_n": 131114,
+        "read_tps": 5143.6,
+        "ttft_s": 25.571,
+        "write_tps": 101.5,
+        "written_n": 128,
+        "accept_rate": null,
+        "finish": "length"
+      },
+      "ladder_262k": {
+        "test": "ladder_262k",
+        "prompt_n": 262186,
+        "read_tps": 4951.1,
+        "ttft_s": 53.096,
+        "write_tps": 85.3,
+        "written_n": 122,
+        "accept_rate": null,
+        "finish": "stop"
+      },
+      "ladder_524k": {
+        "test": "ladder_524k",
+        "prompt_n": 524325,
+        "read_tps": 4627.4,
+        "ttft_s": 113.587,
+        "write_tps": 77.8,
+        "written_n": 78,
+        "accept_rate": null,
+        "finish": "stop"
+      },
+      "ladder_960k": {
+        "test": "ladder_960k",
+        "prompt_n": 960030,
+        "read_tps": 4128.8,
+        "ttft_s": 232.932,
+        "write_tps": 69.0,
+        "written_n": 91,
+        "accept_rate": null,
+        "finish": "stop"
+      },
+      "prefix_t1_65k": {
+        "test": "prefix_t1_65k",
+        "prompt_n": 65583,
+        "read_tps": 5143.0,
+        "ttft_s": 12.793,
+        "write_tps": 97.7,
+        "written_n": 256,
+        "accept_rate": null,
+        "finish": "length"
+      },
+      "prefix_t2_65k": {
+        "test": "prefix_t2_65k",
+        "prompt_n": 103,
+        "read_tps": 262.2,
+        "ttft_s": 0.412,
+        "write_tps": 106.3,
+        "written_n": 97,
+        "accept_rate": null,
+        "finish": "stop"
+      },
+      "maxctx_needle_964k": {
+        "test": "maxctx_needle_964k",
+        "prompt_n": 964880,
+        "read_tps": 4121.8,
+        "ttft_s": 234.503,
+        "write_tps": 68.9,
+        "written_n": 865,
+        "accept_rate": null,
+        "finish": "stop",
+        "needle_hits": {
+          "copper-violet-88": true,
+          "417": true,
+          "6:42": true,
+          "HELIOS-904": true
+        },
+        "needle_total": 4,
+        "all_ok": true
+      },
+      "_meta": {
+        "gpu": "NVIDIA GeForce RTX 5080",
+        "vram_gb": 15.9,
+        "ram_cap_gb": "full",
+        "engine": "ninfer",
+        "pack": "mxfp4-lossless",
+        "mtp": "off",
+        "kv": "fp8",
+        "max_ctx": 1048576,
+        "vram_peak_mib": 15586.0
+      }
+    },
+    "real16gb-strata-compact-dmtp5-512k": {
+      "short_qa": {
+        "test": "short_qa",
+        "prompt_n": 43,
+        "read_tps": 337.3,
+        "ttft_s": 0.153,
+        "write_tps": 171.7,
+        "written_n": 299,
+        "accept_rate": 0.511,
+        "finish": "stop"
+      },
+      "story_500w": {
+        "test": "story_500w",
+        "prompt_n": 52,
+        "read_tps": 310.7,
+        "ttft_s": 0.196,
+        "write_tps": 180.6,
+        "written_n": 2046,
+        "accept_rate": 0.493,
+        "finish": "stop"
+      },
+      "breakout_3k": {
+        "test": "breakout_3k",
+        "prompt_n": 100,
+        "read_tps": 364.4,
+        "ttft_s": 0.306,
+        "write_tps": 153.0,
+        "written_n": 3000,
+        "accept_rate": 0.503,
+        "finish": "length"
+      },
+      "summarize_8k": {
+        "test": "summarize_8k",
+        "prompt_n": 8042,
+        "read_tps": 5588.4,
+        "ttft_s": 1.511,
+        "write_tps": 147.6,
+        "written_n": 409,
+        "accept_rate": 0.583,
+        "finish": "stop"
+      },
+      "ladder_2k": {
+        "test": "ladder_2k",
+        "prompt_n": 2090,
+        "read_tps": 3606.4,
+        "ttft_s": 0.619,
+        "write_tps": 142.1,
+        "written_n": 128,
+        "accept_rate": 0.692,
+        "finish": "length"
+      },
+      "ladder_8k": {
+        "test": "ladder_8k",
+        "prompt_n": 8236,
+        "read_tps": 5449.2,
+        "ttft_s": 1.594,
+        "write_tps": 134.9,
+        "written_n": 128,
+        "accept_rate": 0.625,
+        "finish": "length"
+      },
+      "ladder_32k": {
+        "test": "ladder_32k",
+        "prompt_n": 32811,
+        "read_tps": 5619.1,
+        "ttft_s": 5.991,
+        "write_tps": 134.0,
+        "written_n": 128,
+        "accept_rate": 0.656,
+        "finish": "length"
+      },
+      "ladder_131k": {
+        "test": "ladder_131k",
+        "prompt_n": 131115,
+        "read_tps": 5140.8,
+        "ttft_s": 25.793,
+        "write_tps": 122.6,
+        "written_n": 128,
+        "accept_rate": 0.686,
+        "finish": "length"
+      },
+      "ladder_262k": {
+        "test": "ladder_262k",
+        "prompt_n": 262184,
+        "read_tps": 3515.2,
+        "ttft_s": 74.95,
+        "write_tps": 113.6,
+        "written_n": 91,
+        "accept_rate": 0.721,
+        "finish": "stop"
+      },
+      "prefix_t1_65k": {
+        "test": "prefix_t1_65k",
+        "prompt_n": 65583,
+        "read_tps": 5243.2,
+        "ttft_s": 12.644,
+        "write_tps": 124.2,
+        "written_n": 256,
+        "accept_rate": 0.443,
+        "finish": "length"
+      },
+      "prefix_t2_65k": {
+        "test": "prefix_t2_65k",
+        "prompt_n": 21,
+        "read_tps": 331.0,
+        "ttft_s": 0.165,
+        "write_tps": 137.2,
+        "written_n": 128,
+        "accept_rate": 0.575,
+        "finish": "length"
+      },
+      "maxctx_needle_240k": {
+        "test": "maxctx_needle_240k",
+        "prompt_n": 240205,
+        "read_tps": 3777.0,
+        "ttft_s": 63.934,
+        "write_tps": 125.7,
+        "written_n": 275,
+        "accept_rate": 0.686,
+        "finish": "stop",
+        "needle_hits": {
+          "copper-violet-88": true,
+          "417": true,
+          "6:42": true,
+          "HELIOS-904": true
+        },
+        "needle_total": 4,
+        "all_ok": true
+      },
+      "_meta": {
+        "gpu": "NVIDIA GeForce RTX 5080",
+        "vram_gb": 15.9,
+        "ram_cap_gb": "full",
+        "engine": "strata",
+        "pack": "strata-compact",
+        "mtp": "dmtp5",
+        "kv": "fp8",
+        "max_ctx": 524288,
+        "vram_peak_mib": 15780.0
+      }
+    },
+    "real16gb-strata-iq3s-dmtp5-256k": {
+      "short_qa": {
+        "test": "short_qa",
+        "prompt_n": 43,
+        "read_tps": 357.5,
+        "ttft_s": 0.141,
+        "write_tps": 172.9,
+        "written_n": 219,
+        "accept_rate": 0.556,
+        "finish": "stop"
+      },
+      "story_500w": {
+        "test": "story_500w",
+        "prompt_n": 50,
+        "read_tps": 299.6,
+        "ttft_s": 0.201,
+        "write_tps": 197.5,
+        "written_n": 2048,
+        "accept_rate": 0.536,
+        "finish": "length"
+      },
+      "breakout_3k": {
+        "test": "breakout_3k",
+        "prompt_n": 99,
+        "read_tps": 366.2,
+        "ttft_s": 0.304,
+        "write_tps": 173.2,
+        "written_n": 3000,
+        "accept_rate": 0.541,
+        "finish": "length"
+      },
+      "summarize_8k": {
+        "test": "summarize_8k",
+        "prompt_n": 8042,
+        "read_tps": 3406.0,
+        "ttft_s": 2.439,
+        "write_tps": 170.4,
+        "written_n": 439,
+        "accept_rate": 0.606,
+        "finish": "stop"
+      },
+      "ladder_2k": {
+        "test": "ladder_2k",
+        "prompt_n": 2091,
+        "read_tps": 2895.0,
+        "ttft_s": 0.767,
+        "write_tps": 186.0,
+        "written_n": 128,
+        "accept_rate": 0.776,
+        "finish": "length"
+      },
+      "ladder_8k": {
+        "test": "ladder_8k",
+        "prompt_n": 8237,
+        "read_tps": 3337.7,
+        "ttft_s": 2.544,
+        "write_tps": 149.9,
+        "written_n": 128,
+        "accept_rate": 0.438,
+        "finish": "length"
+      },
+      "ladder_32k": {
+        "test": "ladder_32k",
+        "prompt_n": 32810,
+        "read_tps": 3388.1,
+        "ttft_s": 9.81,
+        "write_tps": 157.4,
+        "written_n": 128,
+        "accept_rate": 0.541,
+        "finish": "length"
+      },
+      "ladder_131k": {
+        "test": "ladder_131k",
+        "prompt_n": 131118,
+        "read_tps": 3198.5,
+        "ttft_s": 41.247,
+        "write_tps": 126.5,
+        "written_n": 128,
+        "accept_rate": 0.433,
+        "finish": "length"
+      },
+      "ladder_240k": {
+        "test": "ladder_240k",
+        "prompt_n": 240039,
+        "read_tps": 2602.5,
+        "ttft_s": 92.524,
+        "write_tps": 117.2,
+        "written_n": 87,
+        "accept_rate": 0.643,
+        "finish": "stop"
+      },
+      "maxctx_needle_241k": {
+        "test": "maxctx_needle_241k",
+        "prompt_n": 241378,
+        "read_tps": 2583.0,
+        "ttft_s": 93.806,
+        "write_tps": 144.4,
+        "written_n": 240,
+        "accept_rate": 0.689,
+        "finish": "stop",
+        "needle_hits": {
+          "copper-violet-88": true,
+          "417": true,
+          "6:42": true,
+          "HELIOS-904": true
+        },
+        "needle_total": 4,
+        "all_ok": true
+      },
+      "_meta": {
+        "gpu": "NVIDIA GeForce RTX 5080",
+        "vram_gb": 15.9,
+        "ram_cap_gb": "full",
+        "engine": "strata",
+        "pack": "gsq-rco-iq3s",
+        "mtp": "dmtp5",
+        "kv": "fp8",
+        "max_ctx": 262144,
+        "vram_peak_mib": 15782.0
+      }
+    }
+  },
+  "parity_8gb_rtx3070ti": {
+    "label": "parity-real8gb-strata-iq3s",
+    "total": 10,
+    "effort": "low",
+    "temperature": 0.0,
+    "max_tokens": 8192,
+    "seed": 42,
+    "passed": 10,
+    "wrong_finished": 0,
+    "truncated_max_tokens": 0,
+    "timeout": 0,
+    "error": 0,
+    "pass_at_1_pct": 100.0,
+    "avg_write_tps": 35.6,
+    "wall_s": 77.5
   }
 }

@@ -1,0 +1,41 @@
+{
+  "timestamp": "2026-12-29T10:10:26Z",
+  "hostname": "b32e02327545",
+  "kernel": "6.8.0-149-generic",
+  "os_cpus": 20,
+  "cgroup_vcpus": 19.2,
+  "cgroup_ram_gib": 59.88,
+  "host_mem": {
+    "rss_gib": null,
+    "ram_total_gib": 62.37,
+    "ram_avail_gib": 59.34,
+    "free_pct": 95.1,
+    "swap_gb": 0.193
+  },
+  "gpus": [
+    {
+      "index": 0,
+      "name": "NVIDIA GeForce RTX 5080",
+      "driver": "620.73.04",
+      "vram_total_mib": 16303.0,
+      "power_limit_w": 310.0,
+      "pcie_gen_cur": "1",
+      "pcie_width_cur": "16",
+      "pcie_gen_max": "5",
+      "pcie_width_max": "16",
+      "compute_cap": "12.0"
+    }
+  ],
+  "cpu_model": "13th Gen Intel(R) Core(TM) i5-13600K",
+  "nvcc": "Cuda compilation tools, release 13.0, V13.0.88",
+  "ram_bandwidth": {
+    "method": "omp_stream_copy",
+    "results": {
+      "t1_gbps": 25.76,
+      "t8_gbps": 63.74,
+      "t16_gbps": 64.34,
+      "t19_gbps": 63.96
+    }
+  },
+  "disk_seq_read_mbps": 975.7
+}

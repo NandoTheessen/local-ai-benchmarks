@@ -140,8 +140,8 @@
     </div>
     <div class="kpi">
       <div class="kpi-label">Qwen 4 35B A3B · Real 12 GB + 32 GB</div>
-      <div class="kpi-val">163.4 tok/s</div>
-      <div class="kpi-note">NInfer STQ-4.5bit · 4×64K (262K) · 42.3/s · 0 expert NVMe spill</div>
+      <div class="kpi-val">316.0 tok/s</div>
+      <div class="kpi-note">Basalt STQ-4.0b (5070) · 4×64K · 100/s (NInfer 163.4 on 4070 Ti)</div>
     </div>
     <div class="kpi">
       <div class="kpi-label">Muse Glimmer 1.5 · Real 12 GB + 32 GB</div>
@@ -342,8 +342,9 @@ drawGroupedHBars("chart2", [
     sub: "4×64K (262K agg)",
     bars: [
       { v: 163.4, color: "var(--chart-2)", label: "163.4 (4070 Ti NInfer 12G)" },
+      { v: 316.0, color: "var(--chart-2)", label: "316.0 (5070 Basalt 12G!)" },
       { v: 256.5, color: "var(--chart-4)", label: "256.5 (5080 NInfer 16G)" },
-      { v: 438.9, color: "var(--chart-5)", label: "438.9 (5080 Basalt nvfp4)", ok: true }
+      { v: 438.9, color: "var(--chart-5)", label: "438.9 (5080 Basalt 16G)", ok: true }
     ]
   },
   {
