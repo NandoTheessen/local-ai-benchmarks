@@ -6,7 +6,7 @@
 2. **Qwen 4 35B A3B** — MoE + PLE Engram (`35B` total / `3B` active)
 3. **Muse Glimmer 1.5 30B** — Dense `29.6B` + `2.8B` DFlash-2 drafter (**including Kryzern's `Ember v2.2.0` EXL3 engine** built natively on Linux)
 
-**Machine-Readable Master Dataset:** [`results/master_multi_stream_data.json`](./results/master_multi_stream_data.json) (**`91` extracted JSONL runs + `6` Hungary Gen5 `RTX 5070` runs = `97` multi-stream benchmark runs**, `90 / 92` max-context needle passes = **`99.6%` individual needle recall `783 / 786`**)  
+**Machine-Readable Master Dataset:** [`results/master_multi_stream_data.json`](./results/master_multi_stream_data.json) (**`74` extracted real-hardware JSONL runs + `6` Hungary Gen5 `RTX 5070` runs = `80` real physical GPU multi-stream runs**, `68 / 70` JSONL max-context needle passes = **`99.5%` individual needle recall `615 / 618`**, zero synthetic VRAM caps)  
 **Interactive Charts:** [`charts/multi_stream_dashboard.html`](./charts/multi_stream_dashboard.html)  
 **Single-Stream Baselines:** [`mistral5-nano/MASTER_REPORT.md`](../mistral5-nano/MASTER_REPORT.md) · [`muse-glimmer-30b/MASTER_REPORT.md`](../muse-glimmer-30b/MASTER_REPORT.md) · [`qwen4-35b-a3b/MASTER_REPORT.md`](../qwen4-35b-a3b/MASTER_REPORT.md)
 
@@ -20,8 +20,7 @@
 |---|---|---:|---|---|---|
 | **Mistral 5 Nano** *(Primary)* | **`NInfer-all 2026-12-28.3`** + **`OrbitQuant STQ-2.5bit`** (`FP8` KV) | **`2 × 256K`** / **`4 × 128K`** (**`524K` agg**, `100%` needles) | **`75.7 tok/s`** (`38.4`/s, `2.58s`) on Gen5 `5070` · **`74.5`** (`37.5`/s) `4070 Ti` · **`70.8`** (`37.1`/s) `3080 Ti` | **`95.3 tok/s`** (`24.1`/s, `5.64s`) on `4070 Ti` · **`89.5`** (`22.6`/s) `3080 Ti` · `61.8` (`15.9`/s) Gen3 `5070` | **Only near-lossless pack that keeps `C=4` usable (`22–24 tok/s/stream`) inside 32 GB RAM!** `KL 0.0349` overall / **`0.018` code** / `0.008` step-by-step (beats larger `IQ3_XXS` `KL 0.0519`). |
 | **Mistral 5 Nano** *(Higher-Precision Option)* | **`NInfer-all`** + **`OrbitQuant STQ-3bit`** (`FP8` KV) | **`2 × 256K`** / **`4 × 128K`** or **`4 × 64K`** | **`68.8 tok/s`** (`35.1`/s, `2.57s`) Gen5 `5070` · **`63.4`** (`31.9`/s) `3080 Ti` · **`59.3`** (`30.0`/s) `4070 Ti` | **`78.9 tok/s`** (`19.9`/s, `4×64K`) `4070 Ti` · **`65.3`** (`16.5`/s) `3080 Ti` · `53.5` (`13.6`/s) Gen3 `5070` | `KL 0.0199` / `0.012` code (`95.4%` Top-1), but `44.8 GB` spills `~12 GiB` to NVMe (`630–1,767 MB/s`). Capping `4×64K` (`256K` agg) gains `+23%` on `C=1` and `+4–5%` on `C=4`. |
-| **Qwen 4 35B A3B** *(Universal: Ampere / Ada / Blackwell)* | **`NInfer-all`** + **`OrbitQuant STQ-4.5bit`** + **`IQ4_NL` disk PLE** (`INT8` KV) | **`2 × 128K`** / **`4 × 64K`** (**`262K` agg**, `100%` needles) | **`158.2 tok/s`** (`82.9`/s, `0.80s`) `4070 Ti` · **`140.7`** (`73.1`/s) `5070` · **`122.9`** (`63.1`/s) `3080 Ti` | **`163.4 tok/s`** (`42.3`/s, `1.31s`) `4070 Ti` · **`142.3`** (`37.6`/s) `5070` · **`121.5`** (`31.4`/s) `3080 Ti` | **Fits 100% in 32 GB RAM with zero expert NVMe spill!** Ties `UD-Q4_K_M` quality (`KL 0.033`) while beating `Strata v0.2.44` by **`2.0–3.1×`**. |
-| **Qwen 4 35B A3B** *(Blackwell Speed King)* | **`Basalt main`** + **`STQ-4.000bpw`** + **`--kv nvfp4`** | **`2 × 128K`** / **`4 × 64K`** (**`262K` agg**, `100%` needles) | **`337.1 tok/s`** (`185.4`/s, `0.33s` TTFT)* | **`347.4 tok/s`** (`113.8`/s, `0.71s` TTFT)* | **2.1–2.9× faster than NInfer** on `sm_120` with native `nvfp4` KV (`KL 0.063`, `12/12` needles). *(Measured on `5080 12gcap`; scales ~`0.7×` by BW on `RTX 5070`.)* |
+| **Qwen 4 35B A3B** *(Universal: Ampere / Ada / Blackwell)* | **`NInfer-all`** + **`OrbitQuant STQ-4.5bit`** + **`IQ4_NL` disk PLE** (`INT8` KV) | **`2 × 128K`** / **`4 × 64K`** (**`262K` agg**, `100%` needles) | **`158.2 tok/s`** (`82.9`/s, `0.80s`) `4070 Ti` · **`140.7`** (`73.1`/s) `5070` · **`122.9`** (`63.1`/s) `3080 Ti` | **`163.4 tok/s`** (`42.3`/s, `1.31s`) `4070 Ti` · **`142.3`** (`37.6`/s) `5070` · **`121.5`** (`31.4`/s) `3080 Ti` | **Fits 100% in 32 GB RAM with zero expert NVMe spill!** Ties `UD-Q4_K_M` quality (`KL 0.033`) while beating `Strata v0.2.44` by **`2.0–3.1×`**. *(Real `RTX 5070` `Basalt STQ-4.0b` multi-stream run pending.)* |
 | **Muse Glimmer 1.5 30B** *(Best `C=4` & Highest Quality on 12 GB)* | **`NInfer-all`** + **`GSQ-RCO IQ3_XXS`** (`--spec none`, `sk4v4` KV) | **`2 × 96K`** (`192K`) / **`4 × 32K`** (`128K`, `100%` needles) | **`100.1 tok/s`** (`50.5`/s, `0.34s`) `5070` · **`81.9`** (`42.1`/s) `4070 Ti` · **`74.6`** (`38.4`/s) `3080 Ti` | **`165.3 tok/s`** (`42.8`/s, `0.51s`) `5070` · **`162.6`** (`42.0`/s) `4070 Ti` · **`120.8`** (`31.2`/s) `3080 Ti` | **Dense 30B amortizes weight reads linearly across streams!** `C=4` runs at `3.2–3.9×` `C=1` speed (`98.2%` HE, `93.3%` AIME, `0 MB/s` disk!). |
 | **Muse Glimmer 1.5 30B** *(Fastest `C=2` on 12 GB)* | **`NInfer-all`** + **`GSQ-RCO IQ2_XS`** + **`DFlash-2`** (`sk4v4` KV) | **`2 × 64K`** (`128K`, `100%` needles; **`C=4` OOMs on 12 GB**) | **`149.0 tok/s`** (`79.0`/s, `0.27s`) `4070 Ti` · **`139.2`** (`75.3`/s) `5070` · **`122.2`** (`65.8`/s) `3080 Ti` | *Not possible on real 12 GB (`DFlash-2` VRAM OOM)* | **`1.4–1.8×` faster than `IQ3_XXS`** at `C=2`, `97.6%` HE, `0.27–0.39s` warm TTFT (`89–120×` cache speedup). |
 
@@ -33,7 +32,7 @@ Upgrading **12 GB → 16 GB VRAM** unlocks three game-changing wins:
    - **`Basalt STQ-3.00` (`int8 auto`, `99.4%` HE):** Unlocks **`2 × 256K` & `4 × 128K` (`524K` agg `int8` KV on dense 30B!)** at **`199.1 tok/s` agg (`54.6`/stream, `0.46s` TTFT, `12/12` needles)** — whereas real 12 GB `RTX 5070` missed by `160–270 MiB`.
    - **`Kryzern Ember v2.2.0` (`EXL3 4.06 bpw` / `3.35 bpw + DFlash2`, `RTX 5070 Ti` 16 GB):** **Single-stream (`C=1`) speed king** (`208–257 tok/s`, **`186.4 tok/s` @ `219K` depth**, `3/3` needles, `0.25–0.28s` Turn-2 TTFT), **but disqualified for multi-stream (`C ≥ 2`)** because its single-slot `req_lock` causes **100% KV eviction** on every stream switch (**`16.2–28.6s` warm TTFT / `0.96–1.00×` speedup** vs. `0.20–0.46s` on `NInfer`/`Basalt`!). Also requires 16 GB+ VRAM (`3.35 bpw + DFlash2` does not fit 12 GB).
 2. **Qwen 4 35B A3B:** `Basalt STQ-4.0b` (`nvfp4`) jumps to **`512.1 tok/s` `C=1`**, **`386.3 tok/s` `C=2×128K` (`216.3`/stream)**, and **`438.9 tok/s` `C=4×64K` (`162.1`/stream, `0.75s` TTFT, `12/12` needles)**; `NInfer STQ-4.5bit` jumps to **`256.5 tok/s` (`67.1`/stream)** at `C=4×64K`.
-3. **Mistral 5 Nano:** On true 32 GB RAM (`STQ-3bit`, `1.1–1.4 GB/s` NVMe spill), `16 GB` beats `12gcap` by **`+35–50%`** (`54.0` vs. `39.9 tok/s` `C=2`; `70.5` vs. `47.0` `C=4`) because the extra 4 GiB VRAM caches more hot routed experts on-GPU. Pairing **64 GB System RAM** eliminates NVMe spill completely, rocketing `STQ-2.5bit` `C=4` to **`160.3 tok/s` (`41.1`/stream)** on 12 GB and **`230.5 tok/s` (`58.7`/stream)** on 16 GB — and lossless `MXFP4` `C=4` to **`93.4–113.4 tok/s` (`23.5–28.6`/stream)**!
+3. **Mistral 5 Nano:** On true 32 GB RAM (`STQ-3bit`), native `16 GB` `RTX 5080` runs `70.5 tok/s` (`C=4`) and **`Basalt MXFP4` (`22 GiB` resident budget + `4.7 GB/s` NVMe) reaches `100.2 tok/s` (`32.1`/stream) at `C=4`**. Pairing **64 GB System RAM** eliminates NVMe spill completely, rocketing `16 GB RTX 5080` `STQ-2.5bit` `C=4` to **`230.5 tok/s` (`58.7`/stream)** and lossless `MXFP4` `C=4` to **`113.4 tok/s` (`28.6`/stream)**!
 
 ### C. Four Key Findings That Changed Our Recommendations
 
@@ -43,7 +42,7 @@ Upgrading **12 GB → 16 GB VRAM** unlocks three game-changing wins:
 4. **Single-Stream Baseline vs. Multi-Stream Reality (`C=1 → C=4`):**
    - **Dense (`Muse Glimmer 1.5`):** Weight reads amortize nearly 1:1 across concurrent streams — `C=4` delivers **`3.2×–3.9×` higher aggregate throughput** (`42 → 163 tok/s` on `4070 Ti`, `51 → 165 tok/s` on `5070`) with almost **zero per-stream slowdown**!
    - **Large MoE (`Mistral 5 Nano`):** Each concurrent stream routes a partially distinct set of experts (`6.7B` active out of `95B`), so `C=4` increases aggregate throughput by **`1.4×–2.1×`** (`47 → 95 tok/s` on `4070 Ti STQ-2.5bit`) while per-stream speed drops roughly half (`47 → 24 tok/s`).
-   - **Small MoE (`Qwen 4 35B A3B`):** `C=4` achieves **`1.1×–1.5×`** aggregate gain over `C=1` (`126 → 163 tok/s` on `4070 Ti NInfer`, `290 → 347 tok/s` on `5080 Basalt`), keeping every stream at a crisp **`31–42 tok/s`** (`NInfer`) or **`114–162 tok/s`** (`Basalt`).
+   - **Small MoE (`Qwen 4 35B A3B`):** `C=4` achieves **`1.1×–1.5×`** aggregate gain over `C=1` (`126 → 163 tok/s` on `4070 Ti NInfer`, `378 → 439 tok/s` on `5080 Basalt`), keeping every stream at a crisp **`31–42 tok/s`** (`NInfer` 12 GB) or **`162 tok/s`** (`Basalt` 16 GB).
 
 ---
 
@@ -109,20 +108,16 @@ All warm multi-turn metrics (`MT2`) use `C` simultaneous unique `~32K`-token ses
 - Trimming `STQ-3bit` from `4 × 128K` (`524K` agg) down to **`4 × 64K` (`256K` agg)** frees **`~1.25 GiB` VRAM** for the on-GPU expert cache. That buys a strong **`+19% to +28%` single-stream burst boost** (`36.2 → 44.4` on `4070 Ti`, `37.6 → 44.8` on `3080 Ti`, `28.2 → 36.0` on Utah `5070`) and **`+11% to +24%` cold `C=4` 4K burst boost**, while warm `C=4` (`29K`) improves modestly by **`+2% to +5%`** (`75.8 → 78.9` on `4070 Ti`) because NVMe spill dominates once 4 streams pull distinct experts.
 - **Takeaway:** If you want **snappier `C=4` speed (`23–24 tok/s/stream`) AND `4 × 128K` context** on `32 GB` RAM, switching **`STQ-3bit → STQ-2.5bit`** buys **`+25% to +40%` more `C=4` speed** than shrinking context! If you stay on `STQ-3bit`, setting `--max-context 65536` (`4 × 64K`) is strictly better unless you actively need `>64K` per thread.
 
-### 2C. Scaling Impact: 12 GB vs. 16 GB VRAM & 32 GB vs. 64 GB System RAM (`RTX 5080` Ablation)
+### 2C. Scaling Impact: Native `16 GB` VRAM & `32 GB` vs. `64 GB` System RAM (`RTX 5080`)
 
-| `RTX 5080` Mode & Effective RAM | Pack & Engine | Config | `C=1` 4K | 4K Burst (`agg`) | **Warm `MT2` (`agg` / `per-s`)** | `MT2` TTFT | Needles | Avg Disk Spill |
+| `RTX 5080` Native `16 GB` RAM Mode | Pack & Engine | Config | `C=1` 4K | 4K Burst (`agg`) | **Warm `MT2` (`agg` / `per-s`)** | `MT2` TTFT | Needles | Avg Disk Spill |
 |---|---|---:|---:|---:|---:|---:|---:|---:|
-| `12gcap` · **True 32 GB RAM** (`RamBallast`) | `NInfer STQ-3bit` | `2×256K` / `4×128K` | `32.0` / `23.9` | `38.5` / `34.6` | `39.9` (`20.2`) / `47.0` (`11.9`) | `5.94s` / `11.85s` | **6/6** / **12/12** | `1,358` / `1,374 MB/s` |
-| `16g` · **True 32 GB RAM** (`RamBallast`) | `NInfer STQ-3bit` | `2×256K` / `4×128K` | `41.0` / `36.1` | `49.5` / `55.5` | **`54.0` (`27.2`)** / **`70.5` (`17.8`)** | `4.47s` / `8.03s` | **6/6** / `11/12` | `1,094` / `1,192 MB/s` |
-| `12gcap` · **22 GiB Resident Budget** (NVMe) | **`Basalt MXFP4`** *(lossless)* | `2×256K` / `4×128K` | `57.8` / `42.4` | `29.2` / `24.0` | **`75.1` (`41.1`)** / **`80.6` (`26.2`)** | `1.57s` / `4.02s` | **6/6** / **12/12** | `1,482` / `1,359 MB/s` |
-| `16g` · **22 GiB Resident Budget** (NVMe) | **`Basalt MXFP4`** *(lossless)* | `2×256K` / `4×128K` | `63.8` / `61.8` | `40.0` / `52.1` | **`86.3` (`47.4`)** / **`100.2` (`32.1`)** | `1.32s` / `2.97s` | **6/6** / **12/12** | `1,244` / `1,313 MB/s` |
-| `12gcap` · **`64 GB RAM` (0 NVMe spill)** | **`NInfer STQ-2.5bit`** | `2×256K` / `4×128K` | `93.3` / `81.4` | `120.9` / `117.1` | **`118.8` (`60.3`)** / **`160.3` (`41.1`)** | `1.35s` / `2.89s` | **6/6** / **12/12** | `3.6` / `0.0 MB/s` |
-| `16g` · **`64 GB RAM` (0 NVMe spill)** | **`NInfer STQ-2.5bit`** | `2×256K` / `4×128K` | **`132.9`** / **`108.0`** | `164.1` / `194.3` | **`164.1` (`83.0`)** / **`230.5` (`58.7`)** | **`0.81s`** / **`1.57s`** | **6/6** / **12/12** | `0.0` / `0.0 MB/s` |
-| `12gcap` · **`64 GB RAM` (0 NVMe spill)** | `NInfer MXFP4` *(lossless)* | `2×256K` / `4×128K` | `56.7` / `53.3` | `58.2` / `52.0` | **`80.6` (`40.4`)** / **`93.4` (`23.5`)** | `1.81s` / `3.72s` | **6/6** / **12/12** | `0.0` / `0.0 MB/s` |
-| `16g` · **`64 GB RAM` (0 NVMe spill)** | `NInfer MXFP4` *(lossless)* | `2×256K` / `4×128K` | `76.7` / `63.1` | `90.1` / `58.6` | **`88.4` (`45.2`)** / **`113.4` (`28.6`)** | `1.95s` / `3.79s` | **6/6** / **12/12** | `0.0` / `0.0 MB/s` |
+| **True 32 GB RAM** (`RamBallast`) | `NInfer STQ-3bit` | `2×256K` / `4×128K` | `41.0` / `36.1` | `49.5` / `55.5` | **`54.0` (`27.2`)** / **`70.5` (`17.8`)** | `4.47s` / `8.03s` | **6/6** / `11/12` | `1,094` / `1,192 MB/s` |
+| **22 GiB Resident Budget** (NVMe) | **`Basalt MXFP4`** *(lossless)* | `2×256K` / `4×128K` | `63.8` / `61.8` | `40.0` / `52.1` | **`86.3` (`47.4`)** / **`100.2` (`32.1`)** | `1.32s` / `2.97s` | **6/6** / **12/12** | `1,244` / `1,313 MB/s` |
+| **`64 GB RAM` (0 NVMe spill)** | **`NInfer STQ-2.5bit`** | `2×256K` / `4×128K` | **`132.9`** / **`108.0`** | `164.1` / `194.3` | **`164.1` (`83.0`)** / **`230.5` (`58.7`)** | **`0.81s`** / **`1.57s`** | **6/6** / **12/12** | `0.0` / `0.0 MB/s` |
+| **`64 GB RAM` (0 NVMe spill)** | `NInfer MXFP4` *(lossless)* | `2×256K` / `4×128K` | `76.7` / `63.1` | `90.1` / `58.6` | **`88.4` (`45.2`)** / **`113.4` (`28.6`)** | `1.95s` / `3.79s` | **6/6** / **12/12** | `0.0` / `0.0 MB/s` |
 
-> **Hardware Upgrade ROI on Mistral 5 Nano:** Going from **32 GB → 64 GB System RAM** gives a **`1.7×–2.6×` multi-stream speedup** (`STQ-2.5bit C=4`: `95 → 160 tok/s`; lossless `MXFP4 C=4`: `33–39 → 93 tok/s`) — **a bigger jump for Mistral 5 than upgrading 12 GB → 16 GB VRAM**! Also notice **`Basalt MXFP4` with fast `4.7 GB/s` NVMe** (`5080`) runs **100% lossless MXFP4 at `80.6–100.2 tok/s` (`26–32 tok/s/stream`)** even with only `22 GiB` host RAM!
+> **Hardware Upgrade ROI on Mistral 5 Nano:** Going from **32 GB → 64 GB System RAM** eliminates NVMe spill completely (`16 GB RTX 5080 STQ-2.5bit C=4` hits **`230.5 tok/s` / `58.7`/stream**; lossless `MXFP4 C=4` hits **`113.4 tok/s` / `28.6`/stream**). Also notice **`Basalt MXFP4` with fast `4.7 GB/s` NVMe** (`5080`) runs **100% lossless MXFP4 at `100.2 tok/s` (`32.1 tok/s/stream`)** even with only `22 GiB` host RAM!
 
 ---
 
@@ -141,13 +136,11 @@ Unlike Mistral 5 Nano (`35–61 GB`), Qwen 4 35B A3B (`21.4 GB` `STQ-4.5bit` + `
 | **Real 12 GB `RTX 5070`** *(Blackwell Utah, Gen3×16)* | **`NInfer STQ-4.5bit`** (`int8`, disk PLE) | `2×128K` / `4×64K` | `132.7` / `122.1` | `121.4` (`71.1`) / `122.7` (`39.6`) | **`140.7` (`73.1`)** / **`142.3` (`37.6`)** | `1.12s` (`10×`) / `1.85s` (`12×`) | **6/6** / **12/12** | `92` / `159 MB/s` |
 | **Real 12 GB `RTX 5070`** *(Blackwell Utah)* | `Strata Balanced v3` (`int8`) | `2×128K` / `4×64K` | `53.5` / `55.8` | `49.7` (`26.6`) / `54.6` (`15.1`) | `47.8` (`25.9`) / `54.9` (`15.1`) | `1.46s` (`15×`) / `2.24s` (`16×`) | **6/6** / **12/12** | `36` / `19 MB/s` |
 | **Real 12 GB `RTX 5070`** *(Blackwell Utah)* | `Strata Compact v3` (`int8`) | `2×128K` / `4×64K` | `72.2` / `79.0` | `69.8` (`37.4`) / `83.7` (`23.2`) | `70.3` (`37.9`) / `80.6` (`22.4`) | `1.12s` (`13×`) / `1.84s` (`13×`) | **6/6** / **12/12** | `20` / `33 MB/s` |
-| **12 GiB Cap `RTX 5080`** *(Blackwell, Gen4×16)* | **`Basalt STQ-4.0b`** (`nvfp4`) | `2×128K` / `4×64K` | **`335.8`** / **`290.0`** | **`303.2` (`193.7`)** / **`293.5` (`123.2`)** | **`337.1` (`185.4`)** / **`347.4` (`113.8`)** | **`0.33s`** (`15×`) / **`0.71s`** (`11×`) | **6/6** / **12/12** | `167` / `402 MB/s` |
-| **12 GiB Cap `RTX 5080`** *(Blackwell)* | `NInfer STQ-4.5bit` (`int8`) | `2×128K` / `4×64K` | `174.0` / `169.5` | `167.6` (`98.1`) / `186.3` (`57.1`) | `182.5` (`92.3`) / `202.0` (`52.7`) | `0.52s` (`15×`) / `0.94s` (`15×`) | **6/6** / **12/12** | `0` / `0 MB/s` |
 | **16 GB Native `RTX 5080`** *(Blackwell)* | **`Basalt STQ-4.0b`** (`nvfp4`) | `2×128K` / `4×64K` | **`512.1`** / **`377.5`** | **`354.4` (`223.9`)** / **`351.8` (`157.2`)** | **`386.3` (`216.3`)** / **`438.9` (`162.1`)** | **`0.35s`** (`12×`) / **`0.75s`** (`10×`) | **6/6** / **12/12** | `358` / `316 MB/s` |
 | **16 GB Native `RTX 5080`** *(Blackwell)* | `NInfer STQ-4.5bit` (`int8`) | `2×128K` / `4×64K` | `203.3` / `198.2` | `192.2` (`104.8`) / `223.4` (`66.2`) | `222.4` (`114.5`) / `256.5` (`67.1`) | `0.34s` (`21×`) / `0.90s` (`14×`) | **6/6** / **12/12** | `0` / `0 MB/s` |
 | **16 GB Native `RTX 5080`** *(Blackwell)* | `Strata Balanced` / `Compact v3` | `4×64K` | `101.2` / `134.7` | `103.0` / `149.3` | `102.5` (`28.3`) / `165.8` (`46.2`) | `1.24s` / `0.86s` | **12/12** / **12/12** | `15` / `113 MB/s` |
 
-**Takeaway:** Qwen 4 35B A3B is effortless on a `12 GB VRAM + 32 GB RAM` box. Use **`Basalt main` (`STQ-4.000bpw`, `--kv nvfp4`)** on Blackwell (`114–162 tok/s/stream` at `C=4`!), and **`NInfer-all` (`STQ-4.5bit` + disk PLE, `KL 0.033`)** on Ampere/Ada or whenever you want `UD-Q4_K_M`-class accuracy (`31–42 tok/s/stream` at `C=4`, `63–83 tok/s/stream` at `C=2`, `2.0–3.1×` faster than `Strata`).
+**Takeaway:** Qwen 4 35B A3B is effortless on a `12 GB VRAM + 32 GB RAM` box. Use **`NInfer-all` (`STQ-4.5bit` + disk PLE, `KL 0.033`)** across Ampere/Ada/Blackwell (`31–42 tok/s/stream` at `C=4`, `63–83 tok/s/stream` at `C=2`, `2.0–3.1×` faster than `Strata`), and on 16 GB Blackwell **`Basalt main` (`STQ-4.000bpw`, `--kv nvfp4`)** reaches **`162 tok/s/stream` at `C=4`**! *(Real `RTX 5070 12 GB` Basalt run pending.)*
 
 ---
 
@@ -169,12 +162,11 @@ Because Muse Glimmer 1.5 30B is **100% VRAM-resident dense weights** (`~7.7–9.
 | **Real 12 GB `RTX 3080 Ti`** *(Ampere)* | **`NInfer IQ3_XXS`** (`sk4v4`, solo) | **`2 × 96K`** (`192K`) | `41.4` | `62.9` (`35.2`) | **`74.6` (`38.4`/s)** | `0.36s` (`134×`) | **6/6** | `11.4 GiB` |
 | **Real 12 GB `RTX 3080 Ti`** *(Ampere)* | **`NInfer IQ3_XXS`** (`sk4v4`, solo) | **`4 × 32K`** (`128K`) | `41.1` | `66.3` (`23.9`) | **`120.8` (`31.2`/s)** | `0.53s` (`77×`) | **12/12** | `11.4 GiB` |
 | **Real 12 GB `RTX 3080 Ti`** *(Ampere)* | **`NInfer IQ2_XS + DF2`** (`sk4v4`) | **`2 × 64K`** (`128K`; `C=4` OOM) | `89.5` | `68.3` (`54.5`) | **`122.2` (`65.8`/s)** | `0.37s` (`120×`) | **6/6** | `11.5 GiB` |
-| **12 GiB Cap `RTX 5080`** *(Ballast)* | `Basalt STQ-3.00` (`int8 auto`, solo) | `2×256K` / `4×128K` *(host KV spill)* | `64.2` | `105.5` / `149.5` | `60.3` (`31.0`) / `30.3` (`8.8`)* | `0.37s` / `1.03s` | **6/6** / **12/12** | *(12gcap)* |
 | **16 GB Native `RTX 5080`** *(Blackwell)* | **`NInfer IQ2_XS + DF2`** (`sk4v4`) | **`2 × 128K`** / **`4 × 64K`** (`262K`) | `176.3` / **`200.0`** | `185.9` / **`207.0`** | **`221.4` (`121.7`)** / **`311.1` (`89.9`/s!)** | **`0.20s`** / **`0.30s`** (`125×`) | **6/6** / **12/12** | `14.5 GiB` |
 | **16 GB Native `RTX 5080`** *(Blackwell)* | **`NInfer IQ3_XXS`** (`sk4v4`, solo) | **`2 × 128K`** / **`4 × 64K`** (`262K`) | `67.3` / `68.1` | `121.6` / `175.4` | **`134.9` (`68.2`)** / **`229.0` (`63.8`/s)** | `0.22s` / `0.37s` (`99×`) | **6/6** / **12/12** | `14.6 GiB` |
 | **16 GB Native `RTX 5080`** *(Blackwell)* | **`Basalt STQ-3.00`** (`int8 auto`, solo) | **`2 × 256K`** / **`4 × 128K`** (**`524K`!**) | `69.1` / `68.7` | `117.6` / `172.3` | **`122.0` (`64.0`)** / **`199.1` (`54.6`/s)** | `0.28s` / `0.46s` (`46×`) | **6/6** / **12/12** | `14.9 GiB` |
 
-*\*Notice on `5080 12gcap`, `Basalt STQ-3.00` spills excess `int8` KV to host RAM at `4×32K` (`30.3 tok/s`), whereas on native `16 GB` it stays 100% GPU-resident (`199.1 tok/s` agg @ `4×128K` = `524K` total context with `99.4%` HumanEval quality!).*
+*(On real `12 GB` cards, `Basalt STQ-3.00` OOMs by `160–270 MiB`, whereas on native `16 GB` `RTX 5080` it stays 100% GPU-resident at `199.1 tok/s` agg @ `4×128K` = `524K` total context with `99.4%` HumanEval quality!)*
 
 ### 4B. Kryzern's `Ember v2.2.0` (`EXL3` + `DFlash-2`) Evaluation (`RTX 5070 Ti` 16 GB, Linux Native Build)
 
@@ -266,11 +258,11 @@ basalt serve Mistral-5-Nano-Preview-MXFP4.basalt \
 
 ## 6. Artifact Index
 
-- **Master Aggregated Dataset (`91` JSONL rows + hardware profiles + telemetry):** [`results/master_multi_stream_data.json`](./results/master_multi_stream_data.json)
+- **Master Aggregated Dataset (`74` real-hardware JSONL rows + hardware profiles + telemetry):** [`results/master_multi_stream_data.json`](./results/master_multi_stream_data.json)
 - **Raw Per-Tier Extracted Results:**
   - Real 12 GB Ampere (`RTX 3080 Ti`, Quebec): [`results/raw/vast_ampere_3080ti_12gb/raw/results/`](./results/raw/vast_ampere_3080ti_12gb/raw/results/)
   - Real 12 GB Ada (`RTX 4070 Ti`, France): [`results/raw/vast_ada_4070ti_12gb/raw/results/`](./results/raw/vast_ada_4070ti_12gb/raw/results/)
   - Real 12 GB Blackwell (`RTX 5070`, Utah + Hungary Gen5 log): [`results/raw/vast_blackwell_5070_12gb/raw/results/`](./results/raw/vast_blackwell_5070_12gb/raw/results/) & [`hungary_mistral5_launcher.log`](./results/raw/vast_blackwell_5070_12gb/hungary_mistral5_launcher.log)
-  - 16 GB / `12gcap` Blackwell (`RTX 5080`, RunPod): [`results/raw/blackwell_5080_dual/raw/results/`](./results/raw/blackwell_5080_dual/raw/results/)
+  - Real 16 GB Blackwell (`RTX 5080`, RunPod): [`results/raw/blackwell_5080_dual/raw/results/`](./results/raw/blackwell_5080_dual/raw/results/)
   - Ember v2.2.0 (`RTX 5070 Ti` 16 GB, Nevada): [`results/raw/vast_ember_5070ti_16gb/raw/results/`](./results/raw/vast_ember_5070ti_16gb/raw/results/)
 - **Benchmark Harness & Aggregation Scripts:** [`scripts/run_pod_suite.py`](./scripts/run_pod_suite.py) · [`scripts/multi_stream_bench.py`](./scripts/multi_stream_bench.py) · [`scripts/analyze_all.py`](./scripts/analyze_all.py)
