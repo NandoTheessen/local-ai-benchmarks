@@ -73,11 +73,11 @@ local-ai-benchmarks/
 
 ### Viewing Interactive Dashboards
 
-Each suite's `charts/*.html` dashboard is a zero-dependency standalone HTML/SVG file — open it directly in any browser after cloning, or via GitHub Pages (if enabled on the repository):
-- [`benchmarks/multi-stream-12gb/charts/multi_stream_dashboard.html`](./benchmarks/multi-stream-12gb/charts/multi_stream_dashboard.html)
-- [`benchmarks/muse-glimmer-30b/charts/glimmer15_benchmark_dashboard.html`](./benchmarks/muse-glimmer-30b/charts/glimmer15_benchmark_dashboard.html)
-- [`benchmarks/mistral5-nano/charts/mistral5_dashboard.html`](./benchmarks/mistral5-nano/charts/mistral5_dashboard.html)
-- [`benchmarks/mistral5-nano/charts/public_12gb_benchmarks.html`](./benchmarks/mistral5-nano/charts/public_12gb_benchmarks.html)
+Each suite's `charts/*.html` dashboard is a zero-dependency standalone HTML/SVG page — view them live via GitHub Pages or open them locally after cloning:
+- **Multi-Stream 12 GB & 16 GB Dashboard:** [Live Interactive Chart](https://nandotheessen.github.io/local-ai-benchmarks/benchmarks/multi-stream-12gb/charts/multi_stream_dashboard.html) · [Source HTML](./benchmarks/multi-stream-12gb/charts/multi_stream_dashboard.html)
+- **Muse Glimmer 1.5 30B Dashboard:** [Live Interactive Chart](https://nandotheessen.github.io/local-ai-benchmarks/benchmarks/muse-glimmer-30b/charts/glimmer15_benchmark_dashboard.html) · [Source HTML](./benchmarks/muse-glimmer-30b/charts/glimmer15_benchmark_dashboard.html)
+- **Mistral 5 Nano Full Dashboard (8–32 GB & 6-Pack Track A):** [Live Interactive Chart](https://nandotheessen.github.io/local-ai-benchmarks/benchmarks/mistral5-nano/charts/mistral5_dashboard.html) · [Source HTML](./benchmarks/mistral5-nano/charts/mistral5_dashboard.html)
+- **Mistral 5 Nano Public 12 GB Chart:** [Live Interactive Chart](https://nandotheessen.github.io/local-ai-benchmarks/benchmarks/mistral5-nano/charts/public_12gb_benchmarks.html) · [Source HTML](./benchmarks/mistral5-nano/charts/public_12gb_benchmarks.html)
 
 ### Reproducing Benchmarks
 
